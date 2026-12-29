@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "title": "超算作业回填",
+  "unit": "min",
+  "origin": null,
+  "horizon": 48,
+  "domain": "generic",
+  "traceOnly": false,
+  "resources": [
+    {
+      "id": "N1",
+      "name": "N1",
+      "icon": "server"
+    },
+    {
+      "id": "N2",
+      "name": "N2",
+      "icon": "server"
+    },
+    {
+      "id": "N3",
+      "name": "N3",
+      "icon": "server"
+    },
+    {
+      "id": "N4",
+      "name": "N4",
+      "icon": "server"
+    },
+    {
+      "id": "N5",
+      "name": "N5",
+      "icon": "server"
+    },
+    {
+      "id": "N6",
+      "name": "N6",
+      "icon": "server"
+    }
+  ],
+  "types": [
+    {
+      "id": "large",
+      "name": "多节点作业",
+      "color": 0
+    },
+    {
+      "id": "reserved",
+      "name": "预留作业",
+      "color": 1
+    },
+    {
+      "id": "small",
+      "name": "短作业",
+      "color": 2
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A",
+      "name": "4 节点作业",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B",
+      "name": "6 节点作业",
+      "release": 2,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "C",
+      "name": "2 节点作业",
+      "release": 3,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "D",
+      "name": "1 节点作业",
+      "release": 5,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "E",
+      "name": "1 节点作业",
+      "release": 8,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "F",
+      "name": "4 节点作业",
+      "release": 9,
+      "due": null,
+      "value": null
+    }
+  ],
+  "plans": [
+    {
+      "id": "fcfs",
+      "name": "严格排队",
+      "activities": [
+        {
+          "task": "A",
+          "kind": "large",
+          "resources": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "start": 0,
+          "end": 18
+        },
+        {
+          "task": "B",
+          "kind": "reserved",
+          "resources": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "start": 18,
+          "end": 30
+        },
+        {
+          "task": "D",
+          "kind": "small",
+          "resources": [
+            "N3"
+          ],
+          "start": 30,
+          "end": 35
+        },
+        {
+          "task": "C",
+          "kind": "small",
+          "resources": [
+            "N1",
+            "N2"
+          ],
+          "start": 30,
+          "end": 37
+        },
+        {
+          "task": "E",
+          "kind": "small",
+          "resources": [
+            "N6"
+          ],
+          "start": 30,
+          "end": 38
+        },
+        {
+          "task": "F",
+          "kind": "large",
+          "resources": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "start": 37,
+          "end": 48
+        }
+      ],
+      "fragment": {
+        "groups": [
+          {
+            "id": "A",
+            "resources": [
+              "N1",
+              "N3",
+              "N5"
+            ]
+          },
+          {
+            "id": "B",
+            "resources": [
+              "N2",
+              "N4",
+              "N6"
+            ]
+          }
+        ],
+        "demand": 2,
+        "contiguous": false
+      }
+    },
+    {
+      "id": "fill",
+      "name": "预留回填",
+      "activities": [
+        {
+          "task": "A",
+          "kind": "large",
+          "resources": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "start": 0,
+          "end": 18
+        },
+        {
+          "task": "C",
+          "kind": "small",
+          "resources": [
+            "N5",
+            "N6"
+          ],
+          "start": 3,
+          "end": 10
+        },
+        {
+          "task": "D",
+          "kind": "small",
+          "resources": [
+            "N5"
+          ],
+          "start": 10,
+          "end": 15
+        },
+        {
+          "task": "E",
+          "kind": "small",
+          "resources": [
+            "N6"
+          ],
+          "start": 10,
+          "end": 18
+        },
+        {
+          "task": "B",
+          "kind": "reserved",
+          "resources": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "start": 18,
+          "end": 30
+        },
+        {
+          "task": "F",
+          "kind": "large",
+          "resources": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "start": 30,
+          "end": 41
+        }
+      ],
+      "fragment": {
+        "groups": [
+          {
+            "id": "A",
+            "resources": [
+              "N1",
+              "N3",
+              "N5"
+            ]
+          },
+          {
+            "id": "B",
+            "resources": [
+              "N2",
+              "N4",
+              "N6"
+            ]
+          }
+        ],
+        "demand": 2,
+        "contiguous": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,2261 @@
+{
+  "protocol": "schedulescope.dynamic/v1",
+  "type": "baseline",
+  "runId": "wetlands-v1",
+  "title": "潮间带 · 多机遥感观测",
+  "unit": "min",
+  "horizon": 88,
+  "resources": [
+    {
+      "id": "VIS",
+      "name": "可见光航机",
+      "group": "device"
+    },
+    {
+      "id": "IR",
+      "name": "热红外航机",
+      "group": "device"
+    },
+    {
+      "id": "SAR",
+      "name": "雷达航机",
+      "group": "device"
+    },
+    {
+      "id": "CPU-VIS",
+      "name": "VIS 处理器",
+      "group": "cpu"
+    },
+    {
+      "id": "CPU-IR",
+      "name": "IR 处理器",
+      "group": "cpu"
+    },
+    {
+      "id": "CPU-SAR",
+      "name": "SAR 处理器",
+      "group": "cpu"
+    },
+    {
+      "id": "BAY",
+      "name": "海湾接收站",
+      "group": "ground"
+    }
+  ],
+  "types": [
+    {
+      "id": "single",
+      "name": "单机采集"
+    },
+    {
+      "id": "joint",
+      "name": "联合采集"
+    },
+    {
+      "id": "cpu",
+      "name": "机上处理"
+    },
+    {
+      "id": "dl",
+      "name": "地面接收"
+    }
+  ],
+  "plans": [
+    {
+      "id": "window",
+      "name": "窗口先关闭",
+      "activities": [
+        {
+          "task": "CLIFF",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 0,
+          "end": 3
+        },
+        {
+          "task": "SAND",
+          "kind": "joint",
+          "resources": [
+            "VIS",
+            "IR"
+          ],
+          "start": 0,
+          "end": 4,
+          "event": 2
+        },
+        {
+          "task": "CLIFF",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 3,
+          "end": 6
+        },
+        {
+          "task": "SAND",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 4,
+          "end": 7
+        },
+        {
+          "task": "SAND",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 4,
+          "end": 6
+        },
+        {
+          "task": "FOG",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 4,
+          "end": 9,
+          "event": 3
+        },
+        {
+          "task": "REEF",
+          "kind": "joint",
+          "resources": [
+            "VIS",
+            "SAR"
+          ],
+          "start": 4,
+          "end": 9
+        },
+        {
+          "task": "CLIFF",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 9,
+          "end": 12
+        },
+        {
+          "task": "FOG",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 9,
+          "end": 11
+        },
+        {
+          "task": "REEF",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 9,
+          "end": 12
+        },
+        {
+          "task": "REEF",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 9,
+          "end": 12
+        },
+        {
+          "task": "BRINE",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 9,
+          "end": 13,
+          "event": 5
+        },
+        {
+          "task": "TIDE",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 9,
+          "end": 13
+        },
+        {
+          "task": "REEF",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 12,
+          "end": 15
+        },
+        {
+          "task": "BRINE",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 13,
+          "end": 16
+        },
+        {
+          "task": "TIDE",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 13,
+          "end": 15
+        },
+        {
+          "task": "DELTA",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 13,
+          "end": 16
+        },
+        {
+          "task": "SAND",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 15,
+          "end": 18
+        },
+        {
+          "task": "GULL",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 15,
+          "end": 18,
+          "event": 8
+        },
+        {
+          "task": "DELTA",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 16,
+          "end": 19
+        },
+        {
+          "task": "SAND",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 18,
+          "end": 20
+        },
+        {
+          "task": "GULL",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 18,
+          "end": 21
+        },
+        {
+          "task": "TIDE",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 18,
+          "end": 22,
+          "event": 9
+        },
+        {
+          "task": "KELP",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 18,
+          "end": 23
+        },
+        {
+          "task": "REEF",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 20,
+          "end": 22
+        },
+        {
+          "task": "FOG",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 22,
+          "end": 25
+        },
+        {
+          "task": "TIDE",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 22,
+          "end": 24
+        },
+        {
+          "task": "KELP",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 23,
+          "end": 26
+        },
+        {
+          "task": "DELTA",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 23,
+          "end": 26
+        },
+        {
+          "task": "PLUME",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 23,
+          "end": 28
+        },
+        {
+          "task": "TIDE",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 25,
+          "end": 28
+        },
+        {
+          "task": "DELTA",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 26,
+          "end": 29
+        },
+        {
+          "task": "BRINE",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 28,
+          "end": 30
+        },
+        {
+          "task": "PLUME",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 28,
+          "end": 31
+        },
+        {
+          "task": "MARSH",
+          "kind": "joint",
+          "resources": [
+            "IR",
+            "SAR"
+          ],
+          "start": 28,
+          "end": 32,
+          "event": 13
+        },
+        {
+          "task": "DELTA",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 30,
+          "end": 32
+        },
+        {
+          "task": "GULL",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 32,
+          "end": 35
+        },
+        {
+          "task": "MARSH",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 32,
+          "end": 34
+        },
+        {
+          "task": "MARSH",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 32,
+          "end": 35
+        },
+        {
+          "task": "OYSTER",
+          "kind": "joint",
+          "resources": [
+            "VIS",
+            "IR"
+          ],
+          "start": 32,
+          "end": 38,
+          "event": 14
+        },
+        {
+          "task": "KELP",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 35,
+          "end": 38
+        },
+        {
+          "task": "TIDE",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 38,
+          "end": 41
+        },
+        {
+          "task": "OYSTER",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 38,
+          "end": 41
+        },
+        {
+          "task": "OYSTER",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 38,
+          "end": 40
+        },
+        {
+          "task": "PLUME",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 38,
+          "end": 43
+        },
+        {
+          "task": "POOL",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 38,
+          "end": 42
+        },
+        {
+          "task": "MARSH",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 41,
+          "end": 44
+        },
+        {
+          "task": "POOL",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 42,
+          "end": 45
+        },
+        {
+          "task": "PLUME",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 43,
+          "end": 46
+        },
+        {
+          "task": "INLET",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 43,
+          "end": 47
+        },
+        {
+          "task": "DELTA",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 44,
+          "end": 46
+        },
+        {
+          "task": "POND",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 44,
+          "end": 47
+        },
+        {
+          "task": "OYSTER",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 46,
+          "end": 48
+        },
+        {
+          "task": "INLET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 47,
+          "end": 50
+        },
+        {
+          "task": "POND",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 47,
+          "end": 49
+        },
+        {
+          "task": "ISLET",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 47,
+          "end": 50
+        },
+        {
+          "task": "PLUME",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 48,
+          "end": 51
+        },
+        {
+          "task": "ISLET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 50,
+          "end": 52
+        },
+        {
+          "task": "DUNE",
+          "kind": "joint",
+          "resources": [
+            "VIS",
+            "IR"
+          ],
+          "start": 50,
+          "end": 54
+        },
+        {
+          "task": "MARSH",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 51,
+          "end": 54
+        },
+        {
+          "task": "OYSTER",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 54,
+          "end": 57
+        },
+        {
+          "task": "DUNE",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 54,
+          "end": 57
+        },
+        {
+          "task": "DUNE",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 54,
+          "end": 56
+        },
+        {
+          "task": "INLET",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 54,
+          "end": 58
+        },
+        {
+          "task": "POOL",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 57,
+          "end": 59
+        },
+        {
+          "task": "ISLET",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 57,
+          "end": 60
+        },
+        {
+          "task": "INLET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 58,
+          "end": 61
+        },
+        {
+          "task": "PLUME",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 59,
+          "end": 62
+        },
+        {
+          "task": "ISLET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 60,
+          "end": 62
+        },
+        {
+          "task": "POND",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 62,
+          "end": 65
+        },
+        {
+          "task": "INLET",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 65,
+          "end": 68
+        },
+        {
+          "task": "ISLET",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 68,
+          "end": 71
+        },
+        {
+          "task": "DUNE",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 71,
+          "end": 74
+        },
+        {
+          "task": "DUNE",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 74,
+          "end": 76
+        },
+        {
+          "task": "INLET",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 76,
+          "end": 79
+        },
+        {
+          "task": "ISLET",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 79,
+          "end": 82
+        }
+      ],
+      "alerts": [
+        {
+          "id": "CLIFF",
+          "score": 24,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 12,
+          "last": 12
+        },
+        {
+          "id": "SAND",
+          "score": 10,
+          "onTime": 2,
+          "products": 2,
+          "visits": 1,
+          "first": 18,
+          "last": 20
+        },
+        {
+          "id": "EGRET",
+          "score": 0,
+          "onTime": 0,
+          "products": 0,
+          "visits": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": "TIDE",
+          "score": 14,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 28,
+          "last": 41
+        },
+        {
+          "id": "REEF",
+          "score": 26,
+          "onTime": 2,
+          "products": 2,
+          "visits": 1,
+          "first": 15,
+          "last": 22
+        },
+        {
+          "id": "FOG",
+          "score": 0,
+          "onTime": 0,
+          "products": 1,
+          "visits": 1,
+          "first": 25,
+          "last": 25
+        },
+        {
+          "id": "DELTA",
+          "score": 20,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 32,
+          "last": 46
+        },
+        {
+          "id": "BRINE",
+          "score": 0,
+          "onTime": 0,
+          "products": 1,
+          "visits": 1,
+          "first": 30,
+          "last": 30
+        },
+        {
+          "id": "MARSH",
+          "score": 18,
+          "onTime": 2,
+          "products": 2,
+          "visits": 1,
+          "first": 44,
+          "last": 54
+        },
+        {
+          "id": "GULL",
+          "score": 8,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 35,
+          "last": 35
+        },
+        {
+          "id": "KELP",
+          "score": 0,
+          "onTime": 0,
+          "products": 1,
+          "visits": 1,
+          "first": 38,
+          "last": 38
+        },
+        {
+          "id": "REED",
+          "score": 0,
+          "onTime": 0,
+          "products": 0,
+          "visits": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": "OYSTER",
+          "score": 22,
+          "onTime": 2,
+          "products": 2,
+          "visits": 1,
+          "first": 48,
+          "last": 57
+        },
+        {
+          "id": "PLUME",
+          "score": 14,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 51,
+          "last": 62
+        },
+        {
+          "id": "POOL",
+          "score": 12,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 59,
+          "last": 59
+        },
+        {
+          "id": "POND",
+          "score": 0,
+          "onTime": 0,
+          "products": 1,
+          "visits": 1,
+          "first": 65,
+          "last": 65
+        },
+        {
+          "id": "ESTUARY",
+          "score": 0,
+          "onTime": 0,
+          "products": 0,
+          "visits": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": "DUNE",
+          "score": 10,
+          "onTime": 2,
+          "products": 2,
+          "visits": 1,
+          "first": 74,
+          "last": 76
+        },
+        {
+          "id": "INLET",
+          "score": 12,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 68,
+          "last": 79
+        },
+        {
+          "id": "ISLET",
+          "score": 22,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 71,
+          "last": 82
+        }
+      ],
+      "choices": [
+        {
+          "event": 2,
+          "at": 0,
+          "original": "SAND",
+          "alternative": "EGRET",
+          "option": 1,
+          "sat": "VIS",
+          "old": {
+            "start": 0,
+            "kind": "joint",
+            "team": [
+              "VIS",
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 0,
+            "kind": "single",
+            "team": [
+              "VIS"
+            ]
+          }
+        },
+        {
+          "event": 3,
+          "at": 4,
+          "original": "FOG",
+          "alternative": "TIDE",
+          "option": 2,
+          "sat": "IR",
+          "old": {
+            "start": 4,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 4,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 5,
+          "at": 9,
+          "original": "BRINE",
+          "alternative": "DELTA",
+          "option": 3,
+          "sat": "VIS",
+          "old": {
+            "start": 9,
+            "kind": "single",
+            "team": [
+              "VIS"
+            ]
+          },
+          "new": {
+            "start": 9,
+            "kind": "single",
+            "team": [
+              "VIS"
+            ]
+          }
+        },
+        {
+          "event": 8,
+          "at": 15,
+          "original": "GULL",
+          "alternative": "KELP",
+          "option": 4,
+          "sat": "SAR",
+          "old": {
+            "start": 15,
+            "kind": "single",
+            "team": [
+              "SAR"
+            ]
+          },
+          "new": {
+            "start": 15,
+            "kind": "single",
+            "team": [
+              "SAR"
+            ]
+          }
+        },
+        {
+          "event": 9,
+          "at": 18,
+          "original": "TIDE",
+          "alternative": "MARSH",
+          "option": 5,
+          "sat": "IR",
+          "old": {
+            "start": 18,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 18,
+            "kind": "joint",
+            "team": [
+              "IR",
+              "SAR"
+            ]
+          }
+        },
+        {
+          "event": 9,
+          "at": 18,
+          "original": "TIDE",
+          "alternative": "REED",
+          "option": 6,
+          "sat": "IR",
+          "old": {
+            "start": 18,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 18,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 13,
+          "at": 28,
+          "original": "MARSH",
+          "alternative": "GULL",
+          "option": 7,
+          "sat": "SAR",
+          "old": {
+            "start": 28,
+            "kind": "joint",
+            "team": [
+              "IR",
+              "SAR"
+            ]
+          },
+          "new": {
+            "start": 28,
+            "kind": "single",
+            "team": [
+              "SAR"
+            ]
+          }
+        },
+        {
+          "event": 13,
+          "at": 28,
+          "original": "MARSH",
+          "alternative": "REED",
+          "option": 8,
+          "sat": "IR",
+          "old": {
+            "start": 28,
+            "kind": "joint",
+            "team": [
+              "IR",
+              "SAR"
+            ]
+          },
+          "new": {
+            "start": 28,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 14,
+          "at": 32,
+          "original": "OYSTER",
+          "alternative": "REED",
+          "option": 9,
+          "sat": "IR",
+          "old": {
+            "start": 32,
+            "kind": "joint",
+            "team": [
+              "VIS",
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 32,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 14,
+          "at": 32,
+          "original": "OYSTER",
+          "alternative": "POOL",
+          "option": 10,
+          "sat": "VIS",
+          "old": {
+            "start": 32,
+            "kind": "joint",
+            "team": [
+              "VIS",
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 32,
+            "kind": "single",
+            "team": [
+              "VIS"
+            ]
+          }
+        },
+        {
+          "event": 14,
+          "at": 32,
+          "original": "OYSTER",
+          "alternative": "POND",
+          "option": 11,
+          "sat": "IR",
+          "old": {
+            "start": 32,
+            "kind": "joint",
+            "team": [
+              "VIS",
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 32,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "name": "单次价值优先",
+      "activities": [
+        {
+          "task": "CLIFF",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 0,
+          "end": 3
+        },
+        {
+          "task": "EGRET",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 0,
+          "end": 6,
+          "event": 2
+        },
+        {
+          "task": "TIDE",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 1,
+          "end": 5
+        },
+        {
+          "task": "CLIFF",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 3,
+          "end": 6
+        },
+        {
+          "task": "TIDE",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 5,
+          "end": 7
+        },
+        {
+          "task": "FOG",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 5,
+          "end": 10
+        },
+        {
+          "task": "CLIFF",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 6,
+          "end": 9
+        },
+        {
+          "task": "EGRET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 6,
+          "end": 9
+        },
+        {
+          "task": "DELTA",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 6,
+          "end": 9
+        },
+        {
+          "task": "EGRET",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 9,
+          "end": 11
+        },
+        {
+          "task": "DELTA",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 9,
+          "end": 12
+        },
+        {
+          "task": "FOG",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 10,
+          "end": 12
+        },
+        {
+          "task": "MARSH",
+          "kind": "joint",
+          "resources": [
+            "IR",
+            "SAR"
+          ],
+          "start": 10,
+          "end": 14,
+          "event": 6
+        },
+        {
+          "task": "BRINE",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 11,
+          "end": 15
+        },
+        {
+          "task": "TIDE",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 14,
+          "end": 17
+        },
+        {
+          "task": "MARSH",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 14,
+          "end": 16
+        },
+        {
+          "task": "MARSH",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 14,
+          "end": 17
+        },
+        {
+          "task": "KELP",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 14,
+          "end": 19,
+          "event": 8
+        },
+        {
+          "task": "BRINE",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 15,
+          "end": 18
+        },
+        {
+          "task": "DELTA",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 16,
+          "end": 19
+        },
+        {
+          "task": "FOG",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 17,
+          "end": 20
+        },
+        {
+          "task": "KELP",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 19,
+          "end": 22
+        },
+        {
+          "task": "DELTA",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 19,
+          "end": 22
+        },
+        {
+          "task": "GULL",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 19,
+          "end": 22
+        },
+        {
+          "task": "DELTA",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 20,
+          "end": 22
+        },
+        {
+          "task": "TIDE",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 20,
+          "end": 24,
+          "event": 11
+        },
+        {
+          "task": "MARSH",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 22,
+          "end": 25
+        },
+        {
+          "task": "GULL",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 22,
+          "end": 25
+        },
+        {
+          "task": "TIDE",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 24,
+          "end": 26
+        },
+        {
+          "task": "OYSTER",
+          "kind": "joint",
+          "resources": [
+            "VIS",
+            "IR"
+          ],
+          "start": 24,
+          "end": 30,
+          "event": 12
+        },
+        {
+          "task": "KELP",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 25,
+          "end": 28
+        },
+        {
+          "task": "GULL",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 28,
+          "end": 31
+        },
+        {
+          "task": "OYSTER",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 30,
+          "end": 33
+        },
+        {
+          "task": "OYSTER",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 30,
+          "end": 32
+        },
+        {
+          "task": "POOL",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 30,
+          "end": 34
+        },
+        {
+          "task": "POND",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 30,
+          "end": 33,
+          "event": 14
+        },
+        {
+          "task": "GULL",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 31,
+          "end": 34,
+          "event": 15
+        },
+        {
+          "task": "MARSH",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 33,
+          "end": 36
+        },
+        {
+          "task": "POND",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 33,
+          "end": 35
+        },
+        {
+          "task": "POOL",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 34,
+          "end": 37
+        },
+        {
+          "task": "GULL",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 34,
+          "end": 37
+        },
+        {
+          "task": "PLUME",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 34,
+          "end": 39
+        },
+        {
+          "task": "BRINE",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 36,
+          "end": 38
+        },
+        {
+          "task": "REED",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 36,
+          "end": 40
+        },
+        {
+          "task": "DELTA",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 38,
+          "end": 40
+        },
+        {
+          "task": "PLUME",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 39,
+          "end": 42
+        },
+        {
+          "task": "TIDE",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 40,
+          "end": 43
+        },
+        {
+          "task": "REED",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 40,
+          "end": 42
+        },
+        {
+          "task": "POOL",
+          "kind": "single",
+          "resources": [
+            "VIS"
+          ],
+          "start": 40,
+          "end": 44
+        },
+        {
+          "task": "INLET",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 42,
+          "end": 46
+        },
+        {
+          "task": "OYSTER",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 43,
+          "end": 46
+        },
+        {
+          "task": "POOL",
+          "kind": "cpu",
+          "resources": [
+            "CPU-VIS"
+          ],
+          "start": 44,
+          "end": 47
+        },
+        {
+          "task": "OYSTER",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 46,
+          "end": 48
+        },
+        {
+          "task": "INLET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 46,
+          "end": 49
+        },
+        {
+          "task": "ISLET",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 46,
+          "end": 49
+        },
+        {
+          "task": "POOL",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 48,
+          "end": 50
+        },
+        {
+          "task": "ISLET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 49,
+          "end": 51
+        },
+        {
+          "task": "INLET",
+          "kind": "single",
+          "resources": [
+            "SAR"
+          ],
+          "start": 49,
+          "end": 53
+        },
+        {
+          "task": "POND",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 50,
+          "end": 53
+        },
+        {
+          "task": "GULL",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 53,
+          "end": 56
+        },
+        {
+          "task": "INLET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-SAR"
+          ],
+          "start": 53,
+          "end": 56
+        },
+        {
+          "task": "ISLET",
+          "kind": "single",
+          "resources": [
+            "IR"
+          ],
+          "start": 53,
+          "end": 56,
+          "event": 22
+        },
+        {
+          "task": "PLUME",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 56,
+          "end": 59
+        },
+        {
+          "task": "ISLET",
+          "kind": "cpu",
+          "resources": [
+            "CPU-IR"
+          ],
+          "start": 56,
+          "end": 58
+        },
+        {
+          "task": "REED",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 59,
+          "end": 62
+        },
+        {
+          "task": "POOL",
+          "kind": "dl",
+          "resources": [
+            "VIS",
+            "BAY"
+          ],
+          "start": 62,
+          "end": 64
+        },
+        {
+          "task": "INLET",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 64,
+          "end": 67
+        },
+        {
+          "task": "ISLET",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 67,
+          "end": 70
+        },
+        {
+          "task": "INLET",
+          "kind": "dl",
+          "resources": [
+            "SAR",
+            "BAY"
+          ],
+          "start": 70,
+          "end": 73
+        },
+        {
+          "task": "ISLET",
+          "kind": "dl",
+          "resources": [
+            "IR",
+            "BAY"
+          ],
+          "start": 73,
+          "end": 76
+        }
+      ],
+      "alerts": [
+        {
+          "id": "CLIFF",
+          "score": 24,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 9,
+          "last": 9
+        },
+        {
+          "id": "SAND",
+          "score": 0,
+          "onTime": 0,
+          "products": 0,
+          "visits": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": "EGRET",
+          "score": 22,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 11,
+          "last": 11
+        },
+        {
+          "id": "TIDE",
+          "score": 14,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 17,
+          "last": 43
+        },
+        {
+          "id": "REEF",
+          "score": 0,
+          "onTime": 0,
+          "products": 0,
+          "visits": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": "FOG",
+          "score": 11,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 20,
+          "last": 20
+        },
+        {
+          "id": "DELTA",
+          "score": 20,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 22,
+          "last": 40
+        },
+        {
+          "id": "BRINE",
+          "score": 0,
+          "onTime": 0,
+          "products": 1,
+          "visits": 1,
+          "first": 38,
+          "last": 38
+        },
+        {
+          "id": "MARSH",
+          "score": 18,
+          "onTime": 2,
+          "products": 2,
+          "visits": 1,
+          "first": 25,
+          "last": 36
+        },
+        {
+          "id": "GULL",
+          "score": 8,
+          "onTime": 1,
+          "products": 2,
+          "visits": 2,
+          "first": 31,
+          "last": 56
+        },
+        {
+          "id": "KELP",
+          "score": 11,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 28,
+          "last": 28
+        },
+        {
+          "id": "REED",
+          "score": 6,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 62,
+          "last": 62
+        },
+        {
+          "id": "OYSTER",
+          "score": 22,
+          "onTime": 2,
+          "products": 2,
+          "visits": 1,
+          "first": 46,
+          "last": 48
+        },
+        {
+          "id": "PLUME",
+          "score": 7,
+          "onTime": 1,
+          "products": 1,
+          "visits": 1,
+          "first": 59,
+          "last": 59
+        },
+        {
+          "id": "POOL",
+          "score": 24,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 50,
+          "last": 64
+        },
+        {
+          "id": "POND",
+          "score": 0,
+          "onTime": 0,
+          "products": 1,
+          "visits": 1,
+          "first": 53,
+          "last": 53
+        },
+        {
+          "id": "ESTUARY",
+          "score": 0,
+          "onTime": 0,
+          "products": 0,
+          "visits": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": "DUNE",
+          "score": 0,
+          "onTime": 0,
+          "products": 0,
+          "visits": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": "INLET",
+          "score": 12,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 67,
+          "last": 73
+        },
+        {
+          "id": "ISLET",
+          "score": 22,
+          "onTime": 2,
+          "products": 2,
+          "visits": 2,
+          "first": 70,
+          "last": 76
+        }
+      ],
+      "choices": [
+        {
+          "event": 2,
+          "at": 0,
+          "original": "EGRET",
+          "alternative": "SAND",
+          "option": 1,
+          "sat": "VIS",
+          "old": {
+            "start": 0,
+            "kind": "single",
+            "team": [
+              "VIS"
+            ]
+          },
+          "new": {
+            "start": 0,
+            "kind": "joint",
+            "team": [
+              "VIS",
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 6,
+          "at": 10,
+          "original": "MARSH",
+          "alternative": "TIDE",
+          "option": 2,
+          "sat": "IR",
+          "old": {
+            "start": 10,
+            "kind": "joint",
+            "team": [
+              "IR",
+              "SAR"
+            ]
+          },
+          "new": {
+            "start": 10,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 8,
+          "at": 14,
+          "original": "KELP",
+          "alternative": "GULL",
+          "option": 3,
+          "sat": "SAR",
+          "old": {
+            "start": 14,
+            "kind": "single",
+            "team": [
+              "SAR"
+            ]
+          },
+          "new": {
+            "start": 14,
+            "kind": "single",
+            "team": [
+              "SAR"
+            ]
+          }
+        },
+        {
+          "event": 11,
+          "at": 20,
+          "original": "TIDE",
+          "alternative": "REED",
+          "option": 4,
+          "sat": "IR",
+          "old": {
+            "start": 20,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 20,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 12,
+          "at": 24,
+          "original": "OYSTER",
+          "alternative": "REED",
+          "option": 5,
+          "sat": "IR",
+          "old": {
+            "start": 24,
+            "kind": "joint",
+            "team": [
+              "VIS",
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 24,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 14,
+          "at": 30,
+          "original": "POND",
+          "alternative": "REED",
+          "option": 6,
+          "sat": "IR",
+          "old": {
+            "start": 30,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 30,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          }
+        },
+        {
+          "event": 15,
+          "at": 31,
+          "original": "GULL",
+          "alternative": "PLUME",
+          "option": 7,
+          "sat": "SAR",
+          "old": {
+            "start": 31,
+            "kind": "single",
+            "team": [
+              "SAR"
+            ]
+          },
+          "new": {
+            "start": 31,
+            "kind": "single",
+            "team": [
+              "SAR"
+            ]
+          }
+        },
+        {
+          "event": 22,
+          "at": 53,
+          "original": "ISLET",
+          "alternative": "DUNE",
+          "option": 8,
+          "sat": "IR",
+          "old": {
+            "start": 53,
+            "kind": "single",
+            "team": [
+              "IR"
+            ]
+          },
+          "new": {
+            "start": 53,
+            "kind": "joint",
+            "team": [
+              "VIS",
+              "IR"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

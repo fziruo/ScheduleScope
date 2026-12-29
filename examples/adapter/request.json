@@ -1,0 +1,11 @@
+{
+  "protocol": "schedulescope.replay/v1",
+  "type": "request",
+  "runId": "line-01-v1",
+  "planId": "fifo",
+  "step": 1,
+  "at": 0,
+  "original": "J01",
+  "alternative": "J02",
+  "requestId": "example-fifo-001"
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScheduleScope Replay v1 · Response",
+  "description": "成功时返回完整排程，失败时返回错误代码和说明。两类响应都须完整回传原请求，由接收方核对。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150,
+      "not": {
+        "pattern": "^\\s|\\s$|[\\u0000-\\u001F\\u007F-\\u009F\\uD800-\\uDFFF]"
+      }
+    },
+    "time": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "step": {
+      "description": "分派顺序，从 1 开始，指向原方案的 activities 数组。",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16000
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "type",
+        "request",
+        "activities"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "schedulescope.replay/v1"
+        },
+        "type": {
+          "const": "result"
+        },
+        "request": {
+          "$ref": "#/$defs/request"
+        },
+        "activities": {
+          "$ref": "#/$defs/activities"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "type",
+        "request",
+        "code",
+        "message"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "schedulescope.replay/v1"
+        },
+        "type": {
+          "const": "error"
+        },
+        "request": {
+          "$ref": "#/$defs/request"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "not": {
+            "pattern": "^\\s|\\s$|[\\u0000-\\u001F\\u007F-\\u009F\\uD800-\\uDFFF]"
+          }
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "not": {
+            "pattern": "^\\s|\\s$|[\\u0000-\\u001F\\u007F-\\u009F\\uD800-\\uDFFF]"
+          }
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "type",
+        "runId",
+        "planId",
+        "step",
+        "at",
+        "original",
+        "alternative",
+        "requestId"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "schedulescope.replay/v1"
+        },
+        "type": {
+          "const": "request"
+        },
+        "runId": {
+          "$ref": "#/$defs/id"
+        },
+        "planId": {
+          "$ref": "#/$defs/id"
+        },
+        "step": {
+          "$ref": "#/$defs/step"
+        },
+        "at": {
+          "$ref": "#/$defs/time"
+        },
+        "original": {
+          "$ref": "#/$defs/id"
+        },
+        "alternative": {
+          "$ref": "#/$defs/id"
+        },
+        "requestId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "activities": {
+      "description": "完整排程，数组顺序即分派顺序。每个任务至少有一个活动，同一任务各阶段串行执行。应用程序须校验引用、活动时间、资源冲突及任务覆盖。",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16000,
+      "items": {
+        "$ref": "#/$defs/activity"
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "kind",
+        "start",
+        "end",
+        "resources"
+      ],
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "$ref": "#/$defs/time"
+        },
+        "end": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10000000000
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    }
+  }
+}

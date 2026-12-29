@@ -1,0 +1,410 @@
+// References describe the problems. Charts and required observations are ScheduleScope design suggestions.
+(function catalog(S){
+  'use strict';
+  // Each guide names a real figure from the bundled synthetic data, independent of the suggested future views.
+  S.guides={
+    flow:{focus:'B',kind:'frontier',note:'4 个工件均依次在 3 台机器上加工，所有机器使用相同的工件次序，每步尽早开工。枚举 24 种次序。ACBD 工期最短，BDCA 平均时延最低。字母表示工件的先后顺序。'},
+    cpu:{focus:'UI-1',kind:'margin',note:'单核、无 I/O 和切换开销。时间片为 3 ms 时，UI-1 提前 11 ms 完成，后台线程 BG-1 却晚了 26 ms。截止时间为示例设定。'},
+    gpu:{focus:'B04',kind:'parallel',note:'9 批数据在起点一同提交。三条流按批次轮转，各流依次传入、计算、传回。三个简化引擎各自互斥，34 ms 内有至少两个引擎同时忙碌。空档包含流内依赖。'},
+    hpc:{focus:'C',kind:'parallel',note:'6 个同构节点，时长已知。短作业 C、D、E 提前填入空档，作业 B 仍在第 18 分钟开始。仅演示这次回填，未运行 Slurm。'},
+    shop:{focus:'J01',kind:'queues',note:'6 件工件各经过 3 道工序。短工序优先让按时工件从 1 件增至 3 件，最后完工却从第 33 分钟推迟到第 36 分钟。'},
+    rail:{focus:'W1',kind:'task',note:'单线 3 个区间，每段同一时刻只允许一列车。W1 先过中段时早到 6 分钟，W2 晚到 16 分钟。两组为给定时刻表，站内容量与安全间隔未建模。'},
+    astro:{focus:'GRB-11',kind:'margin',note:'在相同的合成观测任务中比较两种派发顺序。GRB-11 的观测结束时刻相同，处理与下传前的等待合计少了 19 分钟。未做轨道传播。'},
+    compute:{focus:'DET-11',kind:'queues',note:'按下一阶段分解等待。比较上行、推理、后处理与回传。后处理允许迁移到空闲 GPU，未计迁移成本。'}
+  };
+  S.catalog=[
+    {
+      group: "计算机体系结构与系统",
+      title: "CPU 线程与时间片",
+      aspect: "状态",
+      question: "线程被唤醒后多久才上核？抢占让哪些短任务更快响应？",
+      visual: "就绪、运行、阻塞的状态带与首次响应分布",
+      needs: "唤醒、切入、切出、线程状态和核号。无 I/O 的合成例可直接计算等待，实测需排除睡眠。",
+      source: "Perfetto · CPU 调度",
+      url: "https://perfetto.dev/docs/data-sources/cpu-scheduling",
+      sample: "cpu",
+      keywords: "线程 OS 操作系统 Round Robin RR FCFS preemption 抢占"
+    },
+    {
+      group: "计算机体系结构与系统",
+      title: "CPU 乱序指令发射",
+      aspect: "依赖",
+      question: "指令卡在操作数依赖，还是执行端口竞争？",
+      visual: "指令依赖图联动端口压力热图",
+      needs: "指令、依赖边、发射及执行周期、端口模型。llvm-mca 提供模型估计，实际芯片行为还需验证。",
+      source: "LLVM · llvm-mca",
+      url: "https://llvm.org/docs/CommandGuide/llvm-mca.html",
+      keywords: "微架构 CPU 指令级并行 乱序 pipeline issue dispatch"
+    },
+    {
+      group: "计算机体系结构与系统",
+      title: "实时系统周期任务",
+      aspect: "窗口",
+      question: "哪个周期耗尽预算，哪次实例错过截止？",
+      visual: "周期预算阶梯线与截止余量分布",
+      needs: "每次释放、运行预算、补充时刻、周期与相对截止。区分周期和实例。",
+      source: "Linux · SCHED_DEADLINE",
+      url: "https://docs.kernel.org/scheduler/sched-deadline.html",
+      keywords: "RTOS EDF CBS 嵌入式 CPU 实时"
+    },
+    {
+      group: "计算机体系结构与系统",
+      title: "GPU 多流与数据搬运",
+      aspect: "并行",
+      question: "拷贝与计算重叠了多久？总耗时缩短了多少？",
+      visual: "按引擎分轨，叠加同时忙碌的引擎数",
+      needs: "流 ID、事件依赖、开始与结束时间、引擎类别。流表示有序工作序列，实际硬件能否重叠取决于设备与依赖。",
+      source: "NVIDIA · Nsight Systems",
+      url: "https://docs.nvidia.com/nsight-systems/UserGuide/index.html",
+      sample: "gpu",
+      keywords: "CUDA stream kernel H2D D2H memcpy GPU 计算 拷贝"
+    },
+    {
+      group: "计算机体系结构与系统",
+      title: "GPU 线程块驻留",
+      aspect: "容量",
+      question: "为什么一个 SM 还能容纳线程，却放不下另一个线程块？",
+      visual: "寄存器、共享内存与线程块的容量对照图",
+      needs: "每块线程数、寄存器和共享内存用量、SM 上限。没有块级驻留记录时只估算容量上限。",
+      source: "NVIDIA · CUDA 编程指南",
+      url: "https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html",
+      keywords: "GPU SM block occupancy CTA CUDA 占用率"
+    },
+    {
+      group: "计算机体系结构与系统",
+      title: "GPU warp 指令发射",
+      aspect: "统计",
+      question: "活跃 warp 多时，有多少满足发射条件？等待原因集中在哪里？",
+      visual: "分内核对照 active、eligible、issued 指标与停顿原因分布",
+      needs: "保留每个指标的单位、分母、采样范围与硬件型号。采样状态不能还原每个 warp 的逐周期顺序。",
+      source: "NVIDIA · Nsight Compute",
+      url: "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html",
+      keywords: "GPU CUDA 线程束 hardware scheduler stall SM warp profiler"
+    },
+    {
+      group: "计算机体系结构与系统",
+      title: "磁盘 I/O 调度",
+      aspect: "容量",
+      question: "重负载时低权重队列长期拿不到服务吗？",
+      visual: "累计服务字节曲线与加权份额偏差",
+      needs: "队列、权重、请求字节数、派发与完成事件。忙碌时间和传输字节量需分开统计。",
+      source: "Linux · BFQ",
+      url: "https://docs.kernel.org/block/bfq-iosched.html",
+      keywords: "存储 硬盘 SSD disk Linux IO 公平性"
+    },
+    {
+      group: "计算机体系结构与系统",
+      title: "时间敏感网络",
+      aspect: "窗口",
+      question: "数据包到达时错过了哪一轮发送窗口？",
+      visual: "周期折叠图，将门控窗口与包到达相位叠加",
+      needs: "流量类别、门控表、周期基准、包入队与发送时间，统一时钟。",
+      source: "Linux · TAPRIO",
+      url: "https://man7.org/linux/man-pages/man8/tc-taprio.8.html",
+      keywords: "TSN 网络 以太网 流量 gate Ethernet"
+    },
+    {
+      group: "云计算与人工智能",
+      title: "GPU 集群放置",
+      aspect: "容量",
+      question: "集群还有很多空闲显卡，为什么大作业仍需等待？",
+      visual: "各节点空闲卡数热图与可容纳作业数",
+      needs: "节点归属、申请量、实际放置、占用时间与整机约束。资源请求和采样利用率分别显示。",
+      source: "阿里巴巴 · GPU 集群公开轨迹",
+      url: "https://github.com/alibaba/clusterdata/blob/master/cluster-trace-gpu-v2020/README.md",
+      keywords: "GPU cluster trace 调度碎片 训练"
+    },
+    {
+      group: "云计算与人工智能",
+      title: "超算作业回填",
+      aspect: "并行",
+      question: "哪些小作业能提前运行，又保住大作业的预计开始时间？",
+      visual: "并行度曲线对照预留时刻与实际开工时间",
+      needs: "所需节点、请求时限、候选开始时刻与优先级。合成例只演示一次预留和回填。",
+      source: "Slurm · Backfill",
+      url: "https://slurm.schedmd.com/sched_config.html",
+      sample: "hpc",
+      keywords: "HPC slurm reservation backfilling 并行 超算"
+    },
+    {
+      group: "云计算与人工智能",
+      title: "容器抢占",
+      aspect: "状态",
+      question: "高优先级 Pod 获得资源时，哪些工作负载被迫重启？",
+      visual: "节点资源堆叠图与抢占事件连线",
+      needs: "Pod 优先级、资源请求、调度失败、驱逐和重新启动事件，跨实例需有工作负载 ID。",
+      source: "Kubernetes · 优先级与抢占",
+      url: "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/",
+      keywords: "容器编排 K8s kubernetes cloud pod"
+    },
+    {
+      group: "云计算与人工智能",
+      title: "大模型连续批处理",
+      aspect: "容量",
+      question: "长提示词进入批次后，其他请求的逐 token 延迟怎样变化？",
+      visual: "每轮预填充和解码 token 堆叠图，联动首 token 时延分布",
+      needs: "每轮批次成员、token 数、到达、首次输出和后续输出时间。缓存压力需单独记录。",
+      source: "vLLM · 调优与分块预填充",
+      url: "https://docs.vllm.ai/en/stable/configuration/optimization/",
+      keywords: "LLM 推理 大语言模型 prefill decode TTFT ITL KV cache GPU"
+    },
+    {
+      group: "云计算与人工智能",
+      title: "分布式训练流水线",
+      aspect: "依赖",
+      question: "哪个阶段等待上游激活或梯度，留下多少空闲时间？",
+      visual: "微批次跨设备路径与每个阶段空闲率",
+      needs: "微批次、阶段、前向和反向操作、通信事件及依赖。无法仅从空白区确定空闲原因。",
+      source: "PyTorch · 流水线并行",
+      url: "https://docs.pytorch.org/docs/stable/distributed.pipelining.html",
+      keywords: "GPU pipeline 1F1B GPipe 气泡 模型训练"
+    },
+    {
+      group: "云计算与人工智能",
+      title: "科学工作流",
+      aspect: "依赖",
+      question: "优化哪条分支才能缩短整个计算流程？",
+      visual: "按实际时长布局的 DAG 与关键路径",
+      needs: "前驱、运行时间、数据传输和资源顺序。只算逻辑依赖时，关键路径给出工期下界。",
+      source: "WfCommons · 工作流格式",
+      url: "https://wfcommons.org/format",
+      keywords: "科学计算 DAG workflow 云计算 数据流"
+    },
+    {
+      group: "云计算与人工智能",
+      title: "边缘计算与推理",
+      aspect: "依赖",
+      question: "更早开始推理的请求，为什么反而更晚返回？",
+      visual: "按阶段分层的等待队列与端到端余量轨迹",
+      needs: "到达、传输、推理、后处理、返回区间与截止。跨设备测量需校准时钟。",
+      source: "移动边缘计算中的通信与计算权衡",
+      url: "https://arxiv.org/abs/1903.10837",
+      sample: "compute",
+      keywords: "算力调度 边缘卸载 MEC 推理 GPU"
+    },
+    {
+      group: "制造与项目管理",
+      title: "作业车间",
+      aspect: "依赖",
+      question: "工件走不同路线时，哪台机器前的排队最长？",
+      visual: "工件流经设备的路径图与工序前等待分布",
+      needs: "工序先后、指定机器、加工时长和起止时间。机器顺序与工艺顺序需要同时保留。",
+      source: "OR-Library · Job Shop 算例",
+      url: "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/jobshopinfo.html",
+      sample: "shop",
+      keywords: "JSSP job shop 作业车间 工序排程 OR-tools"
+    },
+    {
+      group: "制造与项目管理",
+      title: "柔性作业车间",
+      aspect: "选择",
+      question: "同一道工序换机加工后，拥塞转移到了哪里？",
+      visual: "工序与候选设备的二部图，按负载着色",
+      needs: "候选机集合、各机加工时长与实际分配。仅有中选设备时无法比较替代选择。",
+      source: "PyJobShop · 调度模型",
+      url: "https://github.com/PyJobShop/PyJobShop/blob/main/README.md",
+      keywords: "FJSP flexible job shop 替代机 换型"
+    },
+    {
+      group: "制造与项目管理",
+      title: "流水车间",
+      aspect: "并行",
+      question: "改变工件顺序，最短工期和最小平均时延能同时实现吗？",
+      visual: "工期与平均时延的非支配前沿，联动任务差异图",
+      sample: "flow",
+      needs: "各工件的统一工序路线、加工时长矩阵与开工时间。断料原因需结合缓冲区状态。",
+      source: "OR-Library · Flow Shop 算例",
+      url: "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/flowshopinfo.html",
+      keywords: "PFSP flow shop 排列流水车间"
+    },
+    {
+      group: "制造与项目管理",
+      title: "半导体晶圆制造",
+      aspect: "状态",
+      question: "同一批晶圆反复经过某类机台时，在制品在哪里累积？",
+      visual: "按工艺步次分层的在制品曲线与重入路径",
+      needs: "批次、工艺步次、机台组、入队和出队时刻。不能把同一批次的多次访问合并。",
+      source: "NIST · 晶圆厂建模报告",
+      url: "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir7236.pdf",
+      keywords: "晶圆厂 wafer fab 半导体 重入 WIP"
+    },
+    {
+      group: "制造与项目管理",
+      title: "资源受限项目",
+      aspect: "容量",
+      question: "几项工作同时开工时，哪个工种的需求超过供给？",
+      visual: "项目依赖图与按工种堆叠的容量曲线",
+      needs: "工作包、前置关系、持续时间、各类资源需求和可用量。",
+      source: "PSPLIB · 项目调度算例",
+      url: "https://www.om-db.wi.tum.de/psplib/library.php",
+      keywords: "RCPSP 项目管理 工地 计划 可再生资源"
+    },
+    {
+      group: "交通与物流",
+      title: "列车运行与会让",
+      aspect: "空间",
+      question: "一列车在会让站多停几分钟，延误怎样传到后车？",
+      visual: "时间与里程运行图，标出单线区间和会让点",
+      needs: "线路拓扑、方向、进出区间时刻、计划与实绩。跨线路时需要分支坐标。",
+      source: "Flatland · 铁路调度挑战",
+      url: "https://www.aicrowd.com/challenges/flatland",
+      sample: "rail",
+      keywords: "火车 轨道 铁路 列车 重调度 train"
+    },
+    {
+      group: "交通与物流",
+      title: "仓储多机器人",
+      aspect: "空间",
+      question: "最拥堵的路口在哪里？是否出现对向交换位置？",
+      visual: "网格访问热图与冲突时刻的局部路径回放",
+      needs: "栅格地图、逐步位置、起终点与同格、对向边的冲突规则。公开地图和任务还需配解路径。",
+      source: "Moving AI · MAPF 基准",
+      url: "https://www.movingai.com/benchmarks/mapf.html",
+      keywords: "AGV AMR MAPF 路径规划 仓库"
+    },
+    {
+      group: "交通与物流",
+      title: "带时间窗配送",
+      aspect: "窗口",
+      question: "哪一站的绕行消耗了后续客户的时间余量？",
+      visual: "线路地图联动沿途服务时间窗与余量折线",
+      needs: "客户坐标、旅行时间、服务时长、到离时刻及允许窗口。",
+      source: "OR-Tools · VRPTW",
+      url: "https://developers.google.com/optimization/routing/vrptw",
+      keywords: "车辆路径 VRPTW 物流 配送 外卖"
+    },
+    {
+      group: "交通与物流",
+      title: "机场降落排序",
+      aspect: "窗口",
+      question: "调整前后机顺序后，谁偏离了目标落地时刻？",
+      visual: "各航班允许区间叠加目标点与实绩点，标注间隔余量",
+      needs: "最早、目标和最晚时刻，机对间隔矩阵及跑道。一个截止字段不足以描述前后机间隔。",
+      source: "OR-Library · 飞机降落算例",
+      url: "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/airlandinfo.html",
+      keywords: "飞机 航班 航空 runway landing"
+    },
+    {
+      group: "交通与物流",
+      title: "港口泊位与岸桥",
+      aspect: "空间",
+      question: "岸线还有空位时，为什么下一艘船仍要等待？",
+      visual: "时间与岸线位置矩形图，辅以岸桥数量曲线",
+      needs: "船长、泊位起点、靠离时间和分时岸桥配置。",
+      source: "EJOR · 泊位与岸桥联合调度",
+      url: "https://www.sciencedirect.com/science/article/pii/S0377221716302417",
+      keywords: "海运 berth quay crane 集装箱 码头"
+    },
+    {
+      group: "人力与教育",
+      title: "护士多周排班",
+      aspect: "容量",
+      question: "哪些班次缺关键技能？夜班是否集中在少数人？",
+      visual: "日期与班次的技能缺口热图，联动个人夜班分布",
+      needs: "岗位需求、资格、排班、偏好与上周末连续工作状态。",
+      source: "INRC-II · 护士排班竞赛",
+      url: "https://mobiz.vives.be/inrc2/wp-content/uploads/2014/10/INRC2.pdf",
+      keywords: "医护 人员 nurse rostering 值班 医院 公平性"
+    },
+    {
+      group: "人力与教育",
+      title: "考试编排",
+      aspect: "选择",
+      question: "哪些考试因共享考生而不能排在同一时段？",
+      visual: "按共同考生人数加权的冲突矩阵与时段着色图",
+      needs: "匿名选课关系、考试时长、时段与考场容量。",
+      source: "Timefold · ITC 2007 考试模型",
+      url: "https://docs.timefold.ai/timefold-solver/0.8.x/use-cases-and-examples/exam-timetabling/exam-timetabling",
+      keywords: "排考 大学 考场 图着色 exam"
+    },
+    {
+      group: "人力与教育",
+      title: "学校排课",
+      aspect: "选择",
+      question: "解决教师撞课后，学生一天的空档变多了吗？",
+      visual: "按班级或教师切换的周历与空档分布",
+      needs: "课程、教师、学生组、教室、可用节次与偏好。",
+      source: "Timefold · 学校排课",
+      url: "https://timefold.ai/use-case/school-timetabling",
+      keywords: "timetable 教务 周课表 排课 school"
+    },
+    {
+      group: "能源与电力",
+      title: "发电机组启停",
+      aspect: "容量",
+      question: "高峰前必须提前开哪台机组，才能跟上负荷爬升？",
+      visual: "堆叠出力与需求折线，标出启停区间和爬坡限制",
+      needs: "机组开关状态、功率、爬坡速率、最短开停时间和需求。",
+      source: "PyPSA · Unit commitment",
+      url: "https://docs.pypsa.org/stable/examples/unit-commitment/",
+      keywords: "电网 电力 调峰 机组组合 UC"
+    },
+    {
+      group: "能源与电力",
+      title: "储能充放电",
+      aspect: "状态",
+      question: "价格最高时，电池还剩多少能量可以释放？",
+      visual: "正负功率柱与对齐的荷电状态、价格曲线",
+      needs: "初始荷电量、充放电效率、功率序列、步长、能量上下限与价格。区分能量和功率单位。",
+      source: "PyPSA · 储能约束",
+      url: "https://docs.pypsa.org/latest/api/networks/constraints/",
+      keywords: "电池 SOC BESS 电价 energy storage"
+    },
+    {
+      group: "能源与电力",
+      title: "电动汽车充电",
+      aspect: "容量",
+      question: "在同一配电上限下，有多少车辆离场时仍缺电？",
+      visual: "站级功率堆叠图和逐车离场能量缺口分布",
+      needs: "接入和离场时间、请求电量、实际功率、站级和分路限制。",
+      source: "Caltech · ACN-Sim",
+      url: "https://ev.caltech.edu/assets/pub/ACN_Sim_Open_Source_Simulator.pdf",
+      keywords: "EV 充电桩 车网互动 ACN"
+    },
+    {
+      group: "天文与航天",
+      title: "空间瞬变源响应",
+      aspect: "窗口",
+      question: "突发目标能否在科学时限内完成观测、处理和下传？",
+      visual: "截止余量散点与单目标余量轨迹",
+      needs: "触发、观测区间、处理、下传、科学时限及权重。演示用合成多星任务，不复刻 Swift 任务流程。",
+      source: "NASA · Swift 观测策略",
+      url: "https://swift.gsfc.nasa.gov/about_swift/mission_flow/",
+      sample: "astro",
+      keywords: "时域天文 GRB 卫星 伽马射线暴 瞬变"
+    },
+    {
+      group: "天文与航天",
+      title: "地面巡天",
+      aspect: "选择",
+      question: "天气改变时哪些天区失去机会，哪些被优先复访？",
+      visual: "天球覆盖图、重访间隔分布与候选评分图",
+      needs: "候选天区、可观测掩膜、天气、历史访问与各项评分。",
+      source: "Rubin · 巡天调度架构",
+      url: "https://rubin-scheduler.lsst.io/fbs-arch.html",
+      keywords: "望远镜 天文 时域 巡天 视场 调度 接口"
+    },
+    {
+      group: "天文与航天",
+      title: "敏捷卫星对地成像",
+      aspect: "窗口",
+      question: "相邻任务间姿态转换是否挤掉了下一个可用窗口？",
+      visual: "可见窗口与已选曝光叠加图，联动转向时间矩阵",
+      needs: "每目标多个可见窗口、候选姿态、成像时长、任务对转换时间。",
+      source: "多敏捷卫星观测调度研究",
+      url: "https://arxiv.org/abs/1912.00374",
+      keywords: "遥感 卫星观测 EO 卫星调度 地球观测"
+    },
+    {
+      group: "天文与航天",
+      title: "深空通信天线分配",
+      aspect: "选择",
+      question: "多任务争用同一天线时，谁的通信需求长期得不到满足？",
+      visual: "天线与任务候选关系图，联动分任务的请求满足率",
+      needs: "可见区间、候选天线、请求时长、优先级、实际分配和未满足请求。",
+      source: "NASA · 深空网调度研究",
+      url: "https://ntrs.nasa.gov/citations/20220001560",
+      keywords: "DSN 测控 地面站 深空 通信 卫星"
+    }
+  ];
+})(globalThis.Scope ||= {});

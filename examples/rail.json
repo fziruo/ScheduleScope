@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "title": "单线列车会让",
+  "unit": "min",
+  "origin": 480,
+  "horizon": 64,
+  "domain": "generic",
+  "traceOnly": false,
+  "resources": [
+    {
+      "id": "A–B",
+      "name": "A–B",
+      "icon": "layers"
+    },
+    {
+      "id": "B–C",
+      "name": "B–C",
+      "icon": "layers"
+    },
+    {
+      "id": "C–D",
+      "name": "C–D",
+      "icon": "layers"
+    }
+  ],
+  "types": [
+    {
+      "id": "east",
+      "name": "东行",
+      "color": 0
+    },
+    {
+      "id": "west",
+      "name": "西行",
+      "color": 1
+    }
+  ],
+  "tasks": [
+    {
+      "id": "E1",
+      "name": "东行列车",
+      "release": 0,
+      "due": 24,
+      "value": null
+    },
+    {
+      "id": "W1",
+      "name": "西行列车",
+      "release": 2,
+      "due": 26,
+      "value": null
+    },
+    {
+      "id": "E2",
+      "name": "东行列车",
+      "release": 12,
+      "due": 39,
+      "value": null
+    },
+    {
+      "id": "W2",
+      "name": "西行列车",
+      "release": 23,
+      "due": 49,
+      "value": null
+    }
+  ],
+  "plans": [
+    {
+      "id": "east",
+      "name": "E1 先过",
+      "activities": [
+        {
+          "task": "E1",
+          "kind": "east",
+          "resources": [
+            "A–B"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "W1",
+          "kind": "west",
+          "resources": [
+            "C–D"
+          ],
+          "start": 2,
+          "end": 8
+        },
+        {
+          "task": "E1",
+          "kind": "east",
+          "resources": [
+            "B–C"
+          ],
+          "start": 7,
+          "end": 15
+        },
+        {
+          "task": "E2",
+          "kind": "east",
+          "resources": [
+            "A–B"
+          ],
+          "start": 12,
+          "end": 18
+        },
+        {
+          "task": "W1",
+          "kind": "west",
+          "resources": [
+            "B–C"
+          ],
+          "start": 15,
+          "end": 23
+        },
+        {
+          "task": "E1",
+          "kind": "east",
+          "resources": [
+            "C–D"
+          ],
+          "start": 16,
+          "end": 22
+        },
+        {
+          "task": "W2",
+          "kind": "west",
+          "resources": [
+            "C–D"
+          ],
+          "start": 23,
+          "end": 29
+        },
+        {
+          "task": "E2",
+          "kind": "east",
+          "resources": [
+            "B–C"
+          ],
+          "start": 23,
+          "end": 31
+        },
+        {
+          "task": "W1",
+          "kind": "west",
+          "resources": [
+            "A–B"
+          ],
+          "start": 24,
+          "end": 30
+        },
+        {
+          "task": "W2",
+          "kind": "west",
+          "resources": [
+            "B–C"
+          ],
+          "start": 31,
+          "end": 39
+        },
+        {
+          "task": "E2",
+          "kind": "east",
+          "resources": [
+            "C–D"
+          ],
+          "start": 32,
+          "end": 38
+        },
+        {
+          "task": "W2",
+          "kind": "west",
+          "resources": [
+            "A–B"
+          ],
+          "start": 40,
+          "end": 46
+        }
+      ],
+      "spacetime": {
+        "unit": "km",
+        "stops": [
+          {
+            "id": "A",
+            "position": 0
+          },
+          {
+            "id": "B",
+            "position": 12
+          },
+          {
+            "id": "C",
+            "position": 28
+          },
+          {
+            "id": "D",
+            "position": 40
+          }
+        ],
+        "paths": [
+          {
+            "task": "E1",
+            "route": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "presentFrom": 0
+          },
+          {
+            "task": "W1",
+            "route": [
+              "D",
+              "C",
+              "B",
+              "A"
+            ],
+            "presentFrom": 2
+          },
+          {
+            "task": "E2",
+            "route": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "presentFrom": 12
+          },
+          {
+            "task": "W2",
+            "route": [
+              "D",
+              "C",
+              "B",
+              "A"
+            ],
+            "presentFrom": 23
+          }
+        ]
+      }
+    },
+    {
+      "id": "west",
+      "name": "W1 先过",
+      "activities": [
+        {
+          "task": "E1",
+          "kind": "east",
+          "resources": [
+            "A–B"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "W1",
+          "kind": "west",
+          "resources": [
+            "C–D"
+          ],
+          "start": 2,
+          "end": 8
+        },
+        {
+          "task": "W1",
+          "kind": "west",
+          "resources": [
+            "B–C"
+          ],
+          "start": 9,
+          "end": 17
+        },
+        {
+          "task": "E2",
+          "kind": "east",
+          "resources": [
+            "A–B"
+          ],
+          "start": 12,
+          "end": 18
+        },
+        {
+          "task": "E1",
+          "kind": "east",
+          "resources": [
+            "B–C"
+          ],
+          "start": 17,
+          "end": 25
+        },
+        {
+          "task": "W1",
+          "kind": "west",
+          "resources": [
+            "A–B"
+          ],
+          "start": 18,
+          "end": 24
+        },
+        {
+          "task": "E2",
+          "kind": "east",
+          "resources": [
+            "B–C"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "E1",
+          "kind": "east",
+          "resources": [
+            "C–D"
+          ],
+          "start": 26,
+          "end": 32
+        },
+        {
+          "task": "E2",
+          "kind": "east",
+          "resources": [
+            "C–D"
+          ],
+          "start": 34,
+          "end": 40
+        },
+        {
+          "task": "W2",
+          "kind": "west",
+          "resources": [
+            "C–D"
+          ],
+          "start": 40,
+          "end": 46
+        },
+        {
+          "task": "W2",
+          "kind": "west",
+          "resources": [
+            "B–C"
+          ],
+          "start": 47,
+          "end": 55
+        },
+        {
+          "task": "W2",
+          "kind": "west",
+          "resources": [
+            "A–B"
+          ],
+          "start": 56,
+          "end": 62
+        }
+      ],
+      "spacetime": {
+        "unit": "km",
+        "stops": [
+          {
+            "id": "A",
+            "position": 0
+          },
+          {
+            "id": "B",
+            "position": 12
+          },
+          {
+            "id": "C",
+            "position": 28
+          },
+          {
+            "id": "D",
+            "position": 40
+          }
+        ],
+        "paths": [
+          {
+            "task": "E1",
+            "route": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "presentFrom": 0
+          },
+          {
+            "task": "W1",
+            "route": [
+              "D",
+              "C",
+              "B",
+              "A"
+            ],
+            "presentFrom": 2
+          },
+          {
+            "task": "E2",
+            "route": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "presentFrom": 12
+          },
+          {
+            "task": "W2",
+            "route": [
+              "D",
+              "C",
+              "B",
+              "A"
+            ],
+            "presentFrom": 23
+          }
+        ]
+      }
+    }
+  ]
+}

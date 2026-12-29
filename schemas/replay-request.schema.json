@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScheduleScope Replay v1 · Request",
+  "description": "将原方案中指定分派改为其备选任务。运行时须用基准方案核对任务、时刻、步序和备选列表。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "type",
+    "runId",
+    "planId",
+    "step",
+    "at",
+    "original",
+    "alternative",
+    "requestId"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "schedulescope.replay/v1"
+    },
+    "type": {
+      "const": "request"
+    },
+    "runId": {
+      "$ref": "#/$defs/id"
+    },
+    "planId": {
+      "$ref": "#/$defs/id"
+    },
+    "step": {
+      "$ref": "#/$defs/step"
+    },
+    "at": {
+      "$ref": "#/$defs/time"
+    },
+    "original": {
+      "$ref": "#/$defs/id"
+    },
+    "alternative": {
+      "$ref": "#/$defs/id"
+    },
+    "requestId": {
+      "$ref": "#/$defs/id"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150,
+      "not": {
+        "pattern": "^\\s|\\s$|[\\u0000-\\u001F\\u007F-\\u009F\\uD800-\\uDFFF]"
+      }
+    },
+    "time": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "step": {
+      "description": "分派顺序，从 1 开始，指向原方案的 activities 数组。",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16000
+    }
+  }
+}

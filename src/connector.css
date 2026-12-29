@@ -1,0 +1,26 @@
+/* The exchange is local to the linked explorer. */
+.ax-strip{margin-bottom:16px}
+.ax-line,.ax-title,.ax-selection{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px}
+.ax-line button{font-size:13px}
+.ax-title,.ax-selection{margin-right:auto;overflow-wrap:anywhere;min-width:0}
+.ax-title b{font-size:15px}
+.ax-title span,.ax-guide{font-size:12px;color:var(--muted)}
+.ax-title span{font-family:Consolas,monospace}
+.ax-actions{padding-top:11px;margin-top:10px;border-top:1px solid var(--hair)}
+.ax-selection strong{font-size:14px}
+.ax-guide summary{cursor:pointer;margin-top:10px;width:fit-content}
+.ax-guide summary:hover,.ax-guide b{color:var(--blue)}
+.ax-guide>div{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin-top:10px;line-height:1.65}
+.ax-guide code,.ax-guide pre{font-size:12px;padding:10px;background:var(--subtle);color:var(--text);border-radius:8px;display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.ax-guide section,.ax-guide pre{min-width:0}
+.ax-guide p{margin:6px 0}
+.ax-error{margin-top:9px;color:var(--probe);font-size:13px;overflow-wrap:anywhere}
+.ax-decisions .lx-table{max-height:310px;overflow:auto}
+.ax-decisions .lx-labels{position:sticky;top:0}
+.ax-decisions .lx-candidate>button:first-child{min-height:32px;height:auto;min-width:0}
+.ax-decisions .lx-candidate span,.ax-decisions .lx-candidate b,.ax-decisions .lx-rule,.lx-intro,.lx-empty,.lx-taskline,.lx-phases,.lx-witness{overflow-wrap:anywhere;min-width:0}
+.ax-decisions .lx-labels,.ax-decisions .lx-candidate{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 60px}
+#lab .lx-board{max-height:430px;overflow:auto}
+#lab .lx-leg{flex-wrap:wrap}
+@media(max-width:790px){.ax-guide>div{display:block}.ax-line{gap:7px}.ax-title,.ax-selection{width:100%}.ax-line button{font-size:12px;padding-inline:7px}.ax-strip{margin-bottom:11px}}
+@media print{.ax-line button,.ax-guide{display:none}#lab .lx-board{max-height:none;overflow:visible}}

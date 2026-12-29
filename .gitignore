@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+*.local
+.env*
+.vscode/
+.DS_Store
+Thumbs.db
+private-data/
+__pycache__/
+*.pyc
+/my-request.json
+/my-result.json
+/wetland-baseline.json
+/ScheduleScope-*.json
+/.venv/

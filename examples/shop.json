@@ -1,0 +1,2453 @@
+{
+  "version": 1,
+  "title": "作业车间调度",
+  "unit": "min",
+  "origin": null,
+  "horizon": 40,
+  "domain": "generic",
+  "traceOnly": false,
+  "resources": [
+    {
+      "id": "M-1",
+      "name": "M-1",
+      "icon": "layers"
+    },
+    {
+      "id": "M-2",
+      "name": "M-2",
+      "icon": "layers"
+    },
+    {
+      "id": "M-3",
+      "name": "M-3",
+      "icon": "layers"
+    }
+  ],
+  "types": [
+    {
+      "id": "mill",
+      "name": "铣削",
+      "color": 0
+    },
+    {
+      "id": "turn",
+      "name": "车削",
+      "color": 1
+    },
+    {
+      "id": "grind",
+      "name": "磨削",
+      "color": 2
+    }
+  ],
+  "tasks": [
+    {
+      "id": "J01",
+      "name": "工件 1",
+      "release": 0,
+      "due": 22,
+      "value": null
+    },
+    {
+      "id": "J02",
+      "name": "工件 2",
+      "release": 0,
+      "due": 24,
+      "value": null
+    },
+    {
+      "id": "J03",
+      "name": "工件 3",
+      "release": 0,
+      "due": 21,
+      "value": null
+    },
+    {
+      "id": "J04",
+      "name": "工件 4",
+      "release": 0,
+      "due": 17,
+      "value": null
+    },
+    {
+      "id": "J05",
+      "name": "工件 5",
+      "release": 0,
+      "due": 19,
+      "value": null
+    },
+    {
+      "id": "J06",
+      "name": "工件 6",
+      "release": 0,
+      "due": 30,
+      "value": null
+    }
+  ],
+  "plans": [
+    {
+      "id": "fifo",
+      "name": "先就绪优先",
+      "activities": [
+        {
+          "task": "J04",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 0,
+          "end": 2
+        },
+        {
+          "task": "J02",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "J01",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "J05",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 6,
+          "end": 8
+        },
+        {
+          "task": "J02",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 6,
+          "end": 11
+        },
+        {
+          "task": "J03",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "J04",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "J06",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 11,
+          "end": 15
+        },
+        {
+          "task": "J01",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 11,
+          "end": 15
+        },
+        {
+          "task": "J03",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 11,
+          "end": 15
+        },
+        {
+          "task": "J01",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 15,
+          "end": 18
+        },
+        {
+          "task": "J05",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 15,
+          "end": 21
+        },
+        {
+          "task": "J03",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 15,
+          "end": 22
+        },
+        {
+          "task": "J05",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 21,
+          "end": 23
+        },
+        {
+          "task": "J02",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 21,
+          "end": 25
+        },
+        {
+          "task": "J06",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 22,
+          "end": 27
+        },
+        {
+          "task": "J04",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 25,
+          "end": 29
+        },
+        {
+          "task": "J06",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 27,
+          "end": 33
+        }
+      ],
+      "decision": {
+        "rule": "fifo",
+        "events": [
+          {
+            "at": 0,
+            "chosen": "J01",
+            "candidates": [
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 8,
+                "start": 0
+              },
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 0,
+                "duration": 6,
+                "start": 0
+              },
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 3,
+                "start": 0
+              },
+              {
+                "task": "J04",
+                "op": 1,
+                "machine": "M-3",
+                "ready": 0,
+                "free": 0,
+                "duration": 2,
+                "start": 0
+              },
+              {
+                "task": "J05",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 0,
+                "duration": 2,
+                "start": 0
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 4,
+                "start": 0
+              }
+            ]
+          },
+          {
+            "at": 0,
+            "chosen": "J02",
+            "candidates": [
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 0,
+                "duration": 6,
+                "start": 0
+              },
+              {
+                "task": "J04",
+                "op": 1,
+                "machine": "M-3",
+                "ready": 0,
+                "free": 0,
+                "duration": 2,
+                "start": 0
+              },
+              {
+                "task": "J05",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 0,
+                "duration": 2,
+                "start": 0
+              },
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 3,
+                "start": 8
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 4,
+                "start": 8
+              },
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 8,
+                "free": 0,
+                "duration": 4,
+                "start": 8
+              }
+            ]
+          },
+          {
+            "at": 0,
+            "chosen": "J04",
+            "candidates": [
+              {
+                "task": "J04",
+                "op": 1,
+                "machine": "M-3",
+                "ready": 0,
+                "free": 0,
+                "duration": 2,
+                "start": 0
+              },
+              {
+                "task": "J05",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 6,
+                "duration": 2,
+                "start": 6
+              },
+              {
+                "task": "J02",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 6,
+                "free": 0,
+                "duration": 5,
+                "start": 6
+              },
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 3,
+                "start": 8
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 4,
+                "start": 8
+              },
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 8,
+                "free": 6,
+                "duration": 4,
+                "start": 8
+              }
+            ]
+          },
+          {
+            "at": 6,
+            "chosen": "J05",
+            "candidates": [
+              {
+                "task": "J05",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 6,
+                "duration": 2,
+                "start": 6
+              },
+              {
+                "task": "J04",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 2,
+                "free": 6,
+                "duration": 3,
+                "start": 6
+              },
+              {
+                "task": "J02",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 6,
+                "free": 2,
+                "duration": 5,
+                "start": 6
+              },
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 3,
+                "start": 8
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 4,
+                "start": 8
+              },
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 8,
+                "free": 6,
+                "duration": 4,
+                "start": 8
+              }
+            ]
+          },
+          {
+            "at": 6,
+            "chosen": "J02",
+            "candidates": [
+              {
+                "task": "J02",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 6,
+                "free": 2,
+                "duration": 5,
+                "start": 6
+              },
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 3,
+                "start": 8
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 4,
+                "start": 8
+              },
+              {
+                "task": "J04",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 2,
+                "free": 8,
+                "duration": 3,
+                "start": 8
+              },
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 8,
+                "free": 8,
+                "duration": 4,
+                "start": 8
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 8,
+                "free": 8,
+                "duration": 6,
+                "start": 8
+              }
+            ]
+          },
+          {
+            "at": 8,
+            "chosen": "J03",
+            "candidates": [
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 3,
+                "start": 8
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 8,
+                "duration": 4,
+                "start": 8
+              },
+              {
+                "task": "J04",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 2,
+                "free": 8,
+                "duration": 3,
+                "start": 8
+              },
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 8,
+                "free": 8,
+                "duration": 4,
+                "start": 8
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 8,
+                "free": 8,
+                "duration": 6,
+                "start": 8
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 8,
+                "duration": 4,
+                "start": 11
+              }
+            ]
+          },
+          {
+            "at": 8,
+            "chosen": "J04",
+            "candidates": [
+              {
+                "task": "J04",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 2,
+                "free": 8,
+                "duration": 3,
+                "start": 8
+              },
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 8,
+                "free": 8,
+                "duration": 4,
+                "start": 8
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 8,
+                "free": 11,
+                "duration": 6,
+                "start": 11
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J03",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 11,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              }
+            ]
+          },
+          {
+            "at": 11,
+            "chosen": "J06",
+            "candidates": [
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 8,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 8,
+                "free": 11,
+                "duration": 6,
+                "start": 11
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J03",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 11,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              }
+            ]
+          },
+          {
+            "at": 11,
+            "chosen": "J01",
+            "candidates": [
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 8,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J03",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 11,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 8,
+                "free": 15,
+                "duration": 6,
+                "start": 15
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 15,
+                "duration": 4,
+                "start": 15
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 15,
+                "duration": 4,
+                "start": 15
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 11,
+                "duration": 5,
+                "start": 15
+              }
+            ]
+          },
+          {
+            "at": 11,
+            "chosen": "J03",
+            "candidates": [
+              {
+                "task": "J03",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 11,
+                "free": 11,
+                "duration": 4,
+                "start": 11
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 8,
+                "free": 15,
+                "duration": 6,
+                "start": 15
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 15,
+                "duration": 4,
+                "start": 15
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 15,
+                "duration": 4,
+                "start": 15
+              },
+              {
+                "task": "J01",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 15,
+                "free": 11,
+                "duration": 3,
+                "start": 15
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 15,
+                "duration": 5,
+                "start": 15
+              }
+            ]
+          },
+          {
+            "at": 15,
+            "chosen": "J05",
+            "candidates": [
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 8,
+                "free": 15,
+                "duration": 6,
+                "start": 15
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 15,
+                "duration": 4,
+                "start": 15
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 15,
+                "duration": 4,
+                "start": 15
+              },
+              {
+                "task": "J01",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 15,
+                "free": 15,
+                "duration": 3,
+                "start": 15
+              },
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 15,
+                "duration": 7,
+                "start": 15
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 15,
+                "duration": 5,
+                "start": 15
+              }
+            ]
+          },
+          {
+            "at": 15,
+            "chosen": "J01",
+            "candidates": [
+              {
+                "task": "J01",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 15,
+                "free": 15,
+                "duration": 3,
+                "start": 15
+              },
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 15,
+                "duration": 7,
+                "start": 15
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 15,
+                "duration": 5,
+                "start": 15
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 21,
+                "duration": 4,
+                "start": 21
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 21,
+                "duration": 4,
+                "start": 21
+              },
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 21,
+                "free": 15,
+                "duration": 2,
+                "start": 21
+              }
+            ]
+          },
+          {
+            "at": 15,
+            "chosen": "J03",
+            "candidates": [
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 15,
+                "duration": 7,
+                "start": 15
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 15,
+                "duration": 5,
+                "start": 15
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 21,
+                "duration": 4,
+                "start": 21
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 21,
+                "duration": 4,
+                "start": 21
+              },
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 21,
+                "free": 18,
+                "duration": 2,
+                "start": 21
+              }
+            ]
+          },
+          {
+            "at": 21,
+            "chosen": "J02",
+            "candidates": [
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 21,
+                "duration": 4,
+                "start": 21
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 21,
+                "duration": 4,
+                "start": 21
+              },
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 21,
+                "free": 18,
+                "duration": 2,
+                "start": 21
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 22,
+                "duration": 5,
+                "start": 22
+              }
+            ]
+          },
+          {
+            "at": 21,
+            "chosen": "J05",
+            "candidates": [
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 21,
+                "free": 18,
+                "duration": 2,
+                "start": 21
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 22,
+                "duration": 5,
+                "start": 22
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 25,
+                "duration": 4,
+                "start": 25
+              }
+            ]
+          },
+          {
+            "at": 22,
+            "chosen": "J06",
+            "candidates": [
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 15,
+                "free": 22,
+                "duration": 5,
+                "start": 22
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 25,
+                "duration": 4,
+                "start": 25
+              }
+            ]
+          },
+          {
+            "at": 25,
+            "chosen": "J04",
+            "candidates": [
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 11,
+                "free": 25,
+                "duration": 4,
+                "start": 25
+              },
+              {
+                "task": "J06",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 27,
+                "free": 23,
+                "duration": 6,
+                "start": 27
+              }
+            ]
+          },
+          {
+            "at": 27,
+            "chosen": "J06",
+            "candidates": [
+              {
+                "task": "J06",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 27,
+                "free": 23,
+                "duration": 6,
+                "start": 27
+              }
+            ]
+          }
+        ]
+      },
+      "critical": {
+        "nodes": [
+          {
+            "id": "J01.1",
+            "task": "J01",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J01.2",
+            "task": "J01",
+            "op": 2,
+            "after": [
+              "J01.1"
+            ]
+          },
+          {
+            "id": "J01.3",
+            "task": "J01",
+            "op": 3,
+            "after": [
+              "J01.2"
+            ]
+          },
+          {
+            "id": "J02.1",
+            "task": "J02",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J02.2",
+            "task": "J02",
+            "op": 2,
+            "after": [
+              "J02.1"
+            ]
+          },
+          {
+            "id": "J02.3",
+            "task": "J02",
+            "op": 3,
+            "after": [
+              "J02.2"
+            ]
+          },
+          {
+            "id": "J03.1",
+            "task": "J03",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J03.2",
+            "task": "J03",
+            "op": 2,
+            "after": [
+              "J03.1"
+            ]
+          },
+          {
+            "id": "J03.3",
+            "task": "J03",
+            "op": 3,
+            "after": [
+              "J03.2"
+            ]
+          },
+          {
+            "id": "J04.1",
+            "task": "J04",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J04.2",
+            "task": "J04",
+            "op": 2,
+            "after": [
+              "J04.1"
+            ]
+          },
+          {
+            "id": "J04.3",
+            "task": "J04",
+            "op": 3,
+            "after": [
+              "J04.2"
+            ]
+          },
+          {
+            "id": "J05.1",
+            "task": "J05",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J05.2",
+            "task": "J05",
+            "op": 2,
+            "after": [
+              "J05.1"
+            ]
+          },
+          {
+            "id": "J05.3",
+            "task": "J05",
+            "op": 3,
+            "after": [
+              "J05.2"
+            ]
+          },
+          {
+            "id": "J06.1",
+            "task": "J06",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J06.2",
+            "task": "J06",
+            "op": 2,
+            "after": [
+              "J06.1"
+            ]
+          },
+          {
+            "id": "J06.3",
+            "task": "J06",
+            "op": 3,
+            "after": [
+              "J06.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spt",
+      "name": "短工序优先",
+      "activities": [
+        {
+          "task": "J04",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 0,
+          "end": 2
+        },
+        {
+          "task": "J05",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 0,
+          "end": 2
+        },
+        {
+          "task": "J03",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 0,
+          "end": 3
+        },
+        {
+          "task": "J04",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 2,
+          "end": 5
+        },
+        {
+          "task": "J06",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 3,
+          "end": 7
+        },
+        {
+          "task": "J03",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 3,
+          "end": 7
+        },
+        {
+          "task": "J02",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 5,
+          "end": 11
+        },
+        {
+          "task": "J04",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 7,
+          "end": 11
+        },
+        {
+          "task": "J06",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 11,
+          "end": 16
+        },
+        {
+          "task": "J02",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 11,
+          "end": 16
+        },
+        {
+          "task": "J05",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 11,
+          "end": 17
+        },
+        {
+          "task": "J06",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 16,
+          "end": 22
+        },
+        {
+          "task": "J03",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 16,
+          "end": 23
+        },
+        {
+          "task": "J02",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 17,
+          "end": 21
+        },
+        {
+          "task": "J01",
+          "kind": "mill",
+          "resources": [
+            "M-1"
+          ],
+          "start": 21,
+          "end": 29
+        },
+        {
+          "task": "J05",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 22,
+          "end": 24
+        },
+        {
+          "task": "J01",
+          "kind": "turn",
+          "resources": [
+            "M-2"
+          ],
+          "start": 29,
+          "end": 33
+        },
+        {
+          "task": "J01",
+          "kind": "grind",
+          "resources": [
+            "M-3"
+          ],
+          "start": 33,
+          "end": 36
+        }
+      ],
+      "decision": {
+        "rule": "spt",
+        "events": [
+          {
+            "at": 0,
+            "chosen": "J04",
+            "candidates": [
+              {
+                "task": "J04",
+                "op": 1,
+                "machine": "M-3",
+                "ready": 0,
+                "free": 0,
+                "duration": 2,
+                "start": 0
+              },
+              {
+                "task": "J05",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 0,
+                "duration": 2,
+                "start": 0
+              },
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 3,
+                "start": 0
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 4,
+                "start": 0
+              },
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 0,
+                "duration": 6,
+                "start": 0
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 8,
+                "start": 0
+              }
+            ]
+          },
+          {
+            "at": 0,
+            "chosen": "J05",
+            "candidates": [
+              {
+                "task": "J05",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 0,
+                "duration": 2,
+                "start": 0
+              },
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 3,
+                "start": 0
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 4,
+                "start": 0
+              },
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 0,
+                "duration": 6,
+                "start": 0
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 8,
+                "start": 0
+              },
+              {
+                "task": "J04",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 2,
+                "free": 0,
+                "duration": 3,
+                "start": 2
+              }
+            ]
+          },
+          {
+            "at": 0,
+            "chosen": "J03",
+            "candidates": [
+              {
+                "task": "J03",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 3,
+                "start": 0
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 4,
+                "start": 0
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 0,
+                "duration": 8,
+                "start": 0
+              },
+              {
+                "task": "J04",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 2,
+                "free": 2,
+                "duration": 3,
+                "start": 2
+              },
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 2,
+                "duration": 6,
+                "start": 2
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 0,
+                "duration": 6,
+                "start": 2
+              }
+            ]
+          },
+          {
+            "at": 2,
+            "chosen": "J04",
+            "candidates": [
+              {
+                "task": "J04",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 2,
+                "free": 2,
+                "duration": 3,
+                "start": 2
+              },
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 2,
+                "duration": 6,
+                "start": 2
+              },
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 3,
+                "duration": 4,
+                "start": 3
+              },
+              {
+                "task": "J03",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 3,
+                "free": 2,
+                "duration": 4,
+                "start": 3
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 3,
+                "duration": 6,
+                "start": 3
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 3,
+                "duration": 8,
+                "start": 3
+              }
+            ]
+          },
+          {
+            "at": 3,
+            "chosen": "J06",
+            "candidates": [
+              {
+                "task": "J06",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 3,
+                "duration": 4,
+                "start": 3
+              },
+              {
+                "task": "J03",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 3,
+                "free": 2,
+                "duration": 4,
+                "start": 3
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 3,
+                "duration": 6,
+                "start": 3
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 3,
+                "duration": 8,
+                "start": 3
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 5,
+                "free": 3,
+                "duration": 4,
+                "start": 5
+              },
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 5,
+                "duration": 6,
+                "start": 5
+              }
+            ]
+          },
+          {
+            "at": 3,
+            "chosen": "J03",
+            "candidates": [
+              {
+                "task": "J03",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 3,
+                "free": 2,
+                "duration": 4,
+                "start": 3
+              },
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 5,
+                "duration": 6,
+                "start": 5
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 5,
+                "free": 7,
+                "duration": 4,
+                "start": 7
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 5,
+                "duration": 5,
+                "start": 7
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 7,
+                "duration": 6,
+                "start": 7
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 7,
+                "duration": 8,
+                "start": 7
+              }
+            ]
+          },
+          {
+            "at": 5,
+            "chosen": "J02",
+            "candidates": [
+              {
+                "task": "J02",
+                "op": 1,
+                "machine": "M-2",
+                "ready": 0,
+                "free": 5,
+                "duration": 6,
+                "start": 5
+              },
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 5,
+                "free": 7,
+                "duration": 4,
+                "start": 7
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 5,
+                "duration": 5,
+                "start": 7
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 7,
+                "duration": 6,
+                "start": 7
+              },
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 5,
+                "duration": 7,
+                "start": 7
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 7,
+                "duration": 8,
+                "start": 7
+              }
+            ]
+          },
+          {
+            "at": 7,
+            "chosen": "J04",
+            "candidates": [
+              {
+                "task": "J04",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 5,
+                "free": 7,
+                "duration": 4,
+                "start": 7
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 7,
+                "duration": 6,
+                "start": 7
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 7,
+                "duration": 8,
+                "start": 7
+              },
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 11,
+                "duration": 5,
+                "start": 11
+              },
+              {
+                "task": "J02",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 11,
+                "free": 7,
+                "duration": 5,
+                "start": 11
+              },
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 11,
+                "duration": 7,
+                "start": 11
+              }
+            ]
+          },
+          {
+            "at": 11,
+            "chosen": "J06",
+            "candidates": [
+              {
+                "task": "J06",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 11,
+                "duration": 5,
+                "start": 11
+              },
+              {
+                "task": "J02",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 11,
+                "free": 7,
+                "duration": 5,
+                "start": 11
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 11,
+                "duration": 6,
+                "start": 11
+              },
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 11,
+                "duration": 7,
+                "start": 11
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 11,
+                "duration": 8,
+                "start": 11
+              }
+            ]
+          },
+          {
+            "at": 11,
+            "chosen": "J02",
+            "candidates": [
+              {
+                "task": "J02",
+                "op": 2,
+                "machine": "M-3",
+                "ready": 11,
+                "free": 7,
+                "duration": 5,
+                "start": 11
+              },
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 11,
+                "duration": 6,
+                "start": 11
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 11,
+                "duration": 8,
+                "start": 11
+              },
+              {
+                "task": "J06",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 16,
+                "free": 7,
+                "duration": 6,
+                "start": 16
+              },
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 16,
+                "duration": 7,
+                "start": 16
+              }
+            ]
+          },
+          {
+            "at": 11,
+            "chosen": "J05",
+            "candidates": [
+              {
+                "task": "J05",
+                "op": 2,
+                "machine": "M-1",
+                "ready": 2,
+                "free": 11,
+                "duration": 6,
+                "start": 11
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 11,
+                "duration": 8,
+                "start": 11
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 16,
+                "free": 11,
+                "duration": 4,
+                "start": 16
+              },
+              {
+                "task": "J06",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 16,
+                "free": 16,
+                "duration": 6,
+                "start": 16
+              },
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 16,
+                "duration": 7,
+                "start": 16
+              }
+            ]
+          },
+          {
+            "at": 16,
+            "chosen": "J06",
+            "candidates": [
+              {
+                "task": "J06",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 16,
+                "free": 16,
+                "duration": 6,
+                "start": 16
+              },
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 16,
+                "duration": 7,
+                "start": 16
+              },
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 17,
+                "free": 16,
+                "duration": 2,
+                "start": 17
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 16,
+                "free": 17,
+                "duration": 4,
+                "start": 17
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 17,
+                "duration": 8,
+                "start": 17
+              }
+            ]
+          },
+          {
+            "at": 16,
+            "chosen": "J03",
+            "candidates": [
+              {
+                "task": "J03",
+                "op": 3,
+                "machine": "M-2",
+                "ready": 7,
+                "free": 16,
+                "duration": 7,
+                "start": 16
+              },
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 16,
+                "free": 17,
+                "duration": 4,
+                "start": 17
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 17,
+                "duration": 8,
+                "start": 17
+              },
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 17,
+                "free": 22,
+                "duration": 2,
+                "start": 22
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "J02",
+            "candidates": [
+              {
+                "task": "J02",
+                "op": 3,
+                "machine": "M-1",
+                "ready": 16,
+                "free": 17,
+                "duration": 4,
+                "start": 17
+              },
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 17,
+                "duration": 8,
+                "start": 17
+              },
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 17,
+                "free": 22,
+                "duration": 2,
+                "start": 22
+              }
+            ]
+          },
+          {
+            "at": 21,
+            "chosen": "J01",
+            "candidates": [
+              {
+                "task": "J01",
+                "op": 1,
+                "machine": "M-1",
+                "ready": 0,
+                "free": 21,
+                "duration": 8,
+                "start": 21
+              },
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 17,
+                "free": 22,
+                "duration": 2,
+                "start": 22
+              }
+            ]
+          },
+          {
+            "at": 22,
+            "chosen": "J05",
+            "candidates": [
+              {
+                "task": "J05",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 17,
+                "free": 22,
+                "duration": 2,
+                "start": 22
+              },
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 29,
+                "free": 23,
+                "duration": 4,
+                "start": 29
+              }
+            ]
+          },
+          {
+            "at": 29,
+            "chosen": "J01",
+            "candidates": [
+              {
+                "task": "J01",
+                "op": 2,
+                "machine": "M-2",
+                "ready": 29,
+                "free": 23,
+                "duration": 4,
+                "start": 29
+              }
+            ]
+          },
+          {
+            "at": 33,
+            "chosen": "J01",
+            "candidates": [
+              {
+                "task": "J01",
+                "op": 3,
+                "machine": "M-3",
+                "ready": 33,
+                "free": 24,
+                "duration": 3,
+                "start": 33
+              }
+            ]
+          }
+        ]
+      },
+      "critical": {
+        "nodes": [
+          {
+            "id": "J01.1",
+            "task": "J01",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J01.2",
+            "task": "J01",
+            "op": 2,
+            "after": [
+              "J01.1"
+            ]
+          },
+          {
+            "id": "J01.3",
+            "task": "J01",
+            "op": 3,
+            "after": [
+              "J01.2"
+            ]
+          },
+          {
+            "id": "J02.1",
+            "task": "J02",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J02.2",
+            "task": "J02",
+            "op": 2,
+            "after": [
+              "J02.1"
+            ]
+          },
+          {
+            "id": "J02.3",
+            "task": "J02",
+            "op": 3,
+            "after": [
+              "J02.2"
+            ]
+          },
+          {
+            "id": "J03.1",
+            "task": "J03",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J03.2",
+            "task": "J03",
+            "op": 2,
+            "after": [
+              "J03.1"
+            ]
+          },
+          {
+            "id": "J03.3",
+            "task": "J03",
+            "op": 3,
+            "after": [
+              "J03.2"
+            ]
+          },
+          {
+            "id": "J04.1",
+            "task": "J04",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J04.2",
+            "task": "J04",
+            "op": 2,
+            "after": [
+              "J04.1"
+            ]
+          },
+          {
+            "id": "J04.3",
+            "task": "J04",
+            "op": 3,
+            "after": [
+              "J04.2"
+            ]
+          },
+          {
+            "id": "J05.1",
+            "task": "J05",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J05.2",
+            "task": "J05",
+            "op": 2,
+            "after": [
+              "J05.1"
+            ]
+          },
+          {
+            "id": "J05.3",
+            "task": "J05",
+            "op": 3,
+            "after": [
+              "J05.2"
+            ]
+          },
+          {
+            "id": "J06.1",
+            "task": "J06",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "J06.2",
+            "task": "J06",
+            "op": 2,
+            "after": [
+              "J06.1"
+            ]
+          },
+          {
+            "id": "J06.3",
+            "task": "J06",
+            "op": 3,
+            "after": [
+              "J06.2"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4888 @@
+{
+  "version": 1,
+  "title": "天文观测调度",
+  "unit": "min",
+  "origin": 480,
+  "horizon": 150,
+  "domain": "astro",
+  "traceOnly": false,
+  "resources": [
+    {
+      "id": "SAT-01",
+      "name": "SAT-01",
+      "icon": "satellite"
+    },
+    {
+      "id": "SAT-02",
+      "name": "SAT-02",
+      "icon": "satellite"
+    },
+    {
+      "id": "SAT-03",
+      "name": "SAT-03",
+      "icon": "satellite"
+    },
+    {
+      "id": "SAT-04",
+      "name": "SAT-04",
+      "icon": "satellite"
+    },
+    {
+      "id": "SAT-05",
+      "name": "SAT-05",
+      "icon": "satellite"
+    },
+    {
+      "id": "SAT-06",
+      "name": "SAT-06",
+      "icon": "satellite"
+    },
+    {
+      "id": "GS-01",
+      "name": "GS-01",
+      "icon": "dish"
+    },
+    {
+      "id": "GS-02",
+      "name": "GS-02",
+      "icon": "dish"
+    }
+  ],
+  "types": [
+    {
+      "id": "obs",
+      "name": "单星观测",
+      "color": 0
+    },
+    {
+      "id": "sync",
+      "name": "协同观测",
+      "color": 1
+    },
+    {
+      "id": "cpu",
+      "name": "星上处理",
+      "color": 2
+    },
+    {
+      "id": "dl",
+      "name": "数据下传",
+      "color": 3
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SN-01",
+      "name": "超新星",
+      "release": 0,
+      "due": 47,
+      "value": 72
+    },
+    {
+      "id": "GRB-02",
+      "name": "伽马射线暴",
+      "release": 2,
+      "due": 46,
+      "value": 84
+    },
+    {
+      "id": "TDE-03",
+      "name": "潮汐瓦解事件",
+      "release": 4,
+      "due": 52,
+      "value": 37
+    },
+    {
+      "id": "SN-04",
+      "name": "超新星",
+      "release": 6,
+      "due": 62,
+      "value": 74
+    },
+    {
+      "id": "AGN-05",
+      "name": "活动星系核",
+      "release": 8,
+      "due": 54,
+      "value": 51
+    },
+    {
+      "id": "GRB-06",
+      "name": "伽马射线暴",
+      "release": 11,
+      "due": 55,
+      "value": 88
+    },
+    {
+      "id": "SN-07",
+      "name": "超新星",
+      "release": 15,
+      "due": 60,
+      "value": 50
+    },
+    {
+      "id": "GRB-08",
+      "name": "伽马射线暴",
+      "release": 19,
+      "due": 63,
+      "value": 90
+    },
+    {
+      "id": "TDE-09",
+      "name": "潮汐瓦解事件",
+      "release": 24,
+      "due": 70,
+      "value": 33
+    },
+    {
+      "id": "AGN-10",
+      "name": "活动星系核",
+      "release": 29,
+      "due": 76,
+      "value": 44
+    },
+    {
+      "id": "GRB-11",
+      "name": "伽马射线暴",
+      "release": 34,
+      "due": 72,
+      "value": 97
+    },
+    {
+      "id": "SN-12",
+      "name": "超新星",
+      "release": 41,
+      "due": 85,
+      "value": 45
+    },
+    {
+      "id": "TDE-13",
+      "name": "潮汐瓦解事件",
+      "release": 44,
+      "due": 94,
+      "value": 62
+    },
+    {
+      "id": "SN-14",
+      "name": "超新星",
+      "release": 49,
+      "due": 105,
+      "value": 65
+    },
+    {
+      "id": "GRB-15",
+      "name": "伽马射线暴",
+      "release": 54,
+      "due": 88,
+      "value": 89
+    },
+    {
+      "id": "TDE-16",
+      "name": "潮汐瓦解事件",
+      "release": 58,
+      "due": 103,
+      "value": 57
+    },
+    {
+      "id": "SN-17",
+      "name": "超新星",
+      "release": 63,
+      "due": 110,
+      "value": 46
+    },
+    {
+      "id": "AGN-18",
+      "name": "活动星系核",
+      "release": 69,
+      "due": 114,
+      "value": 70
+    },
+    {
+      "id": "GRB-19",
+      "name": "伽马射线暴",
+      "release": 75,
+      "due": 117,
+      "value": 93
+    },
+    {
+      "id": "SN-20",
+      "name": "超新星",
+      "release": 76,
+      "due": 122,
+      "value": 46
+    },
+    {
+      "id": "GRB-21",
+      "name": "伽马射线暴",
+      "release": 81,
+      "due": 118,
+      "value": 87
+    },
+    {
+      "id": "TDE-22",
+      "name": "潮汐瓦解事件",
+      "release": 88,
+      "due": 136,
+      "value": 48
+    }
+  ],
+  "plans": [
+    {
+      "id": "fifo",
+      "name": "先到先服务",
+      "activities": [
+        {
+          "task": "SN-01",
+          "kind": "obs",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 0,
+          "end": 10
+        },
+        {
+          "task": "GRB-02",
+          "kind": "obs",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 2,
+          "end": 15
+        },
+        {
+          "task": "TDE-03",
+          "kind": "sync",
+          "resources": [
+            "SAT-05",
+            "SAT-03"
+          ],
+          "start": 4,
+          "end": 17
+        },
+        {
+          "task": "SN-04",
+          "kind": "obs",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 6,
+          "end": 14
+        },
+        {
+          "task": "SN-01",
+          "kind": "cpu",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 10,
+          "end": 16
+        },
+        {
+          "task": "GRB-06",
+          "kind": "obs",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 11,
+          "end": 22
+        },
+        {
+          "task": "SN-04",
+          "kind": "cpu",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 14,
+          "end": 21
+        },
+        {
+          "task": "GRB-02",
+          "kind": "cpu",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 15,
+          "end": 21
+        },
+        {
+          "task": "SN-01",
+          "kind": "dl",
+          "resources": [
+            "SAT-01",
+            "GS-01"
+          ],
+          "start": 16,
+          "end": 21
+        },
+        {
+          "task": "TDE-03",
+          "kind": "cpu",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 17,
+          "end": 22
+        },
+        {
+          "task": "AGN-05",
+          "kind": "obs",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 17,
+          "end": 30
+        },
+        {
+          "task": "GRB-02",
+          "kind": "dl",
+          "resources": [
+            "SAT-06",
+            "GS-01"
+          ],
+          "start": 21,
+          "end": 28
+        },
+        {
+          "task": "SN-04",
+          "kind": "dl",
+          "resources": [
+            "SAT-04",
+            "GS-02"
+          ],
+          "start": 21,
+          "end": 29
+        },
+        {
+          "task": "GRB-08",
+          "kind": "obs",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 22,
+          "end": 36
+        },
+        {
+          "task": "TDE-09",
+          "kind": "obs",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 24,
+          "end": 38
+        },
+        {
+          "task": "TDE-03",
+          "kind": "dl",
+          "resources": [
+            "SAT-05",
+            "GS-01"
+          ],
+          "start": 28,
+          "end": 36
+        },
+        {
+          "task": "AGN-10",
+          "kind": "obs",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 29,
+          "end": 37
+        },
+        {
+          "task": "AGN-05",
+          "kind": "cpu",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 30,
+          "end": 36
+        },
+        {
+          "task": "AGN-05",
+          "kind": "dl",
+          "resources": [
+            "SAT-03",
+            "GS-01"
+          ],
+          "start": 36,
+          "end": 41
+        },
+        {
+          "task": "GRB-06",
+          "kind": "cpu",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 36,
+          "end": 43
+        },
+        {
+          "task": "GRB-11",
+          "kind": "obs",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 36,
+          "end": 49
+        },
+        {
+          "task": "AGN-10",
+          "kind": "cpu",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 37,
+          "end": 41
+        },
+        {
+          "task": "TDE-09",
+          "kind": "cpu",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 38,
+          "end": 42
+        },
+        {
+          "task": "SN-07",
+          "kind": "sync",
+          "resources": [
+            "SAT-03",
+            "SAT-06"
+          ],
+          "start": 41,
+          "end": 51
+        },
+        {
+          "task": "TDE-09",
+          "kind": "dl",
+          "resources": [
+            "SAT-01",
+            "GS-01"
+          ],
+          "start": 42,
+          "end": 49
+        },
+        {
+          "task": "GRB-08",
+          "kind": "cpu",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 43,
+          "end": 51
+        },
+        {
+          "task": "SN-14",
+          "kind": "obs",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 49,
+          "end": 61
+        },
+        {
+          "task": "TDE-13",
+          "kind": "obs",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 49,
+          "end": 62
+        },
+        {
+          "task": "SN-07",
+          "kind": "cpu",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 51,
+          "end": 56
+        },
+        {
+          "task": "GRB-06",
+          "kind": "dl",
+          "resources": [
+            "SAT-02",
+            "GS-02"
+          ],
+          "start": 51,
+          "end": 57
+        },
+        {
+          "task": "AGN-10",
+          "kind": "dl",
+          "resources": [
+            "SAT-06",
+            "GS-01"
+          ],
+          "start": 51,
+          "end": 58
+        },
+        {
+          "task": "GRB-15",
+          "kind": "obs",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 56,
+          "end": 66
+        },
+        {
+          "task": "GRB-08",
+          "kind": "dl",
+          "resources": [
+            "SAT-02",
+            "GS-02"
+          ],
+          "start": 57,
+          "end": 62
+        },
+        {
+          "task": "SN-14",
+          "kind": "cpu",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 61,
+          "end": 68
+        },
+        {
+          "task": "GRB-11",
+          "kind": "cpu",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 62,
+          "end": 66
+        },
+        {
+          "task": "SN-17",
+          "kind": "obs",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 63,
+          "end": 73
+        },
+        {
+          "task": "SN-07",
+          "kind": "dl",
+          "resources": [
+            "SAT-03",
+            "GS-01"
+          ],
+          "start": 66,
+          "end": 71
+        },
+        {
+          "task": "TDE-13",
+          "kind": "cpu",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 66,
+          "end": 72
+        },
+        {
+          "task": "SN-12",
+          "kind": "sync",
+          "resources": [
+            "SAT-04",
+            "SAT-02"
+          ],
+          "start": 68,
+          "end": 76
+        },
+        {
+          "task": "AGN-18",
+          "kind": "obs",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 69,
+          "end": 81
+        },
+        {
+          "task": "GRB-15",
+          "kind": "cpu",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 71,
+          "end": 78
+        },
+        {
+          "task": "GRB-11",
+          "kind": "dl",
+          "resources": [
+            "SAT-05",
+            "GS-01"
+          ],
+          "start": 72,
+          "end": 77
+        },
+        {
+          "task": "SN-17",
+          "kind": "cpu",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 73,
+          "end": 80
+        },
+        {
+          "task": "SN-14",
+          "kind": "dl",
+          "resources": [
+            "SAT-04",
+            "GS-02"
+          ],
+          "start": 76,
+          "end": 84
+        },
+        {
+          "task": "TDE-13",
+          "kind": "dl",
+          "resources": [
+            "SAT-05",
+            "GS-01"
+          ],
+          "start": 77,
+          "end": 85
+        },
+        {
+          "task": "TDE-16",
+          "kind": "sync",
+          "resources": [
+            "SAT-02",
+            "SAT-03"
+          ],
+          "start": 78,
+          "end": 86
+        },
+        {
+          "task": "GRB-19",
+          "kind": "obs",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 80,
+          "end": 89
+        },
+        {
+          "task": "AGN-18",
+          "kind": "cpu",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 81,
+          "end": 88
+        },
+        {
+          "task": "SN-12",
+          "kind": "cpu",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 84,
+          "end": 89
+        },
+        {
+          "task": "GRB-21",
+          "kind": "obs",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 85,
+          "end": 97
+        },
+        {
+          "task": "GRB-15",
+          "kind": "dl",
+          "resources": [
+            "SAT-03",
+            "GS-01"
+          ],
+          "start": 86,
+          "end": 93
+        },
+        {
+          "task": "TDE-16",
+          "kind": "cpu",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 86,
+          "end": 94
+        },
+        {
+          "task": "AGN-18",
+          "kind": "dl",
+          "resources": [
+            "SAT-06",
+            "GS-02"
+          ],
+          "start": 88,
+          "end": 93
+        },
+        {
+          "task": "GRB-19",
+          "kind": "cpu",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 89,
+          "end": 94
+        },
+        {
+          "task": "TDE-22",
+          "kind": "obs",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 89,
+          "end": 99
+        },
+        {
+          "task": "TDE-16",
+          "kind": "dl",
+          "resources": [
+            "SAT-02",
+            "GS-01"
+          ],
+          "start": 94,
+          "end": 101
+        },
+        {
+          "task": "SN-20",
+          "kind": "sync",
+          "resources": [
+            "SAT-06",
+            "SAT-01"
+          ],
+          "start": 94,
+          "end": 105
+        },
+        {
+          "task": "GRB-21",
+          "kind": "cpu",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 97,
+          "end": 101
+        },
+        {
+          "task": "SN-12",
+          "kind": "dl",
+          "resources": [
+            "SAT-04",
+            "GS-02"
+          ],
+          "start": 99,
+          "end": 104
+        },
+        {
+          "task": "GRB-21",
+          "kind": "dl",
+          "resources": [
+            "SAT-05",
+            "GS-01"
+          ],
+          "start": 101,
+          "end": 109
+        },
+        {
+          "task": "TDE-22",
+          "kind": "cpu",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 104,
+          "end": 108
+        },
+        {
+          "task": "SN-17",
+          "kind": "dl",
+          "resources": [
+            "SAT-01",
+            "GS-02"
+          ],
+          "start": 105,
+          "end": 111
+        },
+        {
+          "task": "SN-20",
+          "kind": "cpu",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 105,
+          "end": 111
+        },
+        {
+          "task": "TDE-22",
+          "kind": "dl",
+          "resources": [
+            "SAT-04",
+            "GS-01"
+          ],
+          "start": 109,
+          "end": 117
+        },
+        {
+          "task": "GRB-19",
+          "kind": "dl",
+          "resources": [
+            "SAT-01",
+            "GS-02"
+          ],
+          "start": 111,
+          "end": 117
+        },
+        {
+          "task": "SN-20",
+          "kind": "dl",
+          "resources": [
+            "SAT-06",
+            "GS-01"
+          ],
+          "start": 117,
+          "end": 122
+        }
+      ],
+      "decision": {
+        "rule": "priority",
+        "metric": "ready",
+        "direction": "min",
+        "events": [
+          {
+            "at": 0,
+            "chosen": "SN-01",
+            "candidates": [
+              {
+                "task": "SN-01",
+                "value": 0,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 2,
+            "chosen": "GRB-02",
+            "candidates": [
+              {
+                "task": "GRB-02",
+                "value": 2,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 4,
+            "chosen": "TDE-03",
+            "candidates": [
+              {
+                "task": "TDE-03",
+                "value": 4,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 6,
+            "chosen": "SN-04",
+            "candidates": [
+              {
+                "task": "SN-04",
+                "value": 6,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 10,
+            "chosen": "SN-01",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 8,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-01",
+                "value": 10,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 11,
+            "chosen": "GRB-06",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 8,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 11,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 14,
+            "chosen": "SN-04",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 8,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-04",
+                "value": 14,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 15,
+            "chosen": "GRB-02",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 8,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-02",
+                "value": 15,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 16,
+            "chosen": "SN-01",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 8,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-01",
+                "value": 16,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "AGN-05",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 8,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-03",
+                "value": 17,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "TDE-03",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-03",
+                "value": 17,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 21,
+            "chosen": "GRB-02",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 19,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-02",
+                "value": 21,
+                "eligible": true
+              },
+              {
+                "task": "SN-04",
+                "value": 21,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 21,
+            "chosen": "SN-04",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 19,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-04",
+                "value": 21,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 22,
+            "chosen": "GRB-08",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 19,
+                "eligible": true
+              },
+              {
+                "task": "TDE-03",
+                "value": 22,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 22,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 24,
+            "chosen": "TDE-09",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-03",
+                "value": 22,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 22,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-09",
+                "value": 24,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 28,
+            "chosen": "TDE-03",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-03",
+                "value": 22,
+                "eligible": true
+              },
+              {
+                "task": "GRB-06",
+                "value": 22,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 29,
+            "chosen": "AGN-10",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 22,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-10",
+                "value": 29,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 30,
+            "chosen": "AGN-05",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 22,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-05",
+                "value": 30,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 36,
+            "chosen": "GRB-06",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 22,
+                "eligible": true
+              },
+              {
+                "task": "GRB-11",
+                "value": 34,
+                "eligible": true
+              },
+              {
+                "task": "AGN-05",
+                "value": 36,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 36,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 36,
+            "chosen": "GRB-11",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 34,
+                "eligible": true
+              },
+              {
+                "task": "AGN-05",
+                "value": 36,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 36,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 36,
+            "chosen": "AGN-05",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-05",
+                "value": 36,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 36,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 37,
+            "chosen": "AGN-10",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 36,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-10",
+                "value": 37,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 38,
+            "chosen": "TDE-09",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 36,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-09",
+                "value": 38,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 41,
+            "chosen": "SN-07",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 15,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 36,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-10",
+                "value": 41,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 42,
+            "chosen": "TDE-09",
+            "candidates": [
+              {
+                "task": "GRB-08",
+                "value": 36,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-10",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-09",
+                "value": 42,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 43,
+            "chosen": "GRB-08",
+            "candidates": [
+              {
+                "task": "GRB-08",
+                "value": 36,
+                "eligible": true
+              },
+              {
+                "task": "AGN-10",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": true
+              },
+              {
+                "task": "GRB-06",
+                "value": 43,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 49,
+            "chosen": "TDE-13",
+            "candidates": [
+              {
+                "task": "AGN-10",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 43,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 44,
+                "eligible": true
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": true
+              },
+              {
+                "task": "SN-14",
+                "value": 49,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 49,
+            "chosen": "SN-14",
+            "candidates": [
+              {
+                "task": "AGN-10",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 43,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 49,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 51,
+            "chosen": "AGN-10",
+            "candidates": [
+              {
+                "task": "AGN-10",
+                "value": 41,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 43,
+                "eligible": true
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 51,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 51,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 51,
+            "chosen": "GRB-06",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 43,
+                "eligible": true
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 51,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 51,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 51,
+            "chosen": "SN-07",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 51,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 51,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 56,
+            "chosen": "GRB-15",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 51,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 54,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 56,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 57,
+            "chosen": "GRB-08",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 51,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 56,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 61,
+            "chosen": "SN-14",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 56,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 61,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 62,
+            "chosen": "GRB-11",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 49,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 56,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 62,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 63,
+            "chosen": "SN-17",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 56,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 62,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 63,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 66,
+            "chosen": "SN-07",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 56,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": true
+              },
+              {
+                "task": "TDE-13",
+                "value": 62,
+                "eligible": true
+              },
+              {
+                "task": "GRB-11",
+                "value": 66,
+                "eligible": true
+              },
+              {
+                "task": "GRB-15",
+                "value": 66,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 66,
+            "chosen": "TDE-13",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 62,
+                "eligible": true
+              },
+              {
+                "task": "GRB-11",
+                "value": 66,
+                "eligible": true
+              },
+              {
+                "task": "GRB-15",
+                "value": 66,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 68,
+            "chosen": "SN-12",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 41,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 66,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 66,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 68,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 69,
+            "chosen": "AGN-18",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 66,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 66,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 68,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-18",
+                "value": 69,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 71,
+            "chosen": "GRB-15",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 66,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 66,
+                "eligible": true
+              },
+              {
+                "task": "SN-14",
+                "value": 68,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 72,
+            "chosen": "GRB-11",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 66,
+                "eligible": true
+              },
+              {
+                "task": "SN-14",
+                "value": 68,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 72,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 73,
+            "chosen": "SN-17",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 68,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 72,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 73,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 76,
+            "chosen": "SN-14",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 68,
+                "eligible": true
+              },
+              {
+                "task": "TDE-13",
+                "value": 72,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 75,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 76,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 77,
+            "chosen": "TDE-13",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 72,
+                "eligible": true
+              },
+              {
+                "task": "GRB-19",
+                "value": 75,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 78,
+            "chosen": "TDE-16",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 58,
+                "eligible": true
+              },
+              {
+                "task": "GRB-19",
+                "value": 75,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 78,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 80,
+            "chosen": "GRB-19",
+            "candidates": [
+              {
+                "task": "GRB-19",
+                "value": 75,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 78,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 81,
+            "chosen": "AGN-18",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 78,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-18",
+                "value": 81,
+                "eligible": true
+              },
+              {
+                "task": "GRB-21",
+                "value": 81,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 84,
+            "chosen": "SN-12",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 76,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 78,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-21",
+                "value": 81,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 85,
+            "chosen": "GRB-21",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 78,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-21",
+                "value": 81,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 86,
+            "chosen": "GRB-15",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 78,
+                "eligible": true
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 86,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 86,
+            "chosen": "TDE-16",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 86,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 88,
+            "chosen": "AGN-18",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-18",
+                "value": 88,
+                "eligible": true
+              },
+              {
+                "task": "TDE-22",
+                "value": 88,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 89,
+            "chosen": "TDE-22",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 88,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 89,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 89,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 89,
+            "chosen": "GRB-19",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 89,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 89,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 94,
+            "chosen": "SN-20",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 76,
+                "eligible": true
+              },
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 89,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 94,
+            "chosen": "TDE-16",
+            "candidates": [
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 89,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 97,
+            "chosen": "GRB-21",
+            "candidates": [
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 89,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-21",
+                "value": 97,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 99,
+            "chosen": "SN-12",
+            "candidates": [
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 89,
+                "eligible": true
+              },
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 99,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 101,
+            "chosen": "GRB-21",
+            "candidates": [
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 99,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-21",
+                "value": 101,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 104,
+            "chosen": "TDE-22",
+            "candidates": [
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 99,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 105,
+            "chosen": "SN-17",
+            "candidates": [
+              {
+                "task": "SN-17",
+                "value": 80,
+                "eligible": true
+              },
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 105,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 105,
+            "chosen": "SN-20",
+            "candidates": [
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 105,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 109,
+            "chosen": "TDE-22",
+            "candidates": [
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 108,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 111,
+            "chosen": "GRB-19",
+            "candidates": [
+              {
+                "task": "GRB-19",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 111,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 117,
+            "chosen": "SN-20",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 111,
+                "eligible": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edf",
+      "name": "最早截止优先",
+      "activities": [
+        {
+          "task": "SN-01",
+          "kind": "obs",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 0,
+          "end": 10
+        },
+        {
+          "task": "GRB-02",
+          "kind": "obs",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 2,
+          "end": 15
+        },
+        {
+          "task": "TDE-03",
+          "kind": "sync",
+          "resources": [
+            "SAT-05",
+            "SAT-03"
+          ],
+          "start": 4,
+          "end": 17
+        },
+        {
+          "task": "SN-04",
+          "kind": "obs",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 6,
+          "end": 14
+        },
+        {
+          "task": "SN-01",
+          "kind": "cpu",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 10,
+          "end": 16
+        },
+        {
+          "task": "GRB-06",
+          "kind": "obs",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 11,
+          "end": 22
+        },
+        {
+          "task": "SN-04",
+          "kind": "cpu",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 14,
+          "end": 21
+        },
+        {
+          "task": "GRB-02",
+          "kind": "cpu",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 15,
+          "end": 21
+        },
+        {
+          "task": "SN-01",
+          "kind": "dl",
+          "resources": [
+            "SAT-01",
+            "GS-01"
+          ],
+          "start": 16,
+          "end": 21
+        },
+        {
+          "task": "TDE-03",
+          "kind": "cpu",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 17,
+          "end": 22
+        },
+        {
+          "task": "AGN-05",
+          "kind": "obs",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 17,
+          "end": 30
+        },
+        {
+          "task": "GRB-02",
+          "kind": "dl",
+          "resources": [
+            "SAT-06",
+            "GS-01"
+          ],
+          "start": 21,
+          "end": 28
+        },
+        {
+          "task": "SN-04",
+          "kind": "dl",
+          "resources": [
+            "SAT-04",
+            "GS-02"
+          ],
+          "start": 21,
+          "end": 29
+        },
+        {
+          "task": "GRB-06",
+          "kind": "cpu",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 22,
+          "end": 29
+        },
+        {
+          "task": "TDE-09",
+          "kind": "obs",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 24,
+          "end": 38
+        },
+        {
+          "task": "TDE-03",
+          "kind": "dl",
+          "resources": [
+            "SAT-05",
+            "GS-01"
+          ],
+          "start": 28,
+          "end": 36
+        },
+        {
+          "task": "GRB-06",
+          "kind": "dl",
+          "resources": [
+            "SAT-02",
+            "GS-02"
+          ],
+          "start": 29,
+          "end": 35
+        },
+        {
+          "task": "AGN-10",
+          "kind": "obs",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 29,
+          "end": 37
+        },
+        {
+          "task": "AGN-05",
+          "kind": "cpu",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 30,
+          "end": 36
+        },
+        {
+          "task": "GRB-08",
+          "kind": "obs",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 35,
+          "end": 49
+        },
+        {
+          "task": "AGN-05",
+          "kind": "dl",
+          "resources": [
+            "SAT-03",
+            "GS-01"
+          ],
+          "start": 36,
+          "end": 41
+        },
+        {
+          "task": "GRB-11",
+          "kind": "obs",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 36,
+          "end": 49
+        },
+        {
+          "task": "AGN-10",
+          "kind": "cpu",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 37,
+          "end": 41
+        },
+        {
+          "task": "TDE-09",
+          "kind": "cpu",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 38,
+          "end": 42
+        },
+        {
+          "task": "SN-07",
+          "kind": "sync",
+          "resources": [
+            "SAT-03",
+            "SAT-06"
+          ],
+          "start": 41,
+          "end": 51
+        },
+        {
+          "task": "TDE-09",
+          "kind": "dl",
+          "resources": [
+            "SAT-01",
+            "GS-01"
+          ],
+          "start": 42,
+          "end": 49
+        },
+        {
+          "task": "GRB-11",
+          "kind": "cpu",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 49,
+          "end": 53
+        },
+        {
+          "task": "GRB-08",
+          "kind": "cpu",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 49,
+          "end": 57
+        },
+        {
+          "task": "SN-14",
+          "kind": "obs",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 49,
+          "end": 61
+        },
+        {
+          "task": "SN-07",
+          "kind": "cpu",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 51,
+          "end": 56
+        },
+        {
+          "task": "AGN-10",
+          "kind": "dl",
+          "resources": [
+            "SAT-06",
+            "GS-01"
+          ],
+          "start": 51,
+          "end": 58
+        },
+        {
+          "task": "GRB-11",
+          "kind": "dl",
+          "resources": [
+            "SAT-05",
+            "GS-02"
+          ],
+          "start": 53,
+          "end": 58
+        },
+        {
+          "task": "GRB-15",
+          "kind": "obs",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 56,
+          "end": 66
+        },
+        {
+          "task": "GRB-08",
+          "kind": "dl",
+          "resources": [
+            "SAT-02",
+            "GS-01"
+          ],
+          "start": 58,
+          "end": 63
+        },
+        {
+          "task": "TDE-13",
+          "kind": "obs",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 58,
+          "end": 71
+        },
+        {
+          "task": "SN-14",
+          "kind": "cpu",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 61,
+          "end": 68
+        },
+        {
+          "task": "SN-17",
+          "kind": "obs",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 63,
+          "end": 73
+        },
+        {
+          "task": "SN-07",
+          "kind": "dl",
+          "resources": [
+            "SAT-03",
+            "GS-01"
+          ],
+          "start": 66,
+          "end": 71
+        },
+        {
+          "task": "SN-12",
+          "kind": "sync",
+          "resources": [
+            "SAT-04",
+            "SAT-02"
+          ],
+          "start": 68,
+          "end": 76
+        },
+        {
+          "task": "AGN-18",
+          "kind": "obs",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 69,
+          "end": 81
+        },
+        {
+          "task": "TDE-13",
+          "kind": "cpu",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 71,
+          "end": 77
+        },
+        {
+          "task": "GRB-15",
+          "kind": "cpu",
+          "resources": [
+            "SAT-03"
+          ],
+          "start": 71,
+          "end": 78
+        },
+        {
+          "task": "SN-17",
+          "kind": "cpu",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 73,
+          "end": 80
+        },
+        {
+          "task": "SN-12",
+          "kind": "cpu",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 76,
+          "end": 81
+        },
+        {
+          "task": "TDE-13",
+          "kind": "dl",
+          "resources": [
+            "SAT-05",
+            "GS-01"
+          ],
+          "start": 77,
+          "end": 85
+        },
+        {
+          "task": "GRB-15",
+          "kind": "dl",
+          "resources": [
+            "SAT-03",
+            "GS-02"
+          ],
+          "start": 78,
+          "end": 85
+        },
+        {
+          "task": "GRB-19",
+          "kind": "obs",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 80,
+          "end": 89
+        },
+        {
+          "task": "AGN-18",
+          "kind": "cpu",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 81,
+          "end": 88
+        },
+        {
+          "task": "SN-12",
+          "kind": "dl",
+          "resources": [
+            "SAT-04",
+            "GS-01"
+          ],
+          "start": 85,
+          "end": 90
+        },
+        {
+          "task": "TDE-16",
+          "kind": "sync",
+          "resources": [
+            "SAT-02",
+            "SAT-03"
+          ],
+          "start": 85,
+          "end": 93
+        },
+        {
+          "task": "GRB-21",
+          "kind": "obs",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 85,
+          "end": 97
+        },
+        {
+          "task": "AGN-18",
+          "kind": "dl",
+          "resources": [
+            "SAT-06",
+            "GS-02"
+          ],
+          "start": 88,
+          "end": 93
+        },
+        {
+          "task": "GRB-19",
+          "kind": "cpu",
+          "resources": [
+            "SAT-01"
+          ],
+          "start": 89,
+          "end": 94
+        },
+        {
+          "task": "SN-14",
+          "kind": "dl",
+          "resources": [
+            "SAT-04",
+            "GS-01"
+          ],
+          "start": 90,
+          "end": 98
+        },
+        {
+          "task": "TDE-16",
+          "kind": "cpu",
+          "resources": [
+            "SAT-02"
+          ],
+          "start": 93,
+          "end": 101
+        },
+        {
+          "task": "SN-17",
+          "kind": "dl",
+          "resources": [
+            "SAT-01",
+            "GS-02"
+          ],
+          "start": 94,
+          "end": 100
+        },
+        {
+          "task": "GRB-21",
+          "kind": "cpu",
+          "resources": [
+            "SAT-05"
+          ],
+          "start": 97,
+          "end": 101
+        },
+        {
+          "task": "TDE-22",
+          "kind": "obs",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 98,
+          "end": 108
+        },
+        {
+          "task": "GRB-19",
+          "kind": "dl",
+          "resources": [
+            "SAT-01",
+            "GS-01"
+          ],
+          "start": 100,
+          "end": 106
+        },
+        {
+          "task": "TDE-16",
+          "kind": "dl",
+          "resources": [
+            "SAT-02",
+            "GS-02"
+          ],
+          "start": 101,
+          "end": 108
+        },
+        {
+          "task": "GRB-21",
+          "kind": "dl",
+          "resources": [
+            "SAT-05",
+            "GS-01"
+          ],
+          "start": 106,
+          "end": 114
+        },
+        {
+          "task": "SN-20",
+          "kind": "sync",
+          "resources": [
+            "SAT-06",
+            "SAT-01"
+          ],
+          "start": 106,
+          "end": 117
+        },
+        {
+          "task": "TDE-22",
+          "kind": "cpu",
+          "resources": [
+            "SAT-04"
+          ],
+          "start": 108,
+          "end": 112
+        },
+        {
+          "task": "TDE-22",
+          "kind": "dl",
+          "resources": [
+            "SAT-04",
+            "GS-02"
+          ],
+          "start": 112,
+          "end": 120
+        },
+        {
+          "task": "SN-20",
+          "kind": "cpu",
+          "resources": [
+            "SAT-06"
+          ],
+          "start": 117,
+          "end": 123
+        },
+        {
+          "task": "SN-20",
+          "kind": "dl",
+          "resources": [
+            "SAT-06",
+            "GS-01"
+          ],
+          "start": 123,
+          "end": 128
+        }
+      ],
+      "decision": {
+        "rule": "priority",
+        "metric": "due",
+        "direction": "min",
+        "events": [
+          {
+            "at": 0,
+            "chosen": "SN-01",
+            "candidates": [
+              {
+                "task": "SN-01",
+                "value": 47,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 2,
+            "chosen": "GRB-02",
+            "candidates": [
+              {
+                "task": "GRB-02",
+                "value": 46,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 4,
+            "chosen": "TDE-03",
+            "candidates": [
+              {
+                "task": "TDE-03",
+                "value": 52,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 6,
+            "chosen": "SN-04",
+            "candidates": [
+              {
+                "task": "SN-04",
+                "value": 62,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 10,
+            "chosen": "SN-01",
+            "candidates": [
+              {
+                "task": "SN-01",
+                "value": 47,
+                "eligible": true
+              },
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 11,
+            "chosen": "GRB-06",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 55,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 14,
+            "chosen": "SN-04",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-04",
+                "value": 62,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 15,
+            "chosen": "GRB-02",
+            "candidates": [
+              {
+                "task": "GRB-02",
+                "value": 46,
+                "eligible": true
+              },
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 16,
+            "chosen": "SN-01",
+            "candidates": [
+              {
+                "task": "SN-01",
+                "value": 47,
+                "eligible": true
+              },
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "TDE-03",
+            "candidates": [
+              {
+                "task": "TDE-03",
+                "value": 52,
+                "eligible": true
+              },
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "AGN-05",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 21,
+            "chosen": "GRB-02",
+            "candidates": [
+              {
+                "task": "GRB-02",
+                "value": 46,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-04",
+                "value": 62,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 21,
+            "chosen": "SN-04",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-04",
+                "value": 62,
+                "eligible": true
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 22,
+            "chosen": "GRB-06",
+            "candidates": [
+              {
+                "task": "TDE-03",
+                "value": 52,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-06",
+                "value": 55,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 24,
+            "chosen": "TDE-09",
+            "candidates": [
+              {
+                "task": "TDE-03",
+                "value": 52,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-09",
+                "value": 70,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 28,
+            "chosen": "TDE-03",
+            "candidates": [
+              {
+                "task": "TDE-03",
+                "value": 52,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 29,
+            "chosen": "GRB-06",
+            "candidates": [
+              {
+                "task": "GRB-06",
+                "value": 55,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": true
+              },
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 29,
+            "chosen": "AGN-10",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 30,
+            "chosen": "AGN-05",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 35,
+            "chosen": "GRB-08",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": true
+              },
+              {
+                "task": "GRB-11",
+                "value": 72,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 36,
+            "chosen": "AGN-05",
+            "candidates": [
+              {
+                "task": "AGN-05",
+                "value": 54,
+                "eligible": true
+              },
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 72,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 36,
+            "chosen": "GRB-11",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-11",
+                "value": 72,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 37,
+            "chosen": "AGN-10",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 38,
+            "chosen": "TDE-09",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-09",
+                "value": 70,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 41,
+            "chosen": "SN-07",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": true
+              },
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 42,
+            "chosen": "TDE-09",
+            "candidates": [
+              {
+                "task": "TDE-09",
+                "value": 70,
+                "eligible": true
+              },
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 49,
+            "chosen": "GRB-08",
+            "candidates": [
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": true
+              },
+              {
+                "task": "GRB-11",
+                "value": 72,
+                "eligible": true
+              },
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": true
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 49,
+            "chosen": "GRB-11",
+            "candidates": [
+              {
+                "task": "GRB-11",
+                "value": 72,
+                "eligible": true
+              },
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 49,
+            "chosen": "SN-14",
+            "candidates": [
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 51,
+            "chosen": "SN-07",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": true
+              },
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 51,
+            "chosen": "AGN-10",
+            "candidates": [
+              {
+                "task": "AGN-10",
+                "value": 76,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 53,
+            "chosen": "GRB-11",
+            "candidates": [
+              {
+                "task": "GRB-11",
+                "value": 72,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 56,
+            "chosen": "GRB-15",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 88,
+                "eligible": true
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 58,
+            "chosen": "GRB-08",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-08",
+                "value": 63,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 58,
+            "chosen": "TDE-13",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 61,
+            "chosen": "SN-14",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 63,
+            "chosen": "SN-17",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 66,
+            "chosen": "SN-07",
+            "candidates": [
+              {
+                "task": "SN-07",
+                "value": 60,
+                "eligible": true
+              },
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-15",
+                "value": 88,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 68,
+            "chosen": "SN-12",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": true
+              },
+              {
+                "task": "GRB-15",
+                "value": 88,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 69,
+            "chosen": "AGN-18",
+            "candidates": [
+              {
+                "task": "GRB-15",
+                "value": 88,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-18",
+                "value": 114,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 71,
+            "chosen": "GRB-15",
+            "candidates": [
+              {
+                "task": "GRB-15",
+                "value": 88,
+                "eligible": true
+              },
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 71,
+            "chosen": "TDE-13",
+            "candidates": [
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 73,
+            "chosen": "SN-17",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 76,
+            "chosen": "SN-12",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": true
+              },
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 77,
+            "chosen": "TDE-13",
+            "candidates": [
+              {
+                "task": "TDE-13",
+                "value": 94,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 78,
+            "chosen": "GRB-15",
+            "candidates": [
+              {
+                "task": "GRB-15",
+                "value": 88,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": true
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 80,
+            "chosen": "GRB-19",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 81,
+            "chosen": "AGN-18",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-18",
+                "value": 114,
+                "eligible": true
+              },
+              {
+                "task": "GRB-21",
+                "value": 118,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 85,
+            "chosen": "SN-12",
+            "candidates": [
+              {
+                "task": "SN-12",
+                "value": 85,
+                "eligible": true
+              },
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": true
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": true
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-21",
+                "value": 118,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 85,
+            "chosen": "TDE-16",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": true
+              },
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-21",
+                "value": 118,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 85,
+            "chosen": "GRB-21",
+            "candidates": [
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-21",
+                "value": 118,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 88,
+            "chosen": "AGN-18",
+            "candidates": [
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "AGN-18",
+                "value": 114,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 89,
+            "chosen": "GRB-19",
+            "candidates": [
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 90,
+            "chosen": "SN-14",
+            "candidates": [
+              {
+                "task": "SN-14",
+                "value": 105,
+                "eligible": true
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 93,
+            "chosen": "TDE-16",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": true
+              },
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 94,
+            "chosen": "SN-17",
+            "candidates": [
+              {
+                "task": "SN-17",
+                "value": 110,
+                "eligible": true
+              },
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": true
+              },
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 97,
+            "chosen": "GRB-21",
+            "candidates": [
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "GRB-21",
+                "value": 118,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 98,
+            "chosen": "TDE-22",
+            "candidates": [
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 100,
+            "chosen": "GRB-19",
+            "candidates": [
+              {
+                "task": "GRB-19",
+                "value": 117,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 101,
+            "chosen": "TDE-16",
+            "candidates": [
+              {
+                "task": "TDE-16",
+                "value": 103,
+                "eligible": true
+              },
+              {
+                "task": "GRB-21",
+                "value": 118,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 106,
+            "chosen": "GRB-21",
+            "candidates": [
+              {
+                "task": "GRB-21",
+                "value": 118,
+                "eligible": true
+              },
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 106,
+            "chosen": "SN-20",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 108,
+            "chosen": "TDE-22",
+            "candidates": [
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 112,
+            "chosen": "TDE-22",
+            "candidates": [
+              {
+                "task": "TDE-22",
+                "value": 136,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 117,
+            "chosen": "SN-20",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 123,
+            "chosen": "SN-20",
+            "candidates": [
+              {
+                "task": "SN-20",
+                "value": 122,
+                "eligible": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

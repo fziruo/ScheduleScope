@@ -1,0 +1,5128 @@
+{
+  "version": 1,
+  "title": "算力调度",
+  "unit": "ms",
+  "origin": null,
+  "horizon": 500,
+  "domain": "compute",
+  "traceOnly": false,
+  "resources": [
+    {
+      "id": "NET-01",
+      "name": "NET-01",
+      "icon": "network"
+    },
+    {
+      "id": "NET-02",
+      "name": "NET-02",
+      "icon": "network"
+    },
+    {
+      "id": "GPU-01",
+      "name": "GPU-01",
+      "icon": "chip"
+    },
+    {
+      "id": "GPU-02",
+      "name": "GPU-02",
+      "icon": "chip"
+    },
+    {
+      "id": "GPU-03",
+      "name": "GPU-03",
+      "icon": "chip"
+    },
+    {
+      "id": "GPU-04",
+      "name": "GPU-04",
+      "icon": "chip"
+    },
+    {
+      "id": "TX-01",
+      "name": "TX-01",
+      "icon": "radio"
+    },
+    {
+      "id": "TX-02",
+      "name": "TX-02",
+      "icon": "radio"
+    }
+  ],
+  "types": [
+    {
+      "id": "upload",
+      "name": "请求上行",
+      "color": 0
+    },
+    {
+      "id": "infer",
+      "name": "模型推理",
+      "color": 1
+    },
+    {
+      "id": "post",
+      "name": "后处理",
+      "color": 2
+    },
+    {
+      "id": "reply",
+      "name": "结果回传",
+      "color": 3
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SEG-01",
+      "name": "图像分割",
+      "release": 0,
+      "due": 130,
+      "value": null
+    },
+    {
+      "id": "DET-02",
+      "name": "目标检测",
+      "release": 5,
+      "due": 133,
+      "value": null
+    },
+    {
+      "id": "VQA-03",
+      "name": "视觉问答",
+      "release": 10,
+      "due": 147,
+      "value": null
+    },
+    {
+      "id": "SEG-04",
+      "name": "图像分割",
+      "release": 15,
+      "due": 144,
+      "value": null
+    },
+    {
+      "id": "CLS-05",
+      "name": "场景分类",
+      "release": 31,
+      "due": 148,
+      "value": null
+    },
+    {
+      "id": "DET-06",
+      "name": "目标检测",
+      "release": 45,
+      "due": 175,
+      "value": null
+    },
+    {
+      "id": "SEG-07",
+      "name": "图像分割",
+      "release": 63,
+      "due": 176,
+      "value": null
+    },
+    {
+      "id": "DET-08",
+      "name": "目标检测",
+      "release": 77,
+      "due": 201,
+      "value": null
+    },
+    {
+      "id": "VQA-09",
+      "name": "视觉问答",
+      "release": 95,
+      "due": 253,
+      "value": null
+    },
+    {
+      "id": "CLS-10",
+      "name": "场景分类",
+      "release": 114,
+      "due": 219,
+      "value": null
+    },
+    {
+      "id": "DET-11",
+      "name": "目标检测",
+      "release": 123,
+      "due": 240,
+      "value": null
+    },
+    {
+      "id": "SEG-12",
+      "name": "图像分割",
+      "release": 144,
+      "due": 256,
+      "value": null
+    },
+    {
+      "id": "VQA-13",
+      "name": "视觉问答",
+      "release": 156,
+      "due": 292,
+      "value": null
+    },
+    {
+      "id": "SEG-14",
+      "name": "图像分割",
+      "release": 165,
+      "due": 310,
+      "value": null
+    },
+    {
+      "id": "DET-15",
+      "name": "目标检测",
+      "release": 183,
+      "due": 301,
+      "value": null
+    },
+    {
+      "id": "VQA-16",
+      "name": "视觉问答",
+      "release": 203,
+      "due": 372,
+      "value": null
+    },
+    {
+      "id": "SEG-17",
+      "name": "图像分割",
+      "release": 213,
+      "due": 345,
+      "value": null
+    },
+    {
+      "id": "CLS-18",
+      "name": "场景分类",
+      "release": 226,
+      "due": 332,
+      "value": null
+    },
+    {
+      "id": "DET-19",
+      "name": "目标检测",
+      "release": 246,
+      "due": 385,
+      "value": null
+    },
+    {
+      "id": "SEG-20",
+      "name": "图像分割",
+      "release": 258,
+      "due": 410,
+      "value": null
+    },
+    {
+      "id": "DET-21",
+      "name": "目标检测",
+      "release": 277,
+      "due": 397,
+      "value": null
+    },
+    {
+      "id": "VQA-22",
+      "name": "视觉问答",
+      "release": 291,
+      "due": 447,
+      "value": null
+    },
+    {
+      "id": "CLS-23",
+      "name": "场景分类",
+      "release": 300,
+      "due": 430,
+      "value": null
+    },
+    {
+      "id": "DET-24",
+      "name": "目标检测",
+      "release": 316,
+      "due": 437,
+      "value": null
+    }
+  ],
+  "plans": [
+    {
+      "id": "fifo",
+      "name": "先到先服务",
+      "activities": [
+        {
+          "task": "SEG-01",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 0,
+          "end": 17
+        },
+        {
+          "task": "DET-02",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 5,
+          "end": 18
+        },
+        {
+          "task": "VQA-03",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 17,
+          "end": 32
+        },
+        {
+          "task": "SEG-01",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 17,
+          "end": 66
+        },
+        {
+          "task": "SEG-04",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 18,
+          "end": 33
+        },
+        {
+          "task": "DET-02",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 18,
+          "end": 51
+        },
+        {
+          "task": "CLS-05",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 32,
+          "end": 48
+        },
+        {
+          "task": "VQA-03",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 32,
+          "end": 100
+        },
+        {
+          "task": "SEG-04",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 33,
+          "end": 82
+        },
+        {
+          "task": "DET-06",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 45,
+          "end": 67
+        },
+        {
+          "task": "CLS-05",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 51,
+          "end": 79
+        },
+        {
+          "task": "SEG-07",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 63,
+          "end": 78
+        },
+        {
+          "task": "DET-02",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 66,
+          "end": 80
+        },
+        {
+          "task": "DET-08",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 77,
+          "end": 95
+        },
+        {
+          "task": "SEG-01",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 79,
+          "end": 97
+        },
+        {
+          "task": "DET-02",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 80,
+          "end": 95
+        },
+        {
+          "task": "DET-06",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 80,
+          "end": 118
+        },
+        {
+          "task": "SEG-07",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 82,
+          "end": 135
+        },
+        {
+          "task": "VQA-09",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 95,
+          "end": 109
+        },
+        {
+          "task": "SEG-01",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 97,
+          "end": 111
+        },
+        {
+          "task": "CLS-05",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 97,
+          "end": 116
+        },
+        {
+          "task": "SEG-04",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 100,
+          "end": 112
+        },
+        {
+          "task": "SEG-04",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 112,
+          "end": 133
+        },
+        {
+          "task": "DET-08",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 112,
+          "end": 153
+        },
+        {
+          "task": "CLS-10",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 114,
+          "end": 128
+        },
+        {
+          "task": "CLS-05",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 116,
+          "end": 133
+        },
+        {
+          "task": "VQA-03",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 116,
+          "end": 134
+        },
+        {
+          "task": "VQA-09",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 118,
+          "end": 185
+        },
+        {
+          "task": "DET-11",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 123,
+          "end": 143
+        },
+        {
+          "task": "DET-06",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 134,
+          "end": 146
+        },
+        {
+          "task": "VQA-03",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 134,
+          "end": 151
+        },
+        {
+          "task": "CLS-10",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 135,
+          "end": 159
+        },
+        {
+          "task": "SEG-12",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 144,
+          "end": 169
+        },
+        {
+          "task": "SEG-07",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 146,
+          "end": 156
+        },
+        {
+          "task": "DET-06",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 146,
+          "end": 163
+        },
+        {
+          "task": "DET-11",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 153,
+          "end": 188
+        },
+        {
+          "task": "DET-08",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 156,
+          "end": 165
+        },
+        {
+          "task": "SEG-07",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 156,
+          "end": 176
+        },
+        {
+          "task": "VQA-13",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 156,
+          "end": 181
+        },
+        {
+          "task": "CLS-10",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 159,
+          "end": 173
+        },
+        {
+          "task": "DET-08",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 165,
+          "end": 184
+        },
+        {
+          "task": "SEG-14",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 169,
+          "end": 187
+        },
+        {
+          "task": "SEG-12",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 169,
+          "end": 226
+        },
+        {
+          "task": "CLS-10",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 176,
+          "end": 198
+        },
+        {
+          "task": "VQA-13",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 181,
+          "end": 244
+        },
+        {
+          "task": "DET-15",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 183,
+          "end": 205
+        },
+        {
+          "task": "VQA-09",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 185,
+          "end": 203
+        },
+        {
+          "task": "SEG-14",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 188,
+          "end": 236
+        },
+        {
+          "task": "VQA-16",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 203,
+          "end": 216
+        },
+        {
+          "task": "VQA-09",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 203,
+          "end": 217
+        },
+        {
+          "task": "DET-11",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 203,
+          "end": 222
+        },
+        {
+          "task": "SEG-17",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 213,
+          "end": 231
+        },
+        {
+          "task": "DET-11",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 222,
+          "end": 242
+        },
+        {
+          "task": "DET-15",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 222,
+          "end": 264
+        },
+        {
+          "task": "CLS-18",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 226,
+          "end": 251
+        },
+        {
+          "task": "VQA-16",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 226,
+          "end": 291
+        },
+        {
+          "task": "SEG-12",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 236,
+          "end": 249
+        },
+        {
+          "task": "SEG-17",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 244,
+          "end": 294
+        },
+        {
+          "task": "DET-19",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 246,
+          "end": 265
+        },
+        {
+          "task": "SEG-14",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 249,
+          "end": 258
+        },
+        {
+          "task": "SEG-12",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 249,
+          "end": 269
+        },
+        {
+          "task": "VQA-13",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 258,
+          "end": 268
+        },
+        {
+          "task": "SEG-20",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 258,
+          "end": 274
+        },
+        {
+          "task": "SEG-14",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 258,
+          "end": 276
+        },
+        {
+          "task": "CLS-18",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 264,
+          "end": 289
+        },
+        {
+          "task": "DET-15",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 268,
+          "end": 280
+        },
+        {
+          "task": "VQA-13",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 269,
+          "end": 287
+        },
+        {
+          "task": "DET-21",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 277,
+          "end": 300
+        },
+        {
+          "task": "DET-15",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 280,
+          "end": 292
+        },
+        {
+          "task": "DET-19",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 280,
+          "end": 314
+        },
+        {
+          "task": "SEG-20",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 289,
+          "end": 340
+        },
+        {
+          "task": "CLS-18",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 291,
+          "end": 308
+        },
+        {
+          "task": "VQA-22",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 291,
+          "end": 308
+        },
+        {
+          "task": "VQA-16",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 294,
+          "end": 303
+        },
+        {
+          "task": "CLS-23",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 300,
+          "end": 318
+        },
+        {
+          "task": "SEG-17",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 303,
+          "end": 321
+        },
+        {
+          "task": "VQA-16",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 303,
+          "end": 323
+        },
+        {
+          "task": "CLS-18",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 308,
+          "end": 320
+        },
+        {
+          "task": "DET-21",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 308,
+          "end": 341
+        },
+        {
+          "task": "VQA-22",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 314,
+          "end": 375
+        },
+        {
+          "task": "DET-24",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 316,
+          "end": 334
+        },
+        {
+          "task": "SEG-17",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 321,
+          "end": 339
+        },
+        {
+          "task": "DET-19",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 321,
+          "end": 340
+        },
+        {
+          "task": "DET-19",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 340,
+          "end": 358
+        },
+        {
+          "task": "CLS-23",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 340,
+          "end": 370
+        },
+        {
+          "task": "DET-24",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 340,
+          "end": 374
+        },
+        {
+          "task": "SEG-20",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 341,
+          "end": 350
+        },
+        {
+          "task": "DET-21",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 350,
+          "end": 359
+        },
+        {
+          "task": "SEG-20",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 350,
+          "end": 365
+        },
+        {
+          "task": "DET-21",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 359,
+          "end": 375
+        },
+        {
+          "task": "CLS-23",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 370,
+          "end": 389
+        },
+        {
+          "task": "DET-24",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 374,
+          "end": 388
+        },
+        {
+          "task": "VQA-22",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 375,
+          "end": 394
+        },
+        {
+          "task": "DET-24",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 388,
+          "end": 410
+        },
+        {
+          "task": "CLS-23",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 389,
+          "end": 409
+        },
+        {
+          "task": "VQA-22",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 409,
+          "end": 420
+        }
+      ],
+      "decision": {
+        "rule": "priority",
+        "metric": "ready",
+        "direction": "min",
+        "events": [
+          {
+            "at": 0,
+            "chosen": "SEG-01",
+            "candidates": [
+              {
+                "task": "SEG-01",
+                "value": 0,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 5,
+            "chosen": "DET-02",
+            "candidates": [
+              {
+                "task": "DET-02",
+                "value": 5,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "VQA-03",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 10,
+                "eligible": true
+              },
+              {
+                "task": "SEG-04",
+                "value": 15,
+                "eligible": true
+              },
+              {
+                "task": "SEG-01",
+                "value": 17,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "SEG-01",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 15,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-01",
+                "value": 17,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 18,
+            "chosen": "SEG-04",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 15,
+                "eligible": true
+              },
+              {
+                "task": "DET-02",
+                "value": 18,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 18,
+            "chosen": "DET-02",
+            "candidates": [
+              {
+                "task": "DET-02",
+                "value": 18,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 32,
+            "chosen": "CLS-05",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 31,
+                "eligible": true
+              },
+              {
+                "task": "VQA-03",
+                "value": 32,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 32,
+            "chosen": "VQA-03",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 32,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 33,
+            "chosen": "SEG-04",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 33,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 45,
+            "chosen": "DET-06",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 45,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 51,
+            "chosen": "CLS-05",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 48,
+                "eligible": true
+              },
+              {
+                "task": "DET-02",
+                "value": 51,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 63,
+            "chosen": "SEG-07",
+            "candidates": [
+              {
+                "task": "DET-02",
+                "value": 51,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-07",
+                "value": 63,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 66,
+            "chosen": "DET-02",
+            "candidates": [
+              {
+                "task": "DET-02",
+                "value": 51,
+                "eligible": true
+              },
+              {
+                "task": "SEG-01",
+                "value": 66,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 77,
+            "chosen": "DET-08",
+            "candidates": [
+              {
+                "task": "SEG-01",
+                "value": 66,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-06",
+                "value": 67,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-08",
+                "value": 77,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 79,
+            "chosen": "SEG-01",
+            "candidates": [
+              {
+                "task": "SEG-01",
+                "value": 66,
+                "eligible": true
+              },
+              {
+                "task": "DET-06",
+                "value": 67,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 78,
+                "eligible": true
+              },
+              {
+                "task": "CLS-05",
+                "value": 79,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 80,
+            "chosen": "DET-06",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 67,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 78,
+                "eligible": true
+              },
+              {
+                "task": "CLS-05",
+                "value": 79,
+                "eligible": true
+              },
+              {
+                "task": "DET-02",
+                "value": 80,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 80,
+            "chosen": "DET-02",
+            "candidates": [
+              {
+                "task": "SEG-07",
+                "value": 78,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "CLS-05",
+                "value": 79,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-02",
+                "value": 80,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 82,
+            "chosen": "SEG-07",
+            "candidates": [
+              {
+                "task": "SEG-07",
+                "value": 78,
+                "eligible": true
+              },
+              {
+                "task": "CLS-05",
+                "value": 79,
+                "eligible": true
+              },
+              {
+                "task": "SEG-04",
+                "value": 82,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 95,
+            "chosen": "VQA-09",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 79,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-04",
+                "value": 82,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-08",
+                "value": 95,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-09",
+                "value": 95,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 97,
+            "chosen": "CLS-05",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 79,
+                "eligible": true
+              },
+              {
+                "task": "SEG-04",
+                "value": 82,
+                "eligible": true
+              },
+              {
+                "task": "DET-08",
+                "value": 95,
+                "eligible": true
+              },
+              {
+                "task": "SEG-01",
+                "value": 97,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 97,
+            "chosen": "SEG-01",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 82,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-08",
+                "value": 95,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-01",
+                "value": 97,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 100,
+            "chosen": "SEG-04",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 82,
+                "eligible": true
+              },
+              {
+                "task": "DET-08",
+                "value": 95,
+                "eligible": true
+              },
+              {
+                "task": "VQA-03",
+                "value": 100,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 112,
+            "chosen": "DET-08",
+            "candidates": [
+              {
+                "task": "DET-08",
+                "value": 95,
+                "eligible": true
+              },
+              {
+                "task": "VQA-03",
+                "value": 100,
+                "eligible": true
+              },
+              {
+                "task": "VQA-09",
+                "value": 109,
+                "eligible": true
+              },
+              {
+                "task": "SEG-04",
+                "value": 112,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 112,
+            "chosen": "SEG-04",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 100,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-09",
+                "value": 109,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-04",
+                "value": 112,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 114,
+            "chosen": "CLS-10",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 100,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-09",
+                "value": 109,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "CLS-10",
+                "value": 114,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 116,
+            "chosen": "VQA-03",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 100,
+                "eligible": true
+              },
+              {
+                "task": "VQA-09",
+                "value": 109,
+                "eligible": true
+              },
+              {
+                "task": "CLS-05",
+                "value": 116,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 116,
+            "chosen": "CLS-05",
+            "candidates": [
+              {
+                "task": "VQA-09",
+                "value": 109,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "CLS-05",
+                "value": 116,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 118,
+            "chosen": "VQA-09",
+            "candidates": [
+              {
+                "task": "VQA-09",
+                "value": 109,
+                "eligible": true
+              },
+              {
+                "task": "DET-06",
+                "value": 118,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 123,
+            "chosen": "DET-11",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 118,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-11",
+                "value": 123,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 134,
+            "chosen": "DET-06",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 118,
+                "eligible": true
+              },
+              {
+                "task": "CLS-10",
+                "value": 128,
+                "eligible": true
+              },
+              {
+                "task": "VQA-03",
+                "value": 134,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 134,
+            "chosen": "VQA-03",
+            "candidates": [
+              {
+                "task": "CLS-10",
+                "value": 128,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-03",
+                "value": 134,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 135,
+            "chosen": "CLS-10",
+            "candidates": [
+              {
+                "task": "CLS-10",
+                "value": 128,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 135,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 144,
+            "chosen": "SEG-12",
+            "candidates": [
+              {
+                "task": "SEG-07",
+                "value": 135,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-11",
+                "value": 143,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-12",
+                "value": 144,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 146,
+            "chosen": "SEG-07",
+            "candidates": [
+              {
+                "task": "SEG-07",
+                "value": 135,
+                "eligible": true
+              },
+              {
+                "task": "DET-11",
+                "value": 143,
+                "eligible": true
+              },
+              {
+                "task": "DET-06",
+                "value": 146,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 146,
+            "chosen": "DET-06",
+            "candidates": [
+              {
+                "task": "DET-11",
+                "value": 143,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-06",
+                "value": 146,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 153,
+            "chosen": "DET-11",
+            "candidates": [
+              {
+                "task": "DET-11",
+                "value": 143,
+                "eligible": true
+              },
+              {
+                "task": "DET-08",
+                "value": 153,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 156,
+            "chosen": "DET-08",
+            "candidates": [
+              {
+                "task": "DET-08",
+                "value": 153,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 156,
+                "eligible": true
+              },
+              {
+                "task": "VQA-13",
+                "value": 156,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 156,
+            "chosen": "SEG-07",
+            "candidates": [
+              {
+                "task": "SEG-07",
+                "value": 156,
+                "eligible": true
+              },
+              {
+                "task": "VQA-13",
+                "value": 156,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 156,
+            "chosen": "VQA-13",
+            "candidates": [
+              {
+                "task": "VQA-13",
+                "value": 156,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 159,
+            "chosen": "CLS-10",
+            "candidates": [
+              {
+                "task": "CLS-10",
+                "value": 159,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 165,
+            "chosen": "DET-08",
+            "candidates": [
+              {
+                "task": "DET-08",
+                "value": 165,
+                "eligible": true
+              },
+              {
+                "task": "SEG-14",
+                "value": 165,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 169,
+            "chosen": "SEG-14",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 165,
+                "eligible": true
+              },
+              {
+                "task": "SEG-12",
+                "value": 169,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 169,
+            "chosen": "SEG-12",
+            "candidates": [
+              {
+                "task": "SEG-12",
+                "value": 169,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 176,
+            "chosen": "CLS-10",
+            "candidates": [
+              {
+                "task": "CLS-10",
+                "value": 173,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 181,
+            "chosen": "VQA-13",
+            "candidates": [
+              {
+                "task": "VQA-13",
+                "value": 181,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 183,
+            "chosen": "DET-15",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 183,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 185,
+            "chosen": "VQA-09",
+            "candidates": [
+              {
+                "task": "VQA-09",
+                "value": 185,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 188,
+            "chosen": "SEG-14",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 187,
+                "eligible": true
+              },
+              {
+                "task": "DET-11",
+                "value": 188,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 203,
+            "chosen": "DET-11",
+            "candidates": [
+              {
+                "task": "DET-11",
+                "value": 188,
+                "eligible": true
+              },
+              {
+                "task": "VQA-09",
+                "value": 203,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 203,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 203,
+            "chosen": "VQA-09",
+            "candidates": [
+              {
+                "task": "VQA-09",
+                "value": 203,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 203,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 203,
+            "chosen": "VQA-16",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 203,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 213,
+            "chosen": "SEG-17",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 205,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-17",
+                "value": 213,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 222,
+            "chosen": "DET-15",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 205,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 216,
+                "eligible": true
+              },
+              {
+                "task": "DET-11",
+                "value": 222,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 222,
+            "chosen": "DET-11",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 216,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-11",
+                "value": 222,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 226,
+            "chosen": "VQA-16",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 216,
+                "eligible": true
+              },
+              {
+                "task": "SEG-12",
+                "value": 226,
+                "eligible": true
+              },
+              {
+                "task": "CLS-18",
+                "value": 226,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 226,
+            "chosen": "CLS-18",
+            "candidates": [
+              {
+                "task": "SEG-12",
+                "value": 226,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "CLS-18",
+                "value": 226,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 236,
+            "chosen": "SEG-12",
+            "candidates": [
+              {
+                "task": "SEG-12",
+                "value": 226,
+                "eligible": true
+              },
+              {
+                "task": "SEG-17",
+                "value": 231,
+                "eligible": true
+              },
+              {
+                "task": "SEG-14",
+                "value": 236,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 244,
+            "chosen": "SEG-17",
+            "candidates": [
+              {
+                "task": "SEG-17",
+                "value": 231,
+                "eligible": true
+              },
+              {
+                "task": "SEG-14",
+                "value": 236,
+                "eligible": true
+              },
+              {
+                "task": "VQA-13",
+                "value": 244,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 246,
+            "chosen": "DET-19",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 236,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-13",
+                "value": 244,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-19",
+                "value": 246,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 249,
+            "chosen": "SEG-14",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 236,
+                "eligible": true
+              },
+              {
+                "task": "VQA-13",
+                "value": 244,
+                "eligible": true
+              },
+              {
+                "task": "SEG-12",
+                "value": 249,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 249,
+            "chosen": "SEG-12",
+            "candidates": [
+              {
+                "task": "VQA-13",
+                "value": 244,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-12",
+                "value": 249,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 258,
+            "chosen": "VQA-13",
+            "candidates": [
+              {
+                "task": "VQA-13",
+                "value": 244,
+                "eligible": true
+              },
+              {
+                "task": "CLS-18",
+                "value": 251,
+                "eligible": true
+              },
+              {
+                "task": "SEG-14",
+                "value": 258,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 258,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 258,
+            "chosen": "SEG-14",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 251,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-14",
+                "value": 258,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 258,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 258,
+            "chosen": "SEG-20",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 251,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-20",
+                "value": 258,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 264,
+            "chosen": "CLS-18",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 251,
+                "eligible": true
+              },
+              {
+                "task": "DET-15",
+                "value": 264,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 268,
+            "chosen": "DET-15",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 264,
+                "eligible": true
+              },
+              {
+                "task": "DET-19",
+                "value": 265,
+                "eligible": true
+              },
+              {
+                "task": "VQA-13",
+                "value": 268,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 269,
+            "chosen": "VQA-13",
+            "candidates": [
+              {
+                "task": "DET-19",
+                "value": 265,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-13",
+                "value": 268,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 277,
+            "chosen": "DET-21",
+            "candidates": [
+              {
+                "task": "DET-19",
+                "value": 265,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-20",
+                "value": 274,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-21",
+                "value": 277,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 280,
+            "chosen": "DET-19",
+            "candidates": [
+              {
+                "task": "DET-19",
+                "value": 265,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 274,
+                "eligible": true
+              },
+              {
+                "task": "DET-15",
+                "value": 280,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 280,
+            "chosen": "DET-15",
+            "candidates": [
+              {
+                "task": "SEG-20",
+                "value": 274,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-15",
+                "value": 280,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 289,
+            "chosen": "SEG-20",
+            "candidates": [
+              {
+                "task": "SEG-20",
+                "value": 274,
+                "eligible": true
+              },
+              {
+                "task": "CLS-18",
+                "value": 289,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 291,
+            "chosen": "CLS-18",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 289,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 291,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 291,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 291,
+            "chosen": "VQA-22",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 291,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-22",
+                "value": 291,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 294,
+            "chosen": "VQA-16",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 291,
+                "eligible": true
+              },
+              {
+                "task": "SEG-17",
+                "value": 294,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 300,
+            "chosen": "CLS-23",
+            "candidates": [
+              {
+                "task": "SEG-17",
+                "value": 294,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-21",
+                "value": 300,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "CLS-23",
+                "value": 300,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 303,
+            "chosen": "SEG-17",
+            "candidates": [
+              {
+                "task": "SEG-17",
+                "value": 294,
+                "eligible": true
+              },
+              {
+                "task": "DET-21",
+                "value": 300,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 303,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 303,
+            "chosen": "VQA-16",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 300,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-16",
+                "value": 303,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 308,
+            "chosen": "DET-21",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 300,
+                "eligible": true
+              },
+              {
+                "task": "CLS-18",
+                "value": 308,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 308,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 308,
+            "chosen": "CLS-18",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 308,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 308,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 314,
+            "chosen": "VQA-22",
+            "candidates": [
+              {
+                "task": "VQA-22",
+                "value": 308,
+                "eligible": true
+              },
+              {
+                "task": "DET-19",
+                "value": 314,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 316,
+            "chosen": "DET-24",
+            "candidates": [
+              {
+                "task": "DET-19",
+                "value": 314,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-24",
+                "value": 316,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 321,
+            "chosen": "DET-19",
+            "candidates": [
+              {
+                "task": "DET-19",
+                "value": 314,
+                "eligible": true
+              },
+              {
+                "task": "CLS-23",
+                "value": 318,
+                "eligible": true
+              },
+              {
+                "task": "SEG-17",
+                "value": 321,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 321,
+            "chosen": "SEG-17",
+            "candidates": [
+              {
+                "task": "CLS-23",
+                "value": 318,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-17",
+                "value": 321,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 340,
+            "chosen": "CLS-23",
+            "candidates": [
+              {
+                "task": "CLS-23",
+                "value": 318,
+                "eligible": true
+              },
+              {
+                "task": "DET-24",
+                "value": 334,
+                "eligible": true
+              },
+              {
+                "task": "DET-19",
+                "value": 340,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 340,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 340,
+            "chosen": "DET-24",
+            "candidates": [
+              {
+                "task": "DET-24",
+                "value": 334,
+                "eligible": true
+              },
+              {
+                "task": "DET-19",
+                "value": 340,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 340,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 340,
+            "chosen": "DET-19",
+            "candidates": [
+              {
+                "task": "DET-19",
+                "value": 340,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 340,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 341,
+            "chosen": "SEG-20",
+            "candidates": [
+              {
+                "task": "SEG-20",
+                "value": 340,
+                "eligible": true
+              },
+              {
+                "task": "DET-21",
+                "value": 341,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 350,
+            "chosen": "DET-21",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 341,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 350,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 350,
+            "chosen": "SEG-20",
+            "candidates": [
+              {
+                "task": "SEG-20",
+                "value": 350,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 359,
+            "chosen": "DET-21",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 359,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 370,
+            "chosen": "CLS-23",
+            "candidates": [
+              {
+                "task": "CLS-23",
+                "value": 370,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 374,
+            "chosen": "DET-24",
+            "candidates": [
+              {
+                "task": "DET-24",
+                "value": 374,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 375,
+            "chosen": "VQA-22",
+            "candidates": [
+              {
+                "task": "VQA-22",
+                "value": 375,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 388,
+            "chosen": "DET-24",
+            "candidates": [
+              {
+                "task": "DET-24",
+                "value": 388,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 389,
+            "chosen": "CLS-23",
+            "candidates": [
+              {
+                "task": "CLS-23",
+                "value": 389,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 409,
+            "chosen": "VQA-22",
+            "candidates": [
+              {
+                "task": "VQA-22",
+                "value": 394,
+                "eligible": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edf",
+      "name": "最早截止优先",
+      "activities": [
+        {
+          "task": "SEG-01",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 0,
+          "end": 17
+        },
+        {
+          "task": "DET-02",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 5,
+          "end": 18
+        },
+        {
+          "task": "SEG-04",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 17,
+          "end": 32
+        },
+        {
+          "task": "SEG-01",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 17,
+          "end": 66
+        },
+        {
+          "task": "VQA-03",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 18,
+          "end": 33
+        },
+        {
+          "task": "DET-02",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 18,
+          "end": 51
+        },
+        {
+          "task": "CLS-05",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 32,
+          "end": 48
+        },
+        {
+          "task": "SEG-04",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 32,
+          "end": 81
+        },
+        {
+          "task": "VQA-03",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 33,
+          "end": 101
+        },
+        {
+          "task": "DET-06",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 45,
+          "end": 67
+        },
+        {
+          "task": "DET-02",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 51,
+          "end": 65
+        },
+        {
+          "task": "SEG-07",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 63,
+          "end": 78
+        },
+        {
+          "task": "DET-02",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 65,
+          "end": 80
+        },
+        {
+          "task": "CLS-05",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 65,
+          "end": 93
+        },
+        {
+          "task": "SEG-01",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 66,
+          "end": 84
+        },
+        {
+          "task": "DET-08",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 77,
+          "end": 95
+        },
+        {
+          "task": "SEG-04",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 81,
+          "end": 93
+        },
+        {
+          "task": "SEG-01",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 84,
+          "end": 98
+        },
+        {
+          "task": "DET-06",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 84,
+          "end": 122
+        },
+        {
+          "task": "CLS-05",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 93,
+          "end": 112
+        },
+        {
+          "task": "SEG-04",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 93,
+          "end": 114
+        },
+        {
+          "task": "SEG-07",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 93,
+          "end": 146
+        },
+        {
+          "task": "VQA-09",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 95,
+          "end": 109
+        },
+        {
+          "task": "VQA-03",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 101,
+          "end": 119
+        },
+        {
+          "task": "CLS-05",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 112,
+          "end": 129
+        },
+        {
+          "task": "DET-08",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 112,
+          "end": 153
+        },
+        {
+          "task": "CLS-10",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 114,
+          "end": 128
+        },
+        {
+          "task": "VQA-03",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 119,
+          "end": 136
+        },
+        {
+          "task": "VQA-09",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 119,
+          "end": 186
+        },
+        {
+          "task": "DET-06",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 122,
+          "end": 134
+        },
+        {
+          "task": "DET-11",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 123,
+          "end": 143
+        },
+        {
+          "task": "DET-06",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 134,
+          "end": 151
+        },
+        {
+          "task": "CLS-10",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 134,
+          "end": 158
+        },
+        {
+          "task": "SEG-12",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 144,
+          "end": 169
+        },
+        {
+          "task": "SEG-07",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 146,
+          "end": 156
+        },
+        {
+          "task": "DET-08",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 153,
+          "end": 162
+        },
+        {
+          "task": "SEG-07",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 156,
+          "end": 176
+        },
+        {
+          "task": "VQA-13",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 156,
+          "end": 181
+        },
+        {
+          "task": "DET-11",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 156,
+          "end": 191
+        },
+        {
+          "task": "CLS-10",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 158,
+          "end": 172
+        },
+        {
+          "task": "DET-08",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 162,
+          "end": 181
+        },
+        {
+          "task": "SEG-14",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 169,
+          "end": 187
+        },
+        {
+          "task": "SEG-12",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 169,
+          "end": 226
+        },
+        {
+          "task": "CLS-10",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 176,
+          "end": 198
+        },
+        {
+          "task": "VQA-13",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 181,
+          "end": 244
+        },
+        {
+          "task": "DET-15",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 183,
+          "end": 205
+        },
+        {
+          "task": "VQA-09",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 186,
+          "end": 204
+        },
+        {
+          "task": "DET-11",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 191,
+          "end": 210
+        },
+        {
+          "task": "VQA-16",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 203,
+          "end": 216
+        },
+        {
+          "task": "VQA-09",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 204,
+          "end": 218
+        },
+        {
+          "task": "SEG-14",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 204,
+          "end": 252
+        },
+        {
+          "task": "DET-11",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 210,
+          "end": 230
+        },
+        {
+          "task": "DET-15",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 210,
+          "end": 252
+        },
+        {
+          "task": "SEG-17",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 213,
+          "end": 231
+        },
+        {
+          "task": "SEG-12",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 226,
+          "end": 239
+        },
+        {
+          "task": "CLS-18",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 226,
+          "end": 251
+        },
+        {
+          "task": "SEG-12",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 239,
+          "end": 259
+        },
+        {
+          "task": "SEG-17",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 239,
+          "end": 289
+        },
+        {
+          "task": "VQA-13",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 244,
+          "end": 254
+        },
+        {
+          "task": "DET-19",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 246,
+          "end": 265
+        },
+        {
+          "task": "SEG-14",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 252,
+          "end": 261
+        },
+        {
+          "task": "DET-15",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 252,
+          "end": 264
+        },
+        {
+          "task": "VQA-13",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 254,
+          "end": 272
+        },
+        {
+          "task": "CLS-18",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 254,
+          "end": 279
+        },
+        {
+          "task": "SEG-20",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 258,
+          "end": 274
+        },
+        {
+          "task": "SEG-14",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 261,
+          "end": 279
+        },
+        {
+          "task": "VQA-16",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 261,
+          "end": 326
+        },
+        {
+          "task": "DET-19",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 265,
+          "end": 299
+        },
+        {
+          "task": "DET-15",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 272,
+          "end": 284
+        },
+        {
+          "task": "DET-21",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 277,
+          "end": 300
+        },
+        {
+          "task": "CLS-18",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 279,
+          "end": 296
+        },
+        {
+          "task": "SEG-17",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 289,
+          "end": 307
+        },
+        {
+          "task": "VQA-22",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 291,
+          "end": 308
+        },
+        {
+          "task": "CLS-18",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 296,
+          "end": 308
+        },
+        {
+          "task": "SEG-20",
+          "kind": "infer",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 296,
+          "end": 347
+        },
+        {
+          "task": "DET-19",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 299,
+          "end": 318
+        },
+        {
+          "task": "CLS-23",
+          "kind": "upload",
+          "resources": [
+            "NET-01"
+          ],
+          "start": 300,
+          "end": 318
+        },
+        {
+          "task": "SEG-17",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 307,
+          "end": 325
+        },
+        {
+          "task": "DET-21",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 307,
+          "end": 340
+        },
+        {
+          "task": "DET-24",
+          "kind": "upload",
+          "resources": [
+            "NET-02"
+          ],
+          "start": 316,
+          "end": 334
+        },
+        {
+          "task": "DET-19",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 318,
+          "end": 336
+        },
+        {
+          "task": "CLS-23",
+          "kind": "infer",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 318,
+          "end": 348
+        },
+        {
+          "task": "VQA-16",
+          "kind": "post",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 326,
+          "end": 335
+        },
+        {
+          "task": "VQA-16",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 335,
+          "end": 355
+        },
+        {
+          "task": "DET-24",
+          "kind": "infer",
+          "resources": [
+            "GPU-04"
+          ],
+          "start": 335,
+          "end": 369
+        },
+        {
+          "task": "DET-21",
+          "kind": "post",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 340,
+          "end": 349
+        },
+        {
+          "task": "SEG-20",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 347,
+          "end": 356
+        },
+        {
+          "task": "CLS-23",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 348,
+          "end": 367
+        },
+        {
+          "task": "DET-21",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 349,
+          "end": 365
+        },
+        {
+          "task": "VQA-22",
+          "kind": "infer",
+          "resources": [
+            "GPU-02"
+          ],
+          "start": 349,
+          "end": 410
+        },
+        {
+          "task": "SEG-20",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 356,
+          "end": 371
+        },
+        {
+          "task": "CLS-23",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 367,
+          "end": 387
+        },
+        {
+          "task": "DET-24",
+          "kind": "post",
+          "resources": [
+            "GPU-01"
+          ],
+          "start": 369,
+          "end": 383
+        },
+        {
+          "task": "DET-24",
+          "kind": "reply",
+          "resources": [
+            "TX-01"
+          ],
+          "start": 383,
+          "end": 405
+        },
+        {
+          "task": "VQA-22",
+          "kind": "post",
+          "resources": [
+            "GPU-03"
+          ],
+          "start": 410,
+          "end": 429
+        },
+        {
+          "task": "VQA-22",
+          "kind": "reply",
+          "resources": [
+            "TX-02"
+          ],
+          "start": 429,
+          "end": 440
+        }
+      ],
+      "decision": {
+        "rule": "priority",
+        "metric": "due",
+        "direction": "min",
+        "events": [
+          {
+            "at": 0,
+            "chosen": "SEG-01",
+            "candidates": [
+              {
+                "task": "SEG-01",
+                "value": 130,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 5,
+            "chosen": "DET-02",
+            "candidates": [
+              {
+                "task": "DET-02",
+                "value": 133,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "SEG-01",
+            "candidates": [
+              {
+                "task": "SEG-01",
+                "value": 130,
+                "eligible": true
+              },
+              {
+                "task": "SEG-04",
+                "value": 144,
+                "eligible": true
+              },
+              {
+                "task": "VQA-03",
+                "value": 147,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 17,
+            "chosen": "SEG-04",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 144,
+                "eligible": true
+              },
+              {
+                "task": "VQA-03",
+                "value": 147,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 18,
+            "chosen": "DET-02",
+            "candidates": [
+              {
+                "task": "DET-02",
+                "value": 133,
+                "eligible": true
+              },
+              {
+                "task": "VQA-03",
+                "value": 147,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 18,
+            "chosen": "VQA-03",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 147,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 32,
+            "chosen": "SEG-04",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 144,
+                "eligible": true
+              },
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 32,
+            "chosen": "CLS-05",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 33,
+            "chosen": "VQA-03",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 147,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 45,
+            "chosen": "DET-06",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 175,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 51,
+            "chosen": "DET-02",
+            "candidates": [
+              {
+                "task": "DET-02",
+                "value": 133,
+                "eligible": true
+              },
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 63,
+            "chosen": "SEG-07",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 65,
+            "chosen": "DET-02",
+            "candidates": [
+              {
+                "task": "DET-02",
+                "value": 133,
+                "eligible": true
+              },
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 65,
+            "chosen": "CLS-05",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 66,
+            "chosen": "SEG-01",
+            "candidates": [
+              {
+                "task": "SEG-01",
+                "value": 130,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 77,
+            "chosen": "DET-08",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 175,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-08",
+                "value": 201,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 81,
+            "chosen": "SEG-04",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 144,
+                "eligible": true
+              },
+              {
+                "task": "DET-06",
+                "value": 175,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 84,
+            "chosen": "SEG-01",
+            "candidates": [
+              {
+                "task": "SEG-01",
+                "value": 130,
+                "eligible": true
+              },
+              {
+                "task": "DET-06",
+                "value": 175,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 84,
+            "chosen": "DET-06",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 175,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 93,
+            "chosen": "SEG-04",
+            "candidates": [
+              {
+                "task": "SEG-04",
+                "value": 144,
+                "eligible": true
+              },
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 93,
+            "chosen": "CLS-05",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": true
+              },
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 93,
+            "chosen": "SEG-07",
+            "candidates": [
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 95,
+            "chosen": "VQA-09",
+            "candidates": [
+              {
+                "task": "DET-08",
+                "value": 201,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-09",
+                "value": 253,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 101,
+            "chosen": "VQA-03",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 147,
+                "eligible": true
+              },
+              {
+                "task": "DET-08",
+                "value": 201,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 112,
+            "chosen": "CLS-05",
+            "candidates": [
+              {
+                "task": "CLS-05",
+                "value": 148,
+                "eligible": true
+              },
+              {
+                "task": "DET-08",
+                "value": 201,
+                "eligible": true
+              },
+              {
+                "task": "VQA-09",
+                "value": 253,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 112,
+            "chosen": "DET-08",
+            "candidates": [
+              {
+                "task": "DET-08",
+                "value": 201,
+                "eligible": true
+              },
+              {
+                "task": "VQA-09",
+                "value": 253,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 114,
+            "chosen": "CLS-10",
+            "candidates": [
+              {
+                "task": "CLS-10",
+                "value": 219,
+                "eligible": true
+              },
+              {
+                "task": "VQA-09",
+                "value": 253,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 119,
+            "chosen": "VQA-03",
+            "candidates": [
+              {
+                "task": "VQA-03",
+                "value": 147,
+                "eligible": true
+              },
+              {
+                "task": "VQA-09",
+                "value": 253,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 119,
+            "chosen": "VQA-09",
+            "candidates": [
+              {
+                "task": "VQA-09",
+                "value": 253,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 122,
+            "chosen": "DET-06",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 175,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 123,
+            "chosen": "DET-11",
+            "candidates": [
+              {
+                "task": "DET-11",
+                "value": 240,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 134,
+            "chosen": "DET-06",
+            "candidates": [
+              {
+                "task": "DET-06",
+                "value": 175,
+                "eligible": true
+              },
+              {
+                "task": "CLS-10",
+                "value": 219,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 134,
+            "chosen": "CLS-10",
+            "candidates": [
+              {
+                "task": "CLS-10",
+                "value": 219,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 144,
+            "chosen": "SEG-12",
+            "candidates": [
+              {
+                "task": "DET-11",
+                "value": 240,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-12",
+                "value": 256,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 146,
+            "chosen": "SEG-07",
+            "candidates": [
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              },
+              {
+                "task": "DET-11",
+                "value": 240,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 153,
+            "chosen": "DET-08",
+            "candidates": [
+              {
+                "task": "DET-08",
+                "value": 201,
+                "eligible": true
+              },
+              {
+                "task": "DET-11",
+                "value": 240,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 156,
+            "chosen": "SEG-07",
+            "candidates": [
+              {
+                "task": "SEG-07",
+                "value": 176,
+                "eligible": true
+              },
+              {
+                "task": "DET-11",
+                "value": 240,
+                "eligible": true
+              },
+              {
+                "task": "VQA-13",
+                "value": 292,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 156,
+            "chosen": "DET-11",
+            "candidates": [
+              {
+                "task": "DET-11",
+                "value": 240,
+                "eligible": true
+              },
+              {
+                "task": "VQA-13",
+                "value": 292,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 156,
+            "chosen": "VQA-13",
+            "candidates": [
+              {
+                "task": "VQA-13",
+                "value": 292,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 158,
+            "chosen": "CLS-10",
+            "candidates": [
+              {
+                "task": "CLS-10",
+                "value": 219,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 162,
+            "chosen": "DET-08",
+            "candidates": [
+              {
+                "task": "DET-08",
+                "value": 201,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 169,
+            "chosen": "SEG-12",
+            "candidates": [
+              {
+                "task": "SEG-12",
+                "value": 256,
+                "eligible": true
+              },
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 169,
+            "chosen": "SEG-14",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 176,
+            "chosen": "CLS-10",
+            "candidates": [
+              {
+                "task": "CLS-10",
+                "value": 219,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 181,
+            "chosen": "VQA-13",
+            "candidates": [
+              {
+                "task": "VQA-13",
+                "value": 292,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 183,
+            "chosen": "DET-15",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 301,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 186,
+            "chosen": "VQA-09",
+            "candidates": [
+              {
+                "task": "VQA-09",
+                "value": 253,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 191,
+            "chosen": "DET-11",
+            "candidates": [
+              {
+                "task": "DET-11",
+                "value": 240,
+                "eligible": true
+              },
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 203,
+            "chosen": "VQA-16",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 204,
+            "chosen": "VQA-09",
+            "candidates": [
+              {
+                "task": "VQA-09",
+                "value": 253,
+                "eligible": true
+              },
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 204,
+            "chosen": "SEG-14",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 210,
+            "chosen": "DET-11",
+            "candidates": [
+              {
+                "task": "DET-11",
+                "value": 240,
+                "eligible": true
+              },
+              {
+                "task": "DET-15",
+                "value": 301,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 210,
+            "chosen": "DET-15",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 301,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 213,
+            "chosen": "SEG-17",
+            "candidates": [
+              {
+                "task": "SEG-17",
+                "value": 345,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 226,
+            "chosen": "SEG-12",
+            "candidates": [
+              {
+                "task": "SEG-12",
+                "value": 256,
+                "eligible": true
+              },
+              {
+                "task": "CLS-18",
+                "value": 332,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 226,
+            "chosen": "CLS-18",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 332,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 239,
+            "chosen": "SEG-12",
+            "candidates": [
+              {
+                "task": "SEG-12",
+                "value": 256,
+                "eligible": true
+              },
+              {
+                "task": "SEG-17",
+                "value": 345,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 239,
+            "chosen": "SEG-17",
+            "candidates": [
+              {
+                "task": "SEG-17",
+                "value": 345,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 244,
+            "chosen": "VQA-13",
+            "candidates": [
+              {
+                "task": "VQA-13",
+                "value": 292,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 246,
+            "chosen": "DET-19",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-19",
+                "value": 385,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 252,
+            "chosen": "DET-15",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 301,
+                "eligible": true
+              },
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": true
+              },
+              {
+                "task": "CLS-18",
+                "value": 332,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 252,
+            "chosen": "SEG-14",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": true
+              },
+              {
+                "task": "CLS-18",
+                "value": 332,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 254,
+            "chosen": "VQA-13",
+            "candidates": [
+              {
+                "task": "VQA-13",
+                "value": 292,
+                "eligible": true
+              },
+              {
+                "task": "CLS-18",
+                "value": 332,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 254,
+            "chosen": "CLS-18",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 332,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 258,
+            "chosen": "SEG-20",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 261,
+            "chosen": "SEG-14",
+            "candidates": [
+              {
+                "task": "SEG-14",
+                "value": 310,
+                "eligible": true
+              },
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 261,
+            "chosen": "VQA-16",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 265,
+            "chosen": "DET-19",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 301,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "DET-19",
+                "value": 385,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 272,
+            "chosen": "DET-15",
+            "candidates": [
+              {
+                "task": "DET-15",
+                "value": 301,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 277,
+            "chosen": "DET-21",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 397,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 279,
+            "chosen": "CLS-18",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 332,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 289,
+            "chosen": "SEG-17",
+            "candidates": [
+              {
+                "task": "SEG-17",
+                "value": 345,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 291,
+            "chosen": "VQA-22",
+            "candidates": [
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 296,
+            "chosen": "CLS-18",
+            "candidates": [
+              {
+                "task": "CLS-18",
+                "value": 332,
+                "eligible": true
+              },
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 296,
+            "chosen": "SEG-20",
+            "candidates": [
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 299,
+            "chosen": "DET-19",
+            "candidates": [
+              {
+                "task": "DET-19",
+                "value": 385,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 300,
+            "chosen": "CLS-23",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 397,
+                "eligible": false,
+                "reason": "busy"
+              },
+              {
+                "task": "CLS-23",
+                "value": 430,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 307,
+            "chosen": "SEG-17",
+            "candidates": [
+              {
+                "task": "SEG-17",
+                "value": 345,
+                "eligible": true
+              },
+              {
+                "task": "DET-21",
+                "value": 397,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 307,
+            "chosen": "DET-21",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 397,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 316,
+            "chosen": "DET-24",
+            "candidates": [
+              {
+                "task": "DET-24",
+                "value": 437,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": false,
+                "reason": "busy"
+              }
+            ]
+          },
+          {
+            "at": 318,
+            "chosen": "DET-19",
+            "candidates": [
+              {
+                "task": "DET-19",
+                "value": 385,
+                "eligible": true
+              },
+              {
+                "task": "CLS-23",
+                "value": 430,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 318,
+            "chosen": "CLS-23",
+            "candidates": [
+              {
+                "task": "CLS-23",
+                "value": 430,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 326,
+            "chosen": "VQA-16",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 335,
+            "chosen": "VQA-16",
+            "candidates": [
+              {
+                "task": "VQA-16",
+                "value": 372,
+                "eligible": true
+              },
+              {
+                "task": "DET-24",
+                "value": 437,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 335,
+            "chosen": "DET-24",
+            "candidates": [
+              {
+                "task": "DET-24",
+                "value": 437,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 340,
+            "chosen": "DET-21",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 397,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 347,
+            "chosen": "SEG-20",
+            "candidates": [
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 348,
+            "chosen": "CLS-23",
+            "candidates": [
+              {
+                "task": "CLS-23",
+                "value": 430,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 349,
+            "chosen": "DET-21",
+            "candidates": [
+              {
+                "task": "DET-21",
+                "value": 397,
+                "eligible": true
+              },
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 349,
+            "chosen": "VQA-22",
+            "candidates": [
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 356,
+            "chosen": "SEG-20",
+            "candidates": [
+              {
+                "task": "SEG-20",
+                "value": 410,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 367,
+            "chosen": "CLS-23",
+            "candidates": [
+              {
+                "task": "CLS-23",
+                "value": 430,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 369,
+            "chosen": "DET-24",
+            "candidates": [
+              {
+                "task": "DET-24",
+                "value": 437,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 383,
+            "chosen": "DET-24",
+            "candidates": [
+              {
+                "task": "DET-24",
+                "value": 437,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 410,
+            "chosen": "VQA-22",
+            "candidates": [
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          },
+          {
+            "at": 429,
+            "chosen": "VQA-22",
+            "candidates": [
+              {
+                "task": "VQA-22",
+                "value": 447,
+                "eligible": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

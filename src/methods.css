@@ -1,0 +1,39 @@
+#methods{scroll-margin-top:145px}
+.m-head,.m-top,.m-use{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.m-head{margin:21px 0 17px}
+.m-head p,.m-use p{font-size:13px;color:var(--muted);margin-top:4px}
+.m-layout{display:grid;grid-template-columns:minmax(288px,25%) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:22px}
+.m-side{display:flex;flex-direction:column;padding:9px;gap:4px}
+.m-side button{font-size:14px;text-align:left;justify-content:flex-start;padding:12px 10px;white-space:normal;gap:12px;color:var(--text);border-radius:9px;min-height:68px}
+.m-side b{font-size:14px;font-weight:650}
+.m-side small{font-size:12px;display:block;color:var(--muted);margin-top:4px}
+.m-side button>svg{margin-left:auto;opacity:.5}
+.m-side button[aria-pressed=true]{background:var(--wash);color:var(--blue)}
+.m-side button:hover{background:var(--subtle)}
+.m-num{font-size:12px;font-weight:650;color:var(--muted);border:1px solid var(--line);border-radius:8px;min-width:31px;height:31px;display:grid;place-items:center}
+.m-side button[aria-pressed=true] .m-num{background:var(--primary);border-color:transparent;color:white}
+.m-preview{overflow:hidden}
+.m-top,.m-use{padding:15px 22px;border-bottom:1px solid var(--line)}
+.m-caption{font-size:12px;color:var(--blue);font-weight:600;margin-bottom:4px}
+.m-caption select{border:1px solid var(--line);border-radius:6px;font:inherit;color:inherit;background:var(--surface);padding:4px 6px;cursor:pointer}
+.m-top h2{font-size:18px}
+.m-stage{background:white;display:flex;justify-content:center;align-items:center;padding:10px 12px}
+.m-stage svg{height:auto;width:100%;max-width:970px;max-height:clamp(340px,49vh,545px)}
+.m-summary{padding:13px 22px;border-block:1px solid var(--hair);line-height:1.7;color:var(--text);font-size:13px;background:var(--subtle)}
+.m-use{border:0;overflow-wrap:anywhere}.m-use span{font-size:12px;margin-left:9px;color:var(--muted)}
+.m-use strong{font-size:14px}.m-use p{font-size:12px}
+.fig-choices.method-choices{margin-top:5px;padding-top:5px;border-top:1px solid var(--hair)}
+.fig-menu{flex:1;min-width:0}
+.fig-menu .fig-choices button{font-size:12.5px;padding:6px 9px}
+.fig-menu .fig-choices button[data-missing=true]{text-decoration:underline dotted var(--light);text-underline-offset:4px;color:var(--light)}
+.m-stage [data-tasks],[data-solutions]{cursor:pointer}
+.m-stage [data-tasks]:hover,[data-solutions]:hover{filter:brightness(.82)}
+#f-canvas .m-require{padding:45px 22px;text-align:center;color:#293958}
+.m-require h3{font-size:18px}.m-require p{margin:12px auto 19px;font-size:14px;color:#485675}
+.m-browse{font-size:12px;line-height:1.6;margin-top:5px}
+@media(max-width:1200px){.top{gap:20px}nav{gap:14px}nav button{font-size:13px;gap:4px}}
+@media(max-width:1080px){.top-actions .btn span,.top-actions .btn svg:last-child:not(:first-child){display:none}.top-actions .btn{padding:0;width:34px;height:34px}.fig-menu .fig-choices button{padding:6px}}
+@media(max-width:920px){.m-layout{grid-template-columns:1fr;gap:11px}.m-side{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.m-side button{min-height:37px;padding:7px;justify-content:center;gap:5px}.m-num,.m-side small,.m-side button>svg{display:none}.m-side b{font-size:13px}.m-stage{overflow:auto;justify-content:flex-start}.m-stage svg{min-width:630px;width:100%;max-height:490px}.m-head p{font-size:12px}.m-side button{white-space:normal}}
+@media(max-width:690px){.fig-choices.method-choices,.fig-menu .fig-choices{grid-template-columns:repeat(4,minmax(0,1fr))}.fig-menu .fig-choices button{font-size:12px;padding:7px 1px}.fig-menu .fig-choices button:nth-last-child(1){grid-column:span 2}.m-top,.m-use{flex-wrap:wrap;padding:12px 14px}.m-summary{padding:11px 14px}.m-side{grid-template-columns:repeat(3,1fr)}.m-head h1{font-size:19px}.m-head{gap:5px}.m-head .btn{font-size:12px;padding-inline:9px}.m-top h2{font-size:16px}nav button svg{display:none}}
+@media(max-width:500px){.fig-menu .fig-choices,.fig-choices.method-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.fig-menu .fig-choices button:nth-last-child(1){grid-column:auto}.fig-menu .fig-choices button{font-size:11px}.fig-bar{gap:3px}.m-head p{display:none}}
+@media print{.m-head button,.m-side,.m-use{display:none}.m-layout{display:block}}

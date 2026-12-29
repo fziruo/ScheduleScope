@@ -1,0 +1,25 @@
+.ss-tv { --ss-orange:#b05619; min-width:0; color:var(--ink); background:var(--surface); font-variant-numeric:tabular-nums; }
+.ss-tv .ss-tv-head,.ss-tv .ss-tv-key,.ss-tv .ss-tv-set,.ss-tv .ss-tv-key span {display:flex;align-items:center}
+.ss-tv .ss-tv-head,.ss-tv .ss-tv-key {flex-wrap:wrap;gap:10px}
+.ss-tv .ss-tv-head h3 {margin:0 auto 0 0;font-size:16px;font-weight:680;color:var(--ink)}
+.ss-tv .ss-tv-set {flex-wrap:wrap;gap:2px;background:var(--subtle);padding:3px;border-radius:8px}
+.ss-tv .ss-tv-set button {cursor:pointer;font:inherit;font-weight:500;font-size:12px;line-height:24px;padding:1px 11px;border:none;height:auto;background:transparent;color:var(--text);border-radius:6px;box-shadow:none}
+.ss-tv .ss-tv-set button:hover {color:var(--blue);background:var(--wash)}
+.ss-tv .ss-tv-set button[aria-pressed=true] {background:var(--surface);color:var(--blue);font-weight:650;box-shadow:0 1px 4px #1e3f6b20}
+.ss-tv .ss-tv-key {margin:12px 0 9px;font-size:12px;color:var(--text);gap:7px 17px}
+.ss-tv .ss-tv-key span {gap:6px}
+.ss-tv .ss-tv-key i {width:13px;height:9px;border-radius:2px;display:block}
+.ss-tv .ss-tv-key .ss-tv-hint {margin-left:auto;color:var(--muted)}
+.ss-tv .ss-tv-key i.ss-tv-pick{height:7px;width:7px;border-radius:50%;background:#102e61;box-shadow:0 0 0 1px var(--surface),0 0 0 2px #8cabe7;margin-right:3px}
+.ss-tv .ss-tv-ring {box-sizing:border-box;border:2px solid var(--ink)}
+.ss-tv .ss-tv-scroll {overflow:auto;max-height:510px}
+.ss-tv .ss-tv-plot {display:block;width:100%;min-width:940px;height:auto;user-select:none}
+.ss-tv .ss-tv-target {cursor:pointer;fill:transparent;stroke:transparent;stroke-width:1.5;pointer-events:all}
+.ss-tv .ss-tv-target:hover,.ss-tv .ss-tv-target:focus-visible {outline:none;fill:#0e356621;stroke:var(--ink)}
+.ss-tv .ss-tv-empty {display:grid;place-items:center;min-height:180px;font-size:13px;color:var(--text);background:var(--subtle);border-radius:8px}
+@media(max-width:780px){.ss-tv .ss-tv-key .ss-tv-hint {width:100%;margin-left:0}.ss-tv .ss-tv-set button {padding-inline:8px}}
+:root[data-theme=dark] .ss-tv{--ss-orange:#ffad72}
+.ss-tv .ss-tv-axis{position:sticky;top:0;z-index:1;background:var(--surface)}
+.ss-tv .ss-tv-change{background:#ea812b}
+.ss-tv .ss-tv-key span{overflow-wrap:anywhere}
+.ss-tv .ss-tv-key i{flex-shrink:0}

@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "title": "CPU 时间片调度",
+  "unit": "ms",
+  "origin": null,
+  "horizon": 44,
+  "domain": "generic",
+  "traceOnly": false,
+  "resources": [
+    {
+      "id": "CPU-0",
+      "name": "CPU-0",
+      "icon": "chip"
+    }
+  ],
+  "types": [
+    {
+      "id": "ui",
+      "name": "交互线程",
+      "color": 0
+    },
+    {
+      "id": "batch",
+      "name": "后台线程",
+      "color": 1
+    }
+  ],
+  "tasks": [
+    {
+      "id": "BG-1",
+      "name": "后台线程",
+      "release": 0,
+      "due": 26,
+      "value": null
+    },
+    {
+      "id": "UI-1",
+      "name": "交互线程",
+      "release": 1,
+      "due": 8,
+      "value": null
+    },
+    {
+      "id": "UI-2",
+      "name": "交互线程",
+      "release": 2,
+      "due": 11,
+      "value": null
+    },
+    {
+      "id": "BG-2",
+      "name": "后台线程",
+      "release": 4,
+      "due": 40,
+      "value": null
+    },
+    {
+      "id": "UI-3",
+      "name": "交互线程",
+      "release": 6,
+      "due": 15,
+      "value": null
+    },
+    {
+      "id": "UI-4",
+      "name": "交互线程",
+      "release": 10,
+      "due": 20,
+      "value": null
+    },
+    {
+      "id": "BG-3",
+      "name": "后台线程",
+      "release": 12,
+      "due": 38,
+      "value": null
+    },
+    {
+      "id": "UI-5",
+      "name": "交互线程",
+      "release": 17,
+      "due": 28,
+      "value": null
+    }
+  ],
+  "plans": [
+    {
+      "id": "fcfs",
+      "name": "先到先服务",
+      "activities": [
+        {
+          "task": "BG-1",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 0,
+          "end": 14
+        },
+        {
+          "task": "UI-1",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 14,
+          "end": 16
+        },
+        {
+          "task": "UI-2",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 16,
+          "end": 19
+        },
+        {
+          "task": "BG-2",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 19,
+          "end": 29
+        },
+        {
+          "task": "UI-3",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 29,
+          "end": 30
+        },
+        {
+          "task": "UI-4",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 30,
+          "end": 32
+        },
+        {
+          "task": "BG-3",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 32,
+          "end": 38
+        },
+        {
+          "task": "UI-5",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 38,
+          "end": 41
+        }
+      ]
+    },
+    {
+      "id": "rr",
+      "name": "轮转 3 ms",
+      "activities": [
+        {
+          "task": "BG-1",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 0,
+          "end": 3
+        },
+        {
+          "task": "UI-1",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 3,
+          "end": 5
+        },
+        {
+          "task": "UI-2",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 5,
+          "end": 8
+        },
+        {
+          "task": "BG-1",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "BG-2",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 11,
+          "end": 14
+        },
+        {
+          "task": "UI-3",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 14,
+          "end": 15
+        },
+        {
+          "task": "UI-4",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 15,
+          "end": 17
+        },
+        {
+          "task": "BG-1",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 17,
+          "end": 20
+        },
+        {
+          "task": "BG-3",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 20,
+          "end": 23
+        },
+        {
+          "task": "BG-2",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 23,
+          "end": 26
+        },
+        {
+          "task": "UI-5",
+          "kind": "ui",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 26,
+          "end": 29
+        },
+        {
+          "task": "BG-1",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 29,
+          "end": 32
+        },
+        {
+          "task": "BG-3",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 32,
+          "end": 35
+        },
+        {
+          "task": "BG-2",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 35,
+          "end": 38
+        },
+        {
+          "task": "BG-1",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 38,
+          "end": 40
+        },
+        {
+          "task": "BG-2",
+          "kind": "batch",
+          "resources": [
+            "CPU-0"
+          ],
+          "start": 40,
+          "end": 41
+        }
+      ]
+    }
+  ]
+}

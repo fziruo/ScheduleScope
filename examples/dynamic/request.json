@@ -1,0 +1,12 @@
+{
+  "protocol": "schedulescope.dynamic/v1",
+  "type": "request",
+  "runId": "wetlands-v1",
+  "planId": "window",
+  "event": 2,
+  "at": 0,
+  "original": "SAND",
+  "alternative": "EGRET",
+  "option": 1,
+  "requestId": "tidal-example-01"
+}

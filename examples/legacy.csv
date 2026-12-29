@@ -1,0 +1,8 @@
+satellite,task,kind,start_min,end_min,duration_min,start_day,end_day,priority,executors
+0,0,type1,0,5,5,0,0,2,0
+1,,IDLE,0,8,8,0,0,,
+0,0,DL,5,8,3,0,0,2,0
+0,1,type2,8,15,7,0,0,1,"0,1"
+1,1,type2,8,15,7,0,0,1,"0,1"
+1,1,DL,15,20,5,0,0,1,1
+0,,WAIT,15,20,5,0,0,,

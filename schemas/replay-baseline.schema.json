@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScheduleScope Replay v1 · Baseline",
+  "description": "外部回放的基准场景。运行时还须验证各类 ID 唯一、跨表引用、跨字段约束和累计规模上限。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "type",
+    "runId",
+    "scene"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "schedulescope.replay/v1"
+    },
+    "type": {
+      "const": "baseline"
+    },
+    "runId": {
+      "$ref": "#/$defs/id"
+    },
+    "scene": {
+      "$ref": "#/$defs/scene"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150,
+      "not": {
+        "pattern": "^\\s|\\s$|[\\u0000-\\u001F\\u007F-\\u009F\\uD800-\\uDFFF]"
+      }
+    },
+    "time": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "step": {
+      "description": "分派顺序，从 1 开始，指向原方案的 activities 数组。",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16000
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150,
+      "not": {
+        "pattern": "^\\s|\\s$|[\\u0000-\\u001F\\u007F-\\u009F\\uD800-\\uDFFF]"
+      }
+    },
+    "nonnegative": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "unit",
+        "title",
+        "horizon",
+        "resources",
+        "types",
+        "tasks",
+        "plans"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "domain": {
+          "enum": [
+            "generic",
+            "astro",
+            "compute"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/time"
+        },
+        "unit": {
+          "enum": [
+            "min",
+            "s",
+            "ms"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/name"
+        },
+        "horizon": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10000000000
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "types": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "$ref": "#/$defs/kind"
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        },
+        "plans": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/plan"
+          }
+        }
+      },
+      "if": {
+        "required": [
+          "origin"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "min"
+          }
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "icon": {
+          "type": "string"
+        }
+      }
+    },
+    "kind": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "release": {
+          "$ref": "#/$defs/time"
+        },
+        "due": {
+          "$ref": "#/$defs/time"
+        },
+        "value": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "activities",
+        "choices"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "activities": {
+          "$ref": "#/$defs/activities"
+        },
+        "choices": {
+          "description": "按 step 标识可改选的分派。每步至多一条，空数组表示只读。",
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 16000,
+          "items": {
+            "$ref": "#/$defs/choice"
+          }
+        }
+      }
+    },
+    "activities": {
+      "description": "完整排程，数组顺序即分派顺序。每个任务至少有一个活动，同一任务各阶段串行执行。应用程序须校验引用、活动时间、资源冲突及任务覆盖。",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16000,
+      "items": {
+        "$ref": "#/$defs/activity"
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "kind",
+        "start",
+        "end",
+        "resources"
+      ],
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "$ref": "#/$defs/time"
+        },
+        "end": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10000000000
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "alternatives"
+      ],
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/step"
+        },
+        "alternatives": {
+          "description": "可替代当前分派的其他任务 ID，须与该步原任务不同。",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4999,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "not": {
+            "pattern": "^\\s|\\s$|[\\u0000-\\u001F\\u007F-\\u009F\\uD800-\\uDFFF]"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "schedulescope",
+  "version": "0.8.0",
+  "private": true,
+  "description": "Explore schedules, change a dispatch and compare resource use, decisions and delivery outcomes.",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "build": "node scripts/build.cjs",
+    "figure": "node scripts/figure.cjs",
+    "methods": "node scripts/method-samples.cjs --svg-only",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}

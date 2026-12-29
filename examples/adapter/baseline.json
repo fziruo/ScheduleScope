@@ -1,0 +1,714 @@
+{
+  "protocol": "schedulescope.replay/v1",
+  "type": "baseline",
+  "runId": "line-01-v1",
+  "scene": {
+    "version": 1,
+    "domain": "generic",
+    "unit": "min",
+    "title": "精密加工车间 · 8 批工单",
+    "horizon": 60,
+    "resources": [
+      {
+        "id": "SAW",
+        "name": "下料锯"
+      },
+      {
+        "id": "CNC-1",
+        "name": "铣床一"
+      },
+      {
+        "id": "CNC-2",
+        "name": "铣床二"
+      },
+      {
+        "id": "QA",
+        "name": "质检台"
+      }
+    ],
+    "types": [
+      {
+        "id": "cut",
+        "name": "下料"
+      },
+      {
+        "id": "mill",
+        "name": "铣削"
+      },
+      {
+        "id": "check",
+        "name": "质检"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "J01",
+        "name": "工单 J01",
+        "release": 0,
+        "due": 26
+      },
+      {
+        "id": "J02",
+        "name": "工单 J02",
+        "release": 0,
+        "due": 16
+      },
+      {
+        "id": "J03",
+        "name": "工单 J03",
+        "release": 0,
+        "due": 21
+      },
+      {
+        "id": "J04",
+        "name": "工单 J04",
+        "release": 2,
+        "due": 35
+      },
+      {
+        "id": "J05",
+        "name": "工单 J05",
+        "release": 4,
+        "due": 27
+      },
+      {
+        "id": "J06",
+        "name": "工单 J06",
+        "release": 5,
+        "due": 42
+      },
+      {
+        "id": "J07",
+        "name": "工单 J07",
+        "release": 9,
+        "due": 34
+      },
+      {
+        "id": "J08",
+        "name": "工单 J08",
+        "release": 12,
+        "due": 46
+      }
+    ],
+    "plans": [
+      {
+        "id": "fifo",
+        "name": "先就绪先加工",
+        "activities": [
+          {
+            "task": "J01",
+            "kind": "cut",
+            "start": 0,
+            "end": 6,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J02",
+            "kind": "cut",
+            "start": 6,
+            "end": 9,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J01",
+            "kind": "mill",
+            "start": 6,
+            "end": 17,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J03",
+            "kind": "cut",
+            "start": 9,
+            "end": 13,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J02",
+            "kind": "mill",
+            "start": 9,
+            "end": 17,
+            "resources": [
+              "CNC-2"
+            ]
+          },
+          {
+            "task": "J04",
+            "kind": "cut",
+            "start": 13,
+            "end": 16,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J05",
+            "kind": "cut",
+            "start": 16,
+            "end": 21,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J03",
+            "kind": "mill",
+            "start": 17,
+            "end": 22,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J04",
+            "kind": "mill",
+            "start": 17,
+            "end": 26,
+            "resources": [
+              "CNC-2"
+            ]
+          },
+          {
+            "task": "J01",
+            "kind": "check",
+            "start": 17,
+            "end": 21,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J06",
+            "kind": "cut",
+            "start": 21,
+            "end": 23,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J02",
+            "kind": "check",
+            "start": 21,
+            "end": 26,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J05",
+            "kind": "mill",
+            "start": 22,
+            "end": 29,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J07",
+            "kind": "cut",
+            "start": 23,
+            "end": 27,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J03",
+            "kind": "check",
+            "start": 26,
+            "end": 29,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J06",
+            "kind": "mill",
+            "start": 26,
+            "end": 38,
+            "resources": [
+              "CNC-2"
+            ]
+          },
+          {
+            "task": "J08",
+            "kind": "cut",
+            "start": 27,
+            "end": 30,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J04",
+            "kind": "check",
+            "start": 29,
+            "end": 35,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J07",
+            "kind": "mill",
+            "start": 29,
+            "end": 35,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J05",
+            "kind": "check",
+            "start": 35,
+            "end": 37,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J08",
+            "kind": "mill",
+            "start": 35,
+            "end": 43,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J07",
+            "kind": "check",
+            "start": 37,
+            "end": 40,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J06",
+            "kind": "check",
+            "start": 40,
+            "end": 44,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J08",
+            "kind": "check",
+            "start": 44,
+            "end": 49,
+            "resources": [
+              "QA"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "step": 1,
+            "alternatives": [
+              "J02",
+              "J03"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 2,
+            "alternatives": [
+              "J03",
+              "J04",
+              "J05",
+              "J06"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 4,
+            "alternatives": [
+              "J04",
+              "J05",
+              "J06",
+              "J07"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 6,
+            "alternatives": [
+              "J05",
+              "J06",
+              "J07",
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 7,
+            "alternatives": [
+              "J06",
+              "J07",
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 8,
+            "alternatives": [
+              "J04"
+            ],
+            "note": "候选工单均已就绪，可使用 CNC-1。"
+          },
+          {
+            "step": 10,
+            "alternatives": [
+              "J02"
+            ],
+            "note": "候选工单均已就绪，可使用 QA。"
+          },
+          {
+            "step": 11,
+            "alternatives": [
+              "J07",
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 14,
+            "alternatives": [
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 15,
+            "alternatives": [
+              "J04"
+            ],
+            "note": "候选工单均已就绪，可使用 QA。"
+          },
+          {
+            "step": 18,
+            "alternatives": [
+              "J05"
+            ],
+            "note": "候选工单均已就绪，可使用 QA。"
+          },
+          {
+            "step": 20,
+            "alternatives": [
+              "J07"
+            ],
+            "note": "候选工单均已就绪，可使用 QA。"
+          }
+        ]
+      },
+      {
+        "id": "edd",
+        "name": "交期优先",
+        "activities": [
+          {
+            "task": "J02",
+            "kind": "cut",
+            "start": 0,
+            "end": 3,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J02",
+            "kind": "mill",
+            "start": 3,
+            "end": 11,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J03",
+            "kind": "cut",
+            "start": 3,
+            "end": 7,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J03",
+            "kind": "mill",
+            "start": 7,
+            "end": 12,
+            "resources": [
+              "CNC-2"
+            ]
+          },
+          {
+            "task": "J01",
+            "kind": "cut",
+            "start": 7,
+            "end": 13,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J02",
+            "kind": "check",
+            "start": 11,
+            "end": 16,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J01",
+            "kind": "mill",
+            "start": 13,
+            "end": 24,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J05",
+            "kind": "cut",
+            "start": 13,
+            "end": 18,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J03",
+            "kind": "check",
+            "start": 16,
+            "end": 19,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J05",
+            "kind": "mill",
+            "start": 18,
+            "end": 25,
+            "resources": [
+              "CNC-2"
+            ]
+          },
+          {
+            "task": "J07",
+            "kind": "cut",
+            "start": 18,
+            "end": 22,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J04",
+            "kind": "cut",
+            "start": 22,
+            "end": 25,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J01",
+            "kind": "check",
+            "start": 24,
+            "end": 28,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J07",
+            "kind": "mill",
+            "start": 24,
+            "end": 30,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J04",
+            "kind": "mill",
+            "start": 25,
+            "end": 34,
+            "resources": [
+              "CNC-2"
+            ]
+          },
+          {
+            "task": "J06",
+            "kind": "cut",
+            "start": 25,
+            "end": 27,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J08",
+            "kind": "cut",
+            "start": 27,
+            "end": 30,
+            "resources": [
+              "SAW"
+            ]
+          },
+          {
+            "task": "J05",
+            "kind": "check",
+            "start": 28,
+            "end": 30,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J07",
+            "kind": "check",
+            "start": 30,
+            "end": 33,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J06",
+            "kind": "mill",
+            "start": 30,
+            "end": 42,
+            "resources": [
+              "CNC-1"
+            ]
+          },
+          {
+            "task": "J04",
+            "kind": "check",
+            "start": 34,
+            "end": 40,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J08",
+            "kind": "mill",
+            "start": 34,
+            "end": 42,
+            "resources": [
+              "CNC-2"
+            ]
+          },
+          {
+            "task": "J06",
+            "kind": "check",
+            "start": 42,
+            "end": 46,
+            "resources": [
+              "QA"
+            ]
+          },
+          {
+            "task": "J08",
+            "kind": "check",
+            "start": 46,
+            "end": 51,
+            "resources": [
+              "QA"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "step": 1,
+            "alternatives": [
+              "J03",
+              "J01"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 3,
+            "alternatives": [
+              "J01",
+              "J04"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 5,
+            "alternatives": [
+              "J05",
+              "J04",
+              "J06"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 8,
+            "alternatives": [
+              "J07",
+              "J04",
+              "J06",
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 11,
+            "alternatives": [
+              "J04",
+              "J06",
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 12,
+            "alternatives": [
+              "J06",
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 16,
+            "alternatives": [
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 SAW。"
+          },
+          {
+            "step": 20,
+            "alternatives": [
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 CNC-1。"
+          },
+          {
+            "step": 23,
+            "alternatives": [
+              "J08"
+            ],
+            "note": "候选工单均已就绪，可使用 QA。"
+          }
+        ]
+      }
+    ]
+  }
+}

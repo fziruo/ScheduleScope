@@ -1,0 +1,5019 @@
+{
+  "version": 1,
+  "title": "流水车间排程",
+  "unit": "min",
+  "origin": null,
+  "horizon": 70,
+  "domain": "generic",
+  "traceOnly": false,
+  "resources": [
+    {
+      "id": "M1",
+      "name": "M1",
+      "icon": "layers"
+    },
+    {
+      "id": "M2",
+      "name": "M2",
+      "icon": "layers"
+    },
+    {
+      "id": "M3",
+      "name": "M3",
+      "icon": "layers"
+    }
+  ],
+  "types": [
+    {
+      "id": "M1",
+      "name": "切割",
+      "color": 0
+    },
+    {
+      "id": "M2",
+      "name": "成形",
+      "color": 1
+    },
+    {
+      "id": "M3",
+      "name": "检验",
+      "color": 2
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A",
+      "name": "工件 A",
+      "release": 0,
+      "due": 46,
+      "value": null
+    },
+    {
+      "id": "B",
+      "name": "工件 B",
+      "release": 0,
+      "due": 29,
+      "value": null
+    },
+    {
+      "id": "C",
+      "name": "工件 C",
+      "release": 0,
+      "due": 38,
+      "value": null
+    },
+    {
+      "id": "D",
+      "name": "工件 D",
+      "release": 0,
+      "due": 34,
+      "value": null
+    }
+  ],
+  "plans": [
+    {
+      "id": "ACBD",
+      "name": "ACBD",
+      "activities": [
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 11
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 11,
+          "end": 19
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 11,
+          "end": 20
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 19,
+          "end": 25
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 20,
+          "end": 30
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 20,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 35
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 33,
+          "end": 39
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 35,
+          "end": 37
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 39,
+          "end": 42
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 42,
+          "end": 46
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ABCD",
+      "name": "ABCD",
+      "activities": [
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 11
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 11,
+          "end": 17
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 11,
+          "end": 20
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 17,
+          "end": 25
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 20,
+          "end": 22
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 20,
+          "end": 30
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 25,
+          "end": 38
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 30,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 38,
+          "end": 40
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 38,
+          "end": 44
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 44,
+          "end": 48
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ABDC",
+      "name": "ABDC",
+      "activities": [
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 11
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 11,
+          "end": 17
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 11,
+          "end": 20
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 17,
+          "end": 25
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 20,
+          "end": 22
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 20,
+          "end": 30
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 25,
+          "end": 27
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 30,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 33,
+          "end": 37
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 46
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 46,
+          "end": 52
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ACDB",
+      "name": "ACDB",
+      "activities": [
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 11
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 11,
+          "end": 19
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 11,
+          "end": 20
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 19,
+          "end": 27
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 20,
+          "end": 30
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 20,
+          "end": 33
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 27,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 35
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 33,
+          "end": 39
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 35,
+          "end": 37
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 39,
+          "end": 43
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 43,
+          "end": 46
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADBC",
+      "name": "ADBC",
+      "activities": [
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 11
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 11,
+          "end": 19
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 11,
+          "end": 20
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 19,
+          "end": 25
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 20,
+          "end": 22
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 20,
+          "end": 30
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 25,
+          "end": 27
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 30,
+          "end": 34
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 46
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 34,
+          "end": 37
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 46,
+          "end": 52
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADCB",
+      "name": "ADCB",
+      "activities": [
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 11
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 11,
+          "end": 19
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 11,
+          "end": 20
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 19,
+          "end": 27
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 20,
+          "end": 22
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 20,
+          "end": 30
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 27,
+          "end": 33
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 27,
+          "end": 40
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 30,
+          "end": 34
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 40,
+          "end": 42
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 40,
+          "end": 46
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 46,
+          "end": 49
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "BACD",
+      "name": "BACD",
+      "activities": [
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 6,
+          "end": 8
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 6,
+          "end": 17
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 17,
+          "end": 25
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 17,
+          "end": 26
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 26,
+          "end": 36
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 26,
+          "end": 39
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 39,
+          "end": 41
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 39,
+          "end": 45
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 45,
+          "end": 49
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "BADC",
+      "name": "BADC",
+      "activities": [
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 6,
+          "end": 8
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 6,
+          "end": 17
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 17,
+          "end": 25
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 17,
+          "end": 26
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 26,
+          "end": 28
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 26,
+          "end": 36
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 46
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 36,
+          "end": 40
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 46,
+          "end": 52
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "BCAD",
+      "name": "BCAD",
+      "activities": [
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 6,
+          "end": 8
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 6,
+          "end": 14
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 14,
+          "end": 25
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 14,
+          "end": 27
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 27,
+          "end": 33
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 27,
+          "end": 36
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 36,
+          "end": 38
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 36,
+          "end": 46
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 46,
+          "end": 50
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "BCDA",
+      "name": "BCDA",
+      "activities": [
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 6,
+          "end": 8
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 6,
+          "end": 14
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 14,
+          "end": 22
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 14,
+          "end": 27
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 22,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 27,
+          "end": 29
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 27,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 33,
+          "end": 37
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 42
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 42,
+          "end": 52
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDAC",
+      "name": "BDAC",
+      "activities": [
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 6,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 6,
+          "end": 14
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 14,
+          "end": 16
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 14,
+          "end": 25
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 16,
+          "end": 20
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 25,
+          "end": 34
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 34,
+          "end": 44
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 34,
+          "end": 47
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 47,
+          "end": 53
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CABD",
+      "name": "CABD",
+      "activities": [
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 19
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 21
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 19,
+          "end": 25
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 21,
+          "end": 27
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 21,
+          "end": 30
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 30,
+          "end": 32
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 30,
+          "end": 40
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 35
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 40,
+          "end": 43
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 43,
+          "end": 47
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CADB",
+      "name": "CADB",
+      "activities": [
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 19
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 21
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 19,
+          "end": 27
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 21,
+          "end": 27
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 21,
+          "end": 30
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 27,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 30,
+          "end": 32
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 30,
+          "end": 40
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 35
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 40,
+          "end": 44
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 44,
+          "end": 47
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CBAD",
+      "name": "CBAD",
+      "activities": [
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 14
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 21
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 14,
+          "end": 25
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 21,
+          "end": 23
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 21,
+          "end": 27
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 25,
+          "end": 34
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 27,
+          "end": 30
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 34,
+          "end": 36
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 34,
+          "end": 44
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 44,
+          "end": 48
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CBDA",
+      "name": "CBDA",
+      "activities": [
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 14
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 21
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 14,
+          "end": 22
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 21,
+          "end": 23
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 21,
+          "end": 27
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 22,
+          "end": 33
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 23,
+          "end": 25
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 27,
+          "end": 30
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 30,
+          "end": 34
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 42
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 42,
+          "end": 52
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CDAB",
+      "name": "CDAB",
+      "activities": [
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 16
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 21
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 16,
+          "end": 27
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 21,
+          "end": 23
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 21,
+          "end": 27
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 27,
+          "end": 31
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 27,
+          "end": 33
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 27,
+          "end": 36
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 36,
+          "end": 38
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 36,
+          "end": 46
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 46,
+          "end": 49
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CDBA",
+      "name": "CDBA",
+      "activities": [
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 16
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 21
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 16,
+          "end": 22
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 21,
+          "end": 23
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 21,
+          "end": 27
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 22,
+          "end": 33
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 23,
+          "end": 25
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 27,
+          "end": 31
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 31,
+          "end": 34
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 42
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 42,
+          "end": 52
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DABC",
+      "name": "DABC",
+      "activities": [
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 10
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 19
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 10,
+          "end": 14
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 19,
+          "end": 25
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 19,
+          "end": 28
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 28,
+          "end": 30
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 28,
+          "end": 38
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 46
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 38,
+          "end": 41
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 46,
+          "end": 52
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DACB",
+      "name": "DACB",
+      "activities": [
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 10
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 19
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 10,
+          "end": 14
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 19,
+          "end": 27
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 19,
+          "end": 28
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 27,
+          "end": 33
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 28,
+          "end": 38
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 28,
+          "end": 41
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 41,
+          "end": 43
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 41,
+          "end": 47
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 47,
+          "end": 50
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DBAC",
+      "name": "DBAC",
+      "activities": [
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 10
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 14
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 10,
+          "end": 14
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 14,
+          "end": 16
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 14,
+          "end": 25
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 16,
+          "end": 19
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 25,
+          "end": 33
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 25,
+          "end": 34
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 34,
+          "end": 44
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 34,
+          "end": 47
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 47,
+          "end": 53
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DBCA",
+      "name": "DBCA",
+      "activities": [
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 10
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 14
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 10,
+          "end": 14
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 14,
+          "end": 16
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 14,
+          "end": 22
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 16,
+          "end": 19
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 22,
+          "end": 33
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 22,
+          "end": 35
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 35,
+          "end": 41
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 35,
+          "end": 44
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 44,
+          "end": 54
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DCAB",
+      "name": "DCAB",
+      "activities": [
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 10
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 16
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 10,
+          "end": 14
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 16,
+          "end": 27
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 16,
+          "end": 29
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 27,
+          "end": 33
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 29,
+          "end": 35
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 29,
+          "end": 38
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 38,
+          "end": 40
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 38,
+          "end": 48
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 48,
+          "end": 51
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DCBA",
+      "name": "DCBA",
+      "activities": [
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 8,
+          "end": 10
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 8,
+          "end": 16
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 10,
+          "end": 14
+        },
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 16,
+          "end": 22
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 16,
+          "end": 29
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 22,
+          "end": 33
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 29,
+          "end": 31
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 29,
+          "end": 35
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 33,
+          "end": 42
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 35,
+          "end": 38
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 42,
+          "end": 52
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDCA",
+      "name": "BDCA",
+      "activities": [
+        {
+          "task": "B",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "task": "B",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 6,
+          "end": 8
+        },
+        {
+          "task": "D",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 6,
+          "end": 14
+        },
+        {
+          "task": "B",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 8,
+          "end": 11
+        },
+        {
+          "task": "D",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 14,
+          "end": 16
+        },
+        {
+          "task": "C",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 14,
+          "end": 22
+        },
+        {
+          "task": "D",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 16,
+          "end": 20
+        },
+        {
+          "task": "A",
+          "kind": "M1",
+          "resources": [
+            "M1"
+          ],
+          "start": 22,
+          "end": 33
+        },
+        {
+          "task": "C",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 22,
+          "end": 35
+        },
+        {
+          "task": "C",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 35,
+          "end": 41
+        },
+        {
+          "task": "A",
+          "kind": "M2",
+          "resources": [
+            "M2"
+          ],
+          "start": 35,
+          "end": 44
+        },
+        {
+          "task": "A",
+          "kind": "M3",
+          "resources": [
+            "M3"
+          ],
+          "start": 44,
+          "end": 54
+        }
+      ],
+      "critical": {
+        "nodes": [
+          {
+            "id": "A.1",
+            "task": "A",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "A.2",
+            "task": "A",
+            "op": 2,
+            "after": [
+              "A.1"
+            ]
+          },
+          {
+            "id": "A.3",
+            "task": "A",
+            "op": 3,
+            "after": [
+              "A.2"
+            ]
+          },
+          {
+            "id": "B.1",
+            "task": "B",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "B.2",
+            "task": "B",
+            "op": 2,
+            "after": [
+              "B.1"
+            ]
+          },
+          {
+            "id": "B.3",
+            "task": "B",
+            "op": 3,
+            "after": [
+              "B.2"
+            ]
+          },
+          {
+            "id": "C.1",
+            "task": "C",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "C.2",
+            "task": "C",
+            "op": 2,
+            "after": [
+              "C.1"
+            ]
+          },
+          {
+            "id": "C.3",
+            "task": "C",
+            "op": 3,
+            "after": [
+              "C.2"
+            ]
+          },
+          {
+            "id": "D.1",
+            "task": "D",
+            "op": 1,
+            "after": []
+          },
+          {
+            "id": "D.2",
+            "task": "D",
+            "op": 2,
+            "after": [
+              "D.1"
+            ]
+          },
+          {
+            "id": "D.3",
+            "task": "D",
+            "op": 3,
+            "after": [
+              "D.2"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

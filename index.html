@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ScheduleScope · 调度分析</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%233459f5' width='40' height='40' rx='10'/%3E%3Cpath d='M20 11H32M10 20H27M7 29H18' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/extra.css">
+  <link rel="stylesheet" href="src/figures.css">
+  <link rel="stylesheet" href="src/library.css">
+  <link rel="stylesheet" href="src/methods.css">
+  <link rel="stylesheet" href="src/lab.css">
+  <link rel="stylesheet" href="src/connector.css">
+  <link rel="stylesheet" href="src/timelineview.css">
+  <link rel="stylesheet" href="src/effectview.css">
+  <link rel="stylesheet" href="src/dynamic.css">
+  <script defer src="src/engine.js"></script>
+  <script defer src="src/capacity.js"></script>
+  <script defer src="src/reasoning.js"></script>
+  <script defer src="src/spacetime.js"></script>
+  <script defer src="src/tradeoffs.js"></script>
+  <script defer src="src/examples.js"></script>
+  <script defer src="src/legacy.js"></script>
+  <script defer src="src/icons.js"></script>
+  <script defer src="src/board.js"></script>
+  <script defer src="src/panels.js"></script>
+  <script defer src="src/paper.js"></script>
+  <script defer src="src/figures.js"></script>
+  <script defer src="src/raster.js"></script>
+  <script defer src="src/gallery.js"></script>
+  <script defer src="src/catalog.js"></script>
+  <script defer src="src/library.js"></script>
+  <script defer src="src/methods.js"></script>
+  <script defer src="src/impact.js"></script>
+  <script defer src="src/replay.js"></script>
+  <script defer src="src/choicespace.js"></script>
+  <script defer src="src/replayboard.js"></script>
+  <script defer src="src/ripple.js"></script>
+  <script defer src="src/exchange.js"></script>
+  <script defer src="src/fixture.js"></script>
+  <script defer src="src/connector.js"></script>
+  <script defer src="adapters/dynamic/demo.cjs"></script>
+  <script defer src="src/dynamic.js"></script>
+  <script defer src="src/timelineview.js"></script>
+  <script defer src="src/effectview.js"></script>
+  <script defer src="src/dynamicui.js"></script>
+  <script defer src="src/lab.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="frame top">
+      <div class="brand">
+        <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#345CF6"/>
+          <path d="M17 9.5H28M10 18H25M7 26.5H18" fill="none" stroke="white" stroke-width="4.3" stroke-linecap="round"/>
+          <circle cx="10" cy="9.5" r="2.1" fill="#A3E4FF"/><circle cx="25" cy="26.5" r="2.1" fill="#A3E4FF"/>
+        </svg>
+        ScheduleScope
+      </div>
+      <nav id="nav" aria-label="主导航">
+        <button data-page="overview" aria-current="page"><i data-icon="overview"></i>调度总览</button>
+        <button data-page="lab"><i data-icon="network"></i>联动分析</button>
+        <button data-page="compare"><i data-icon="compare"></i>方案对比</button>
+        <button data-page="figures"><i data-icon="pulse"></i>图表分析</button>
+        <button data-page="methods"><i data-icon="layers"></i>方法库</button>
+        <button data-page="list"><i data-icon="list"></i>任务明细</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon" data-act="help" aria-label="使用说明" title="使用说明"><i data-icon="help"></i></button>
+        <button class="icon" data-act="theme" aria-label="深色模式" title="深色模式"><i data-icon="moon"></i></button>
+        <span class="divider"></span>
+        <button class="btn" data-act="import" aria-label="导入数据"><i data-icon="upload"></i><span>导入数据</span></button>
+        <button class="btn primary" data-act="exports" aria-label="导出" aria-haspopup="true"><i data-icon="download"></i><span>导出</span><i data-icon="down"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro">
+      <div>
+        <div class="heading"><h1 id="title"></h1><span class="tag" id="origin"></span></div>
+        <div id="meta"></div>
+      </div>
+      <div class="selectors">
+        <div class="switch" id="scenes" role="group" aria-label="场景"></div>
+        <button class="btn plan" data-act="plans" aria-haspopup="true" id="current-plan"></button>
+      </div>
+    </section>
+    <div id="notice" hidden></div>
+    <section class="kpis" id="metrics" aria-label="全程指标"></section>
+    <section id="overview">
+      <div class="workspace">
+        <article class="panel timeline" id="board" aria-label="调度时间线">
+          <div class="board-title">
+            <div class="live-heading"><h2>调度时间线</h2><span id="live" title="回放时刻的忙碌资源数，按全场景统计"></span></div>
+            <div class="tools">
+              <button class="plain" data-act="filter" aria-label="筛选资源"><i data-icon="filter"></i><span id="filter-label">筛选</span></button>
+              <span class="divider"></span>
+              <button class="icon" data-act="out" aria-label="缩小时间轴" title="缩小时间轴"><i data-icon="minus"></i></button>
+              <button class="zoom" data-act="fit" title="恢复全局视图">100%</button>
+              <button class="icon" data-act="in" aria-label="放大时间轴" title="放大时间轴"><i data-icon="plus"></i></button>
+              <button class="icon fig-shortcut" data-act="figure" data-value="timeline" aria-label="导出调度时间线" title="导出调度时间线"><i data-icon="download"></i></button>
+              <span class="divider"></span>
+              <button class="icon" data-act="expand" aria-label="展开时间线" title="展开时间线"><i data-icon="expand"></i></button>
+            </div>
+          </div>
+          <div id="legend" class="legend"></div>
+          <div id="gantt"></div>
+          <div class="player">
+            <button class="icon" data-act="reset" title="回到起点" aria-label="回到起点"><i data-icon="reset"></i></button>
+            <button data-act="play" class="play" title="播放" aria-label="播放"></button>
+            <span id="now"></span>
+            <input type="range" aria-label="回放时间" id="scrub" min="0" max="10000" step="1">
+            <span id="end"></span>
+            <button data-act="speed" class="plain" aria-haspopup="true" title="回放倍速" id="speed"></button>
+          </div>
+        </article>
+        <aside id="inspector" class="panel" aria-label="选择的任务"></aside>
+      </div>
+      <section class="panel load-panel" id="loads"></section>
+    </section>
+    <section id="compare" hidden></section>
+    <section id="lab" aria-label="调度联动分析" hidden></section>
+    <section id="figures" aria-label="图表分析" hidden></section>
+    <section id="methods" aria-label="调度可视化方法库" hidden></section>
+    <section id="list" hidden></section>
+  </main>
+  <div id="popover" hidden></div>
+  <div id="tip" hidden role="tooltip"></div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <input id="file" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请在浏览器中启用 JavaScript，以显示本地调度数据。</noscript>
+</body>
+</html>

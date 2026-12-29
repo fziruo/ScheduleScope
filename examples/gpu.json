@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "title": "GPU 多流流水线",
+  "unit": "ms",
+  "origin": null,
+  "horizon": 90,
+  "domain": "generic",
+  "traceOnly": false,
+  "resources": [
+    {
+      "id": "H2D",
+      "name": "H2D",
+      "icon": "chip"
+    },
+    {
+      "id": "Kernel",
+      "name": "Kernel",
+      "icon": "chip"
+    },
+    {
+      "id": "D2H",
+      "name": "D2H",
+      "icon": "chip"
+    }
+  ],
+  "types": [
+    {
+      "id": "h2d",
+      "name": "传入显存",
+      "color": 0
+    },
+    {
+      "id": "kernel",
+      "name": "内核计算",
+      "color": 1
+    },
+    {
+      "id": "d2h",
+      "name": "传回主机",
+      "color": 2
+    }
+  ],
+  "tasks": [
+    {
+      "id": "B01",
+      "name": "数据批次 1",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B02",
+      "name": "数据批次 2",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B03",
+      "name": "数据批次 3",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B04",
+      "name": "数据批次 4",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B05",
+      "name": "数据批次 5",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B06",
+      "name": "数据批次 6",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B07",
+      "name": "数据批次 7",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B08",
+      "name": "数据批次 8",
+      "release": 0,
+      "due": null,
+      "value": null
+    },
+    {
+      "id": "B09",
+      "name": "数据批次 9",
+      "release": 0,
+      "due": null,
+      "value": null
+    }
+  ],
+  "plans": [
+    {
+      "id": "single",
+      "name": "单流串行",
+      "activities": [
+        {
+          "task": "B01",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 0,
+          "end": 3
+        },
+        {
+          "task": "B01",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 3,
+          "end": 7
+        },
+        {
+          "task": "B01",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 7,
+          "end": 10
+        },
+        {
+          "task": "B02",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 10,
+          "end": 13
+        },
+        {
+          "task": "B02",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 13,
+          "end": 17
+        },
+        {
+          "task": "B02",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 17,
+          "end": 20
+        },
+        {
+          "task": "B03",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 20,
+          "end": 23
+        },
+        {
+          "task": "B03",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 23,
+          "end": 27
+        },
+        {
+          "task": "B03",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 27,
+          "end": 30
+        },
+        {
+          "task": "B04",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 30,
+          "end": 33
+        },
+        {
+          "task": "B04",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 33,
+          "end": 37
+        },
+        {
+          "task": "B04",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 37,
+          "end": 40
+        },
+        {
+          "task": "B05",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 40,
+          "end": 43
+        },
+        {
+          "task": "B05",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 43,
+          "end": 47
+        },
+        {
+          "task": "B05",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 47,
+          "end": 50
+        },
+        {
+          "task": "B06",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 50,
+          "end": 53
+        },
+        {
+          "task": "B06",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 53,
+          "end": 57
+        },
+        {
+          "task": "B06",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 57,
+          "end": 60
+        },
+        {
+          "task": "B07",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 60,
+          "end": 63
+        },
+        {
+          "task": "B07",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 63,
+          "end": 67
+        },
+        {
+          "task": "B07",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 67,
+          "end": 70
+        },
+        {
+          "task": "B08",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 70,
+          "end": 73
+        },
+        {
+          "task": "B08",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 73,
+          "end": 77
+        },
+        {
+          "task": "B08",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 77,
+          "end": 80
+        },
+        {
+          "task": "B09",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 80,
+          "end": 83
+        },
+        {
+          "task": "B09",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 83,
+          "end": 87
+        },
+        {
+          "task": "B09",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 87,
+          "end": 90
+        }
+      ]
+    },
+    {
+      "id": "multi",
+      "name": "三流并行",
+      "activities": [
+        {
+          "task": "B01",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 0,
+          "end": 3
+        },
+        {
+          "task": "B02",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 3,
+          "end": 6
+        },
+        {
+          "task": "B01",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 3,
+          "end": 7
+        },
+        {
+          "task": "B03",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 6,
+          "end": 9
+        },
+        {
+          "task": "B01",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 7,
+          "end": 10
+        },
+        {
+          "task": "B02",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 7,
+          "end": 11
+        },
+        {
+          "task": "B04",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 10,
+          "end": 13
+        },
+        {
+          "task": "B02",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 11,
+          "end": 14
+        },
+        {
+          "task": "B03",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 11,
+          "end": 15
+        },
+        {
+          "task": "B05",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 14,
+          "end": 17
+        },
+        {
+          "task": "B03",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 15,
+          "end": 18
+        },
+        {
+          "task": "B04",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 15,
+          "end": 19
+        },
+        {
+          "task": "B06",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 18,
+          "end": 21
+        },
+        {
+          "task": "B04",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 19,
+          "end": 22
+        },
+        {
+          "task": "B05",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 19,
+          "end": 23
+        },
+        {
+          "task": "B07",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 22,
+          "end": 25
+        },
+        {
+          "task": "B05",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 23,
+          "end": 26
+        },
+        {
+          "task": "B06",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 23,
+          "end": 27
+        },
+        {
+          "task": "B08",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 26,
+          "end": 29
+        },
+        {
+          "task": "B06",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 27,
+          "end": 30
+        },
+        {
+          "task": "B07",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 27,
+          "end": 31
+        },
+        {
+          "task": "B09",
+          "kind": "h2d",
+          "resources": [
+            "H2D"
+          ],
+          "start": 30,
+          "end": 33
+        },
+        {
+          "task": "B07",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 31,
+          "end": 34
+        },
+        {
+          "task": "B08",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 31,
+          "end": 35
+        },
+        {
+          "task": "B08",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 35,
+          "end": 38
+        },
+        {
+          "task": "B09",
+          "kind": "kernel",
+          "resources": [
+            "Kernel"
+          ],
+          "start": 35,
+          "end": 39
+        },
+        {
+          "task": "B09",
+          "kind": "d2h",
+          "resources": [
+            "D2H"
+          ],
+          "start": 39,
+          "end": 42
+        }
+      ]
+    }
+  ]
+}
