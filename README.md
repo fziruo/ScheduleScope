@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+**[Try the live demo](https://fziruo.github.io/ScheduleScope/)** · [Astronomy](https://fziruo.github.io/ScheduleScope/#lab=astro/edf/38/TDE-16) · [GPU inference](https://fziruo.github.io/ScheduleScope/#lab=compute/edf/17/SEG-07) · [Download offline HTML](https://github.com/fziruo/ScheduleScope/releases/latest/download/ScheduleScope.html)
+
 ScheduleScope is a browser-based scheduling visualization tool for comparing plans, changing one dispatch decision, and tracing its effects across tasks and resources.
 
 **How can a survey produce less and score higher?** In a synthetic coastal survey, change the target at dispatch #2 (**SAND → EGRET**). EGRET needs just one of the two aircraft assigned to SAND, freeing the infrared aircraft to observe TIDE at minute 1. The scheduler keeps its earlier decisions and resumes the same policy.
@@ -12,11 +14,11 @@ The survey generates one fewer data product (27 → 26) and delivers one more on
 
 [Reproduce the example](docs/dynamic.en.md) · [Baseline](examples/dynamic/baseline.json) · [Request](examples/dynamic/request.json) · [Result](examples/dynamic/result.json)
 
-## Try it locally
+## Try it in your browser
 
 The interface is in Simplified Chinese. Figures support English and Chinese.
 
-1. Download and unpack the source. Open `index.html` in a browser with `src/` and `adapters/` beside it. Append `#dynamic` to the address (`index.html#dynamic`) or choose **联动分析 → 动态重排**.
+1. Open the [live demo](https://fziruo.github.io/ScheduleScope/). For offline use, open the [standalone HTML file](https://github.com/fziruo/ScheduleScope/releases/latest/download/ScheduleScope.html) or the unpacked source directory’s `index.html` and choose **联动分析 → 动态重排**.
 2. Keep **窗口先关闭** (earliest closing window) and dispatch #2. Click **运行改选** (run replay). The built-in scheduler runs in your browser.
 3. Under **任务差异** (task differences), select EGRET and MARSH. EGRET gains an observation and MARSH loses one. Click a dot on the baseline timeline to try another decision.
 
@@ -24,7 +26,7 @@ For a local server, use Node.js 22 or later and run `npm start` from the project
 
 ## Explore scheduling decisions
 
-With the local server running, open [astronomy](http://127.0.0.1:4173/#lab=astro/edf/38/TDE-16) or [GPU inference](http://127.0.0.1:4173/#lab=compute/edf/17/SEG-07). Pick a point in the solution space, inspect the eligible tasks at a dispatch, then click **改选** to compare downstream outcomes. The [walkthrough](docs/linked.md) shows how to check resource overlaps and delivery times.
+Open [astronomy](https://fziruo.github.io/ScheduleScope/#lab=astro/edf/38/TDE-16) or [GPU inference](https://fziruo.github.io/ScheduleScope/#lab=compute/edf/17/SEG-07). Pick a point in the solution space, inspect the eligible tasks at a dispatch, then click **改选** to compare downstream outcomes. The [walkthrough](docs/linked.md) shows how to check resource overlaps and delivery times.
 
 The [scenario catalog](docs/scenarios.md) covers 35 scheduling problems, including eight runnable synthetic examples. Choose **方法库** to explore seven views. Most detailed guides are in Chinese.
 

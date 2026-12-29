@@ -1,6 +1,6 @@
 # 从一套排程追到一次选择
 
-[天文观测](http://127.0.0.1:4173/#lab=astro/edf/38/TDE-16) 与 [算力调度](http://127.0.0.1:4173/#lab=compute/edf/17/SEG-07) 使用既有 22 项观测和 24 个推理请求。两组实验均为合成数据。在离线文件 `dist/ScheduleScope.html` 中点击「联动分析」也可进入。
+[天文观测](https://fziruo.github.io/ScheduleScope/#lab=astro/edf/38/TDE-16) 与 [算力调度](https://fziruo.github.io/ScheduleScope/#lab=compute/edf/17/SEG-07) 使用既有 22 项观测和 24 个推理请求。两组实验均为合成数据。在离线文件 `dist/ScheduleScope.html` 中点击「联动分析」也可进入。
 
 ## 怎样读
 

@@ -1,8 +1,8 @@
 # Release notes
 
-## 0.8.0 · Release candidate
+## 0.8.0 · 2026-12-29
 
-This is a local preview. Open the [walkthrough](docs/dynamic.en.md) to reproduce the example from the [README](README.md).
+Open the [live demo](https://fziruo.github.io/ScheduleScope/) or [download the offline app](https://github.com/fziruo/ScheduleScope/releases/download/v0.8.0/ScheduleScope.html). The [walkthrough](docs/dynamic.en.md) reproduces the example from the [README](README.md).
 
 ### Explore
 

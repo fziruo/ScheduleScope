@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文**
 
+**[在线演示](https://fziruo.github.io/ScheduleScope/)** · [天文观测](https://fziruo.github.io/ScheduleScope/#lab=astro/edf/38/TDE-16) · [算力调度](https://fziruo.github.io/ScheduleScope/#lab=compute/edf/17/SEG-07) · [下载单文件离线版](https://github.com/fziruo/ScheduleScope/releases/latest/download/ScheduleScope.html)
+
 ScheduleScope 是一个跨领域的调度可视化工具。选择一套方案，查看资源如何分配，再试着改选一个任务，比较哪些任务提前、推迟或不再执行。支持中文和英文图表、矢量图导出及离线使用。
 
 **少生成一份产品，为什么得分反而提高了？** 在潮间带遥感示例中，第 2 次分派从双机采集 SAND 改为单机采集 EGRET。空出的红外航机在第 1 分钟就能采集 TIDE。按原规则重排后，生成的产品从 27 份降至 26 份，按时交付的产品从 23 份增至 24 份。只有按时交付的产品计分，总分从 **212 升至 241**。
@@ -14,11 +16,11 @@ ScheduleScope 是一个跨领域的调度可视化工具。选择一套方案，
 
 界面使用简体中文，图表可切换为中文或英文。直接打开本地文件时，可在地址末尾加上 `#dynamic` 直达动态重排页。
 
-1. 下载源码并解压，用浏览器打开 [index.html](index.html)，保留同级的 `src` 和 `adapters` 目录。也可在项目目录使用 Node.js 22 或更高版本运行 `npm start`，进入[动态重排](http://127.0.0.1:4173/#dynamic)。
-2. 选择「联动分析 → 动态重排」，保留默认的窗口优先策略，点击「运行改选」。潮间带遥感示例将双机采集 SAND 改为单机采集 EGRET，更早的分派保持不变，后续按同一规则重新计算。
+1. 打开[在线演示](https://fziruo.github.io/ScheduleScope/)，默认进入动态重排。也可以下载[单文件离线版](https://github.com/fziruo/ScheduleScope/releases/latest/download/ScheduleScope.html)，用浏览器打开后选择「联动分析 → 动态重排」。
+2. 保留默认的「窗口先关闭」策略，点击「运行改选」。潮间带遥感示例将双机采集 SAND 改为单机采集 EGRET，更早的分派保持不变，后续按同一规则重新计算。
 3. 查看得分从 212 到 241、按时数量从 23 到 24、产出从 27 到 26。点「任务差异」中的 MARSH 和 EGRET 分别查看未执行和新增的任务。点基准排程带圆点的活动，可试试其他改选。
 
-内置规则与数据均为合成示例。页面支持本地文件交换和可选的本机程序调用，调度方可以保留源码和模型。以下本机链接需先启动服务。需要单文件离线版时运行 `npm run build`，然后打开 `dist/ScheduleScope.html`。
+内置规则与数据均为合成示例。页面支持本地文件交换和可选的本机程序调用，调度方可以保留源码和模型。自行构建离线版时运行 `npm run build`，然后打开 `dist/ScheduleScope.html`。
 
 | 数据情况 | 入口 | 可以查看的内容 |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ ScheduleScope 是一个跨领域的调度可视化工具。选择一套方案，
 
 ## 接入外部调度器
 
-进入「联动分析 → 外部调度器」，也可用本机服务[打开接入示例](http://127.0.0.1:4173/#connect)。点「载入示例结果」可查看车间程序预先算出的排程。默认使用文件交换。调度方可在自己的环境里运行算法，也可以在可信设备上主动开启本机适配器。
+进入「联动分析 → 外部调度器」，也可直接[打开接入示例](https://fziruo.github.io/ScheduleScope/#connect)。点「载入示例结果」可查看车间程序预先算出的排程。默认使用文件交换。调度方可在自己的环境里运行算法，也可以在可信设备上主动开启本机适配器。
 
 [接入手册](docs/adapter.md) · [Python 示例](adapters/python/demo.py) · [Node.js 示例](adapters/node/demo.cjs) · [基准](examples/adapter/baseline.json) · [请求](examples/adapter/request.json) · [结果](examples/adapter/result.json)
 
@@ -38,29 +40,29 @@ ScheduleScope 是一个跨领域的调度可视化工具。选择一套方案，
 
 ## 联动分析
 
-打开 本机构建的离线版 后点「联动分析」，或从本机服务直接进入[天文观测](http://127.0.0.1:4173/#lab=astro/edf/38/TDE-16)和[算力调度](http://127.0.0.1:4173/#lab=compute/edf/17/SEG-07)。点选解空间中的方案，选一个排程块，再点候选任务旁的「改选」。可逐阶段核查交付变化及资源占用。原方案始终保留。
+在离线版中点「联动分析」，或在线打开[天文观测](https://fziruo.github.io/ScheduleScope/#lab=astro/edf/38/TDE-16)和[算力调度](https://fziruo.github.io/ScheduleScope/#lab=compute/edf/17/SEG-07)。点选解空间中的方案，选一个排程块，再点候选任务旁的「改选」。可逐阶段核查交付变化及资源占用。原方案始终保留。
 
 内置天文观测和算力调度使用可复现的合成负载。详见[单步改选说明](docs/linked.md)。运行 `node scripts/linked-samples.cjs --svg-only` 可生成两组排程数据和矢量图。
 
 ## 调度可视化方法库
 
-打开 本机构建的离线版 后点「方法库」。左边按问题选图，右边先展示合成示例。「打开示例」进入可操作示例，「用当前数据分析」保留当前计划与参照。也可直接点「图表分析」第二排，虚线下划线表示当前数据还缺少记录。切换示例不会覆盖已导入的数据，点击「已导入」可切回。
+打开「方法库」。左边按问题选图，右边先展示合成示例。「打开示例」进入可操作示例，「用当前数据分析」保留当前计划与参照。也可直接点「图表分析」第二排，虚线下划线表示当前数据还缺少记录。切换示例不会覆盖已导入的数据，点击「已导入」可切回。
 
 | 方法 | 怎样读图 | 内置示例 |
 | --- | --- | --- |
-| [资源状态演化](docs/capacity.md) | 逐事件区分分配、交接、释放、冲突，选择任务看它什么时候再次运行 | [CPU 时间片](http://127.0.0.1:4173/#method=state) |
-| [调度决策](docs/reasoning.md) | 从某次分派的候选、排序与选择记录，复核当时采用的规则 | [车间选工序](http://127.0.0.1:4173/#method=decision) |
-| [资源碎片热图](docs/capacity.md) | 切换同组请求规模，区分总量不足、组内不足与可放置 | [超算节点组](http://127.0.0.1:4173/#method=fragment) |
-| [依赖与关键路径](docs/reasoning.md) | 按给定的加工顺序和依赖追溯工期约束，零松弛工序可能有多条路径 | [作业车间](http://127.0.0.1:4173/#method=critical) |
-| [时空演化](docs/spacetime.md) | 比较进出区间和沿途站点时差，选择单列车高亮 | [列车会让](http://127.0.0.1:4173/#method=spacetime) |
-| [方案差异](docs/tradeoffs.md) | 切换完成时刻、首次开工与累计等待，按任务 ID 比较改善和损失 | [推理请求](http://127.0.0.1:4173/#method=difference) |
-| [调度解空间](docs/tradeoffs.md) | 点击方案点或前沿列表，再点「比较任务差异」追踪得失 | [24 种工件次序](http://127.0.0.1:4173/#method=frontier) |
+| [资源状态演化](docs/capacity.md) | 逐事件区分分配、交接、释放、冲突，选择任务看它什么时候再次运行 | [CPU 时间片](https://fziruo.github.io/ScheduleScope/#method=state) |
+| [调度决策](docs/reasoning.md) | 从某次分派的候选、排序与选择记录，复核当时采用的规则 | [车间选工序](https://fziruo.github.io/ScheduleScope/#method=decision) |
+| [资源碎片热图](docs/capacity.md) | 切换同组请求规模，区分总量不足、组内不足与可放置 | [超算节点组](https://fziruo.github.io/ScheduleScope/#method=fragment) |
+| [依赖与关键路径](docs/reasoning.md) | 按给定的加工顺序和依赖追溯工期约束，零松弛工序可能有多条路径 | [作业车间](https://fziruo.github.io/ScheduleScope/#method=critical) |
+| [时空演化](docs/spacetime.md) | 比较进出区间和沿途站点时差，选择单列车高亮 | [列车会让](https://fziruo.github.io/ScheduleScope/#method=spacetime) |
+| [方案差异](docs/tradeoffs.md) | 切换完成时刻、首次开工与累计等待，按任务 ID 比较改善和损失 | [推理请求](https://fziruo.github.io/ScheduleScope/#method=difference) |
+| [调度解空间](docs/tradeoffs.md) | 点击方案点或前沿列表，再点「比较任务差异」追踪得失 | [24 种工件次序](https://fziruo.github.io/ScheduleScope/#method=frontier) |
 
-方法库图上方的场景菜单只列出具备所需数据的示例。调度决策还可查看[天文第 14 次分派](http://127.0.0.1:4173/#method=decision/astro)或[算力第 12 次分派](http://127.0.0.1:4173/#method=decision/compute)。外部调度器可以只提供候选优先级、可用性与选择结果，详见[评分日志](docs/reasoning.md)。
+方法库图上方的场景菜单只列出具备所需数据的示例。调度决策还可查看[天文第 14 次分派](https://fziruo.github.io/ScheduleScope/#method=decision/astro)或[算力第 12 次分派](https://fziruo.github.io/ScheduleScope/#method=decision/compute)。外部调度器可以只提供候选优先级、可用性与选择结果，详见[评分日志](docs/reasoning.md)。
 
 建议在流水车间示例里依次点「调度解空间」「方案差异」「依赖与关键路径」。以 ACBD 为参照，BDCA 平均时延减少 7.75 分钟，总工期增加 8 分钟。B、D 分别提前 31 和 26 分钟，A、C 分别推迟 24 和 2 分钟。最后切换加工顺序，对照决定完工时刻的工序链。
 
-全部方法支持演示、论文版、中英文、灰度与单图导出。上述本地链接需要启动本机服务。单文件版直接双击，无网络依赖。脚本接口使用相同的 kind 和 choice，方法参数见各说明。示例命令如下。
+全部方法支持演示、论文版、中英文、灰度与单图导出。单文件版直接双击，无网络依赖。脚本接口使用相同的 kind 和 choice，方法参数见各说明。示例命令如下。
 
 ```sh
 node scripts/figure.cjs examples/flow.json dist/front.svg --kind frontier --choice mean --style paper --language en
@@ -72,13 +74,13 @@ node scripts/method-samples.cjs --svg-only
 
 ## 场景库
 
-在离线版点「场景库」，或在启动本地服务后直接[进入场景库](http://127.0.0.1:4173/#catalog)。可按领域、关键词、观察角度检索 [35 个场景及来源](docs/scenarios.md)。勾选「仅看可演示」可筛选 8 个可运行的合成例子。其余条目提供设计和数据接入建议。没有用公开项目的代码或私有实验数据生成这些例子。
+在离线版点「场景库」，或在线[进入场景库](https://fziruo.github.io/ScheduleScope/#catalog)。可按领域、关键词、观察角度检索 [35 个场景及来源](docs/scenarios.md)。勾选「仅看可演示」可筛选 8 个可运行的合成例子。其余条目提供设计和数据接入建议。没有用公开项目的代码或私有实验数据生成这些例子。
 
-建议先看 [GPU 多流](http://127.0.0.1:4173/#demo=gpu)。同样 9 批任务按相同路径执行，在固定的 90 ms 观察窗内，两个方案的平均资源利用率同为 33.3%。三流方案有 34 ms 同时占用至少两个资源，末次活动在第 42 ms 结束。这个模型假定双向拷贝和计算各有一个独占引擎，流内严格有序，忽略驱动及启动开销。图中没有 SM 或 warp 的实测数据。
+建议先看 [GPU 多流](https://fziruo.github.io/ScheduleScope/#demo=gpu)。同样 9 批任务按相同路径执行，在固定的 90 ms 观察窗内，两个方案的平均资源利用率同为 33.3%。三流方案有 34 ms 同时占用至少两个资源，末次活动在第 42 ms 结束。这个模型假定双向拷贝和计算各有一个独占引擎，流内严格有序，忽略驱动及启动开销。图中没有 SM 或 warp 的实测数据。
 
 [![单流和三流的同时忙碌资源数](docs/gpu-parallel.svg)](docs/gpu-parallel.svg)
 
-也可直接查看 [CPU 时间片](http://127.0.0.1:4173/#demo=cpu)、[超算回填](http://127.0.0.1:4173/#demo=hpc)、[作业车间](http://127.0.0.1:4173/#demo=shop) 和 [列车会让](http://127.0.0.1:4173/#demo=rail)。场景库的「打开示例」默认定位到推荐图，切换到「调度总览」即可回放。
+也可直接查看 [CPU 时间片](https://fziruo.github.io/ScheduleScope/#demo=cpu)、[超算回填](https://fziruo.github.io/ScheduleScope/#demo=hpc)、[作业车间](https://fziruo.github.io/ScheduleScope/#demo=shop) 和 [列车会让](https://fziruo.github.io/ScheduleScope/#demo=rail)。场景库的「打开示例」默认定位到推荐图，切换到「调度总览」即可回放。
 
 ## 打开与体验
 
@@ -95,7 +97,7 @@ node scripts/method-samples.cjs --svg-only
 
 ## 图表分析和单图导出
 
-打开「图表分析」即可切换图形、选择任务与参照方案。点击右上角的放大图标进入演示，按 Esc 退出。也可以在总览的时间线、资源利用率曲线或方案对比的任务详情旁点下载图标。交互控件和鼠标提示不会进入导出的图。使用本地开发服务时可直达 [天文交付余量](http://127.0.0.1:4173/#figures) 或 [算力等待队列](http://127.0.0.1:4173/#compute-figures)。
+打开「图表分析」即可切换图形、选择任务与参照方案。点击右上角的放大图标进入演示，按 Esc 退出。也可以在总览的时间线、资源利用率曲线或方案对比的任务详情旁点下载图标。交互控件和鼠标提示不会进入导出的图。在线示例可直达 [天文交付余量](https://fziruo.github.io/ScheduleScope/#figures) 或 [算力等待队列](https://fziruo.github.io/ScheduleScope/#compute-figures)。
 
 | 图形 | 适合回答的问题 | 使用范围 |
 | --- | --- | --- |
@@ -117,7 +119,7 @@ node scripts/method-samples.cjs --svg-only
 
 ### 论文图
 
-在「图表分析」里选择「论文版」。本地服务可直达 [GPU 并行度](http://127.0.0.1:4173/#paper=gpu)、[天文交付余量](http://127.0.0.1:4173/#paper=astro) 和 [算力等待](http://127.0.0.1:4173/#paper=compute)。生成的离线样张 `dist/paper/index.html` 附两种语言的图注、排程和源数据，单独生成方式见下文。
+在「图表分析」里选择「论文版」。在线示例可直达 [GPU 并行度](https://fziruo.github.io/ScheduleScope/#paper=gpu)、[天文交付余量](https://fziruo.github.io/ScheduleScope/#paper=astro) 和 [算力等待](https://fziruo.github.io/ScheduleScope/#paper=compute)。生成的离线样张 `dist/paper/index.html` 附两种语言的图注、排程和源数据，单独生成方式见下文。
 
 - **并行度**　左图按执行区间精确计算同时忙碌的资源数。在两套方案都完整交付时，右图将完成时刻排序，给出逐任务完成时的累计数，末次完成后停止绘线。横向双箭头表示两个末次完成时刻的绝对差。只有轨迹或有任务未排程时仅展示占用。
 - **交付余量**　虚线为两方案余量相等。三角方向表示按时状态转变，圆形和方形区分始终按时和始终逾期。第二图给出余量变化，等于当前方案减参照方案。状态改变的任务超过 10 个或没有时展示完整分类计数。

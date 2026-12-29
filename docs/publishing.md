@@ -21,16 +21,16 @@ git diff --exit-code -- examples src/fixture.js docs/scenarios.md docs/gpu-paral
 ## Files to share
 
 - For a source archive, export the reviewed commit with `git archive`. Include the [license](../LICENSE), both READMEs, the [release notes](../CHANGELOG.md) and bundled examples.
-- For offline use, attach the freshly built `dist/ScheduleScope.html`. Its HTML source includes the MIT notice.
+- For offline use, attach the freshly built `dist/ScheduleScope.html`. Keep the asset name `ScheduleScope.html` so the README download links continue to work. The HTML source includes the MIT notice.
 - For the hosted demo, use only `dist/pages/index.html`. This file includes the synthetic scheduler. The local adapter server is separate. The [adapter guide](dynamic.en.md) describes offline file exchange and running a trusted command on your own machine.
 
 Keep the rest of `dist/` local. It can contain older archives, test artifacts and development tools. The `private` field in `package.json` guards against accidental npm publication.
 
-## Deploy the demo after the repository is public
+## Update the [live demo](https://fziruo.github.io/ScheduleScope/)
 
-1. On the repository's **Settings → Pages** screen, choose **GitHub Actions** as the publishing source. See [GitHub's publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+1. For the initial setup, open **Settings → Pages** and choose **GitHub Actions** as the publishing source. See [GitHub's publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 2. Under **Actions → Deploy demo to GitHub Pages**, select **Run workflow** on `main`. The [manual workflow](../.github/workflows/pages.yml) checks for a public repository and the main branch. It builds and tests the app before uploading the isolated site directory. Only the deployment job has Pages write and identity token permissions. See [GitHub's custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
-3. Open the deployment URL from the successful run and repeat the replay and catalog checks. Add the verified public link to the READMEs. Run the workflow again for future site updates.
+3. Open the deployment URL from the successful run and repeat the replay and catalog checks. If the URL changes, update the demo links in both READMEs and the guides.
 
 ## Refresh the README recording
 
