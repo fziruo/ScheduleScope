@@ -19,7 +19,8 @@ function checkPlan(plan){
   const resources=new Map(data.resources.map(r=>[r.id,r.group]));
   const free=new Map(),byTask=new Map();
   let previous=0;
-  for(const a of plan.activities){
+  for(const [index,a] of plan.activities.entries()){
+    assert.equal(a.event,index+1);
     assert.ok(a.start>=previous&&a.start<a.end&&a.end<=data.horizon);
     previous=a.start;
     assert.ok(data.types.some(t=>t.id===a.kind));

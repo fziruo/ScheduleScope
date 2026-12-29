@@ -2,7 +2,7 @@
 // exposure or transmit one product. Its onboard processor runs independently.
 (function(){
   'use strict';
-  const protocol='schedulescope.dynamic/v1',runId='wetlands-v1',horizon=88;
+  const protocol='schedulescope.dynamic/v1',runId='wetlands-v2',horizon=88;
   const fleet=[
     {id:'VIS',name:'可见光航机',compute:3,send:2},
     {id:'IR',name:'热红外航机',compute:2,send:3},
@@ -46,10 +46,12 @@
     const alerts=sites.map(({id})=>({id,score:0,onTime:0,products:0,visits:0,first:null,last:null}));
     const stats=new Map(alerts.map(a=>[a.id,a]));
     const order=sites.slice().sort((a,b)=>policy.rank(a)-policy.rank(b));
-    let now,event=0,hit=false;
+    let now,hit=false;
     const idle=r=>(free.get(r)||0)<=now;
     function reserve(task,kind,resources,duration){
-      const row={task,kind,resources,start:now,end:now+duration};
+      // Number every commitment, including non-selectable work at the same minute.
+      // Only entries in choices expose an action that the user may change.
+      const row={task,kind,resources,start:now,end:now+duration,event:activities.length+1};
       for(const id of resources)free.set(id,row.end);
       activities.push(row);
       return row;
@@ -80,7 +82,7 @@
         if(!menu.length)break;
         const original=menu[0];
         const others=menu.slice(1).filter(s=>s.team.some(id=>original.team.includes(id)));
-        event++;
+        const event=activities.length+1;
         if(!force)for(const alt of others){
           choices.push({event,at:now,original:original.id,alternative:alt.id,option:choices.length+1,
             sat:original.team.find(id=>alt.team.includes(id)),old:optionFields(original,now),new:optionFields(alt,now)});
@@ -92,7 +94,6 @@
           hit=true;
         }
         const row=reserve(site.id,site.kind,site.team.slice(),site.length);
-        if(others.length&&(!force||event<=force.event))row.event=event;
         ready.set(site.id,row.end+site.gap);
         const a=stats.get(site.id);
         a.visits++;

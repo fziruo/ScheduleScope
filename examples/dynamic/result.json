@@ -4,7 +4,7 @@
   "request": {
     "protocol": "schedulescope.dynamic/v1",
     "type": "request",
-    "runId": "wetlands-v1",
+    "runId": "wetlands-v2",
     "planId": "window",
     "event": 2,
     "at": 0,
@@ -24,7 +24,8 @@
           "SAR"
         ],
         "start": 0,
-        "end": 3
+        "end": 3,
+        "event": 1
       },
       {
         "task": "EGRET",
@@ -43,7 +44,8 @@
           "IR"
         ],
         "start": 1,
-        "end": 5
+        "end": 5,
+        "event": 3
       },
       {
         "task": "CLIFF",
@@ -52,7 +54,8 @@
           "CPU-SAR"
         ],
         "start": 3,
-        "end": 6
+        "end": 6,
+        "event": 4
       },
       {
         "task": "TIDE",
@@ -61,7 +64,8 @@
           "CPU-IR"
         ],
         "start": 5,
-        "end": 7
+        "end": 7,
+        "event": 5
       },
       {
         "task": "FOG",
@@ -70,7 +74,8 @@
           "IR"
         ],
         "start": 5,
-        "end": 10
+        "end": 10,
+        "event": 6
       },
       {
         "task": "CLIFF",
@@ -80,7 +85,8 @@
           "BAY"
         ],
         "start": 6,
-        "end": 9
+        "end": 9,
+        "event": 7
       },
       {
         "task": "EGRET",
@@ -89,7 +95,8 @@
           "CPU-VIS"
         ],
         "start": 6,
-        "end": 9
+        "end": 9,
+        "event": 8
       },
       {
         "task": "DELTA",
@@ -98,7 +105,8 @@
           "VIS"
         ],
         "start": 6,
-        "end": 9
+        "end": 9,
+        "event": 9
       },
       {
         "task": "EGRET",
@@ -108,7 +116,8 @@
           "BAY"
         ],
         "start": 9,
-        "end": 11
+        "end": 11,
+        "event": 10
       },
       {
         "task": "DELTA",
@@ -117,7 +126,8 @@
           "CPU-VIS"
         ],
         "start": 9,
-        "end": 12
+        "end": 12,
+        "event": 11
       },
       {
         "task": "FOG",
@@ -126,7 +136,8 @@
           "CPU-IR"
         ],
         "start": 10,
-        "end": 12
+        "end": 12,
+        "event": 12
       },
       {
         "task": "TIDE",
@@ -135,7 +146,8 @@
           "IR"
         ],
         "start": 10,
-        "end": 14
+        "end": 14,
+        "event": 13
       },
       {
         "task": "REEF",
@@ -145,7 +157,8 @@
           "SAR"
         ],
         "start": 11,
-        "end": 16
+        "end": 16,
+        "event": 14
       },
       {
         "task": "TIDE",
@@ -155,7 +168,8 @@
           "BAY"
         ],
         "start": 14,
-        "end": 17
+        "end": 17,
+        "event": 15
       },
       {
         "task": "TIDE",
@@ -164,7 +178,8 @@
           "CPU-IR"
         ],
         "start": 14,
-        "end": 16
+        "end": 16,
+        "event": 16
       },
       {
         "task": "REEF",
@@ -173,7 +188,8 @@
           "CPU-VIS"
         ],
         "start": 16,
-        "end": 19
+        "end": 19,
+        "event": 17
       },
       {
         "task": "REEF",
@@ -182,7 +198,8 @@
           "CPU-SAR"
         ],
         "start": 16,
-        "end": 19
+        "end": 19,
+        "event": 18
       },
       {
         "task": "BRINE",
@@ -191,7 +208,8 @@
           "VIS"
         ],
         "start": 16,
-        "end": 20
+        "end": 20,
+        "event": 19
       },
       {
         "task": "GULL",
@@ -200,7 +218,8 @@
           "SAR"
         ],
         "start": 16,
-        "end": 19
+        "end": 19,
+        "event": 20
       },
       {
         "task": "FOG",
@@ -210,7 +229,8 @@
           "BAY"
         ],
         "start": 17,
-        "end": 20
+        "end": 20,
+        "event": 21
       },
       {
         "task": "GULL",
@@ -219,7 +239,8 @@
           "CPU-SAR"
         ],
         "start": 19,
-        "end": 22
+        "end": 22,
+        "event": 22
       },
       {
         "task": "KELP",
@@ -228,7 +249,8 @@
           "SAR"
         ],
         "start": 19,
-        "end": 24
+        "end": 24,
+        "event": 23
       },
       {
         "task": "DELTA",
@@ -238,7 +260,8 @@
           "BAY"
         ],
         "start": 20,
-        "end": 22
+        "end": 22,
+        "event": 24
       },
       {
         "task": "BRINE",
@@ -247,7 +270,8 @@
           "CPU-VIS"
         ],
         "start": 20,
-        "end": 23
+        "end": 23,
+        "event": 25
       },
       {
         "task": "REED",
@@ -256,7 +280,8 @@
           "IR"
         ],
         "start": 20,
-        "end": 24
+        "end": 24,
+        "event": 26
       },
       {
         "task": "REEF",
@@ -266,7 +291,8 @@
           "BAY"
         ],
         "start": 22,
-        "end": 24
+        "end": 24,
+        "event": 27
       },
       {
         "task": "TIDE",
@@ -276,7 +302,8 @@
           "BAY"
         ],
         "start": 24,
-        "end": 27
+        "end": 27,
+        "event": 28
       },
       {
         "task": "KELP",
@@ -285,7 +312,8 @@
           "CPU-SAR"
         ],
         "start": 24,
-        "end": 27
+        "end": 27,
+        "event": 29
       },
       {
         "task": "REED",
@@ -294,7 +322,8 @@
           "CPU-IR"
         ],
         "start": 24,
-        "end": 26
+        "end": 26,
+        "event": 30
       },
       {
         "task": "DELTA",
@@ -303,7 +332,8 @@
           "VIS"
         ],
         "start": 24,
-        "end": 27
+        "end": 27,
+        "event": 31
       },
       {
         "task": "PLUME",
@@ -312,7 +342,8 @@
           "SAR"
         ],
         "start": 24,
-        "end": 29
+        "end": 29,
+        "event": 32
       },
       {
         "task": "BRINE",
@@ -322,7 +353,8 @@
           "BAY"
         ],
         "start": 27,
-        "end": 29
+        "end": 29,
+        "event": 33
       },
       {
         "task": "DELTA",
@@ -331,7 +363,8 @@
           "CPU-VIS"
         ],
         "start": 27,
-        "end": 30
+        "end": 30,
+        "event": 34
       },
       {
         "task": "REEF",
@@ -341,7 +374,8 @@
           "BAY"
         ],
         "start": 29,
-        "end": 32
+        "end": 32,
+        "event": 35
       },
       {
         "task": "PLUME",
@@ -350,7 +384,8 @@
           "CPU-SAR"
         ],
         "start": 29,
-        "end": 32
+        "end": 32,
+        "event": 36
       },
       {
         "task": "OYSTER",
@@ -360,7 +395,8 @@
           "IR"
         ],
         "start": 29,
-        "end": 35
+        "end": 35,
+        "event": 37
       },
       {
         "task": "GULL",
@@ -370,7 +406,8 @@
           "BAY"
         ],
         "start": 32,
-        "end": 35
+        "end": 35,
+        "event": 38
       },
       {
         "task": "REED",
@@ -380,7 +417,8 @@
           "BAY"
         ],
         "start": 35,
-        "end": 38
+        "end": 38,
+        "event": 39
       },
       {
         "task": "OYSTER",
@@ -389,7 +427,8 @@
           "CPU-VIS"
         ],
         "start": 35,
-        "end": 38
+        "end": 38,
+        "event": 40
       },
       {
         "task": "OYSTER",
@@ -398,7 +437,8 @@
           "CPU-IR"
         ],
         "start": 35,
-        "end": 37
+        "end": 37,
+        "event": 41
       },
       {
         "task": "GULL",
@@ -407,7 +447,8 @@
           "SAR"
         ],
         "start": 35,
-        "end": 38
+        "end": 38,
+        "event": 42
       },
       {
         "task": "POOL",
@@ -416,7 +457,8 @@
           "VIS"
         ],
         "start": 35,
-        "end": 39
+        "end": 39,
+        "event": 43
       },
       {
         "task": "KELP",
@@ -426,7 +468,8 @@
           "BAY"
         ],
         "start": 38,
-        "end": 41
+        "end": 41,
+        "event": 44
       },
       {
         "task": "GULL",
@@ -435,7 +478,8 @@
           "CPU-SAR"
         ],
         "start": 38,
-        "end": 41
+        "end": 41,
+        "event": 45
       },
       {
         "task": "REED",
@@ -444,7 +488,8 @@
           "IR"
         ],
         "start": 38,
-        "end": 42
+        "end": 42,
+        "event": 46
       },
       {
         "task": "POOL",
@@ -453,7 +498,8 @@
           "CPU-VIS"
         ],
         "start": 39,
-        "end": 42
+        "end": 42,
+        "event": 47
       },
       {
         "task": "DELTA",
@@ -463,7 +509,8 @@
           "BAY"
         ],
         "start": 41,
-        "end": 43
+        "end": 43,
+        "event": 48
       },
       {
         "task": "PLUME",
@@ -472,7 +519,8 @@
           "SAR"
         ],
         "start": 41,
-        "end": 46
+        "end": 46,
+        "event": 49
       },
       {
         "task": "REED",
@@ -481,7 +529,8 @@
           "CPU-IR"
         ],
         "start": 42,
-        "end": 44
+        "end": 44,
+        "event": 50
       },
       {
         "task": "POND",
@@ -490,7 +539,8 @@
           "IR"
         ],
         "start": 42,
-        "end": 45
+        "end": 45,
+        "event": 51
       },
       {
         "task": "OYSTER",
@@ -500,7 +550,8 @@
           "BAY"
         ],
         "start": 43,
-        "end": 45
+        "end": 45,
+        "event": 52
       },
       {
         "task": "OYSTER",
@@ -510,7 +561,8 @@
           "BAY"
         ],
         "start": 45,
-        "end": 48
+        "end": 48,
+        "event": 53
       },
       {
         "task": "POND",
@@ -519,7 +571,8 @@
           "CPU-IR"
         ],
         "start": 45,
-        "end": 47
+        "end": 47,
+        "event": 54
       },
       {
         "task": "POOL",
@@ -528,7 +581,8 @@
           "VIS"
         ],
         "start": 45,
-        "end": 49
+        "end": 49,
+        "event": 55
       },
       {
         "task": "PLUME",
@@ -537,7 +591,8 @@
           "CPU-SAR"
         ],
         "start": 46,
-        "end": 49
+        "end": 49,
+        "event": 56
       },
       {
         "task": "INLET",
@@ -546,7 +601,8 @@
           "SAR"
         ],
         "start": 46,
-        "end": 50
+        "end": 50,
+        "event": 57
       },
       {
         "task": "REED",
@@ -556,7 +612,8 @@
           "BAY"
         ],
         "start": 48,
-        "end": 51
+        "end": 51,
+        "event": 58
       },
       {
         "task": "POOL",
@@ -565,7 +622,8 @@
           "CPU-VIS"
         ],
         "start": 49,
-        "end": 52
+        "end": 52,
+        "event": 59
       },
       {
         "task": "INLET",
@@ -574,7 +632,8 @@
           "CPU-SAR"
         ],
         "start": 50,
-        "end": 53
+        "end": 53,
+        "event": 60
       },
       {
         "task": "PLUME",
@@ -584,7 +643,8 @@
           "BAY"
         ],
         "start": 51,
-        "end": 54
+        "end": 54,
+        "event": 61
       },
       {
         "task": "DUNE",
@@ -594,7 +654,8 @@
           "IR"
         ],
         "start": 51,
-        "end": 55
+        "end": 55,
+        "event": 62
       },
       {
         "task": "GULL",
@@ -604,7 +665,8 @@
           "BAY"
         ],
         "start": 54,
-        "end": 57
+        "end": 57,
+        "event": 63
       },
       {
         "task": "DUNE",
@@ -613,7 +675,8 @@
           "CPU-VIS"
         ],
         "start": 55,
-        "end": 58
+        "end": 58,
+        "event": 64
       },
       {
         "task": "DUNE",
@@ -622,7 +685,8 @@
           "CPU-IR"
         ],
         "start": 55,
-        "end": 57
+        "end": 57,
+        "event": 65
       },
       {
         "task": "ISLET",
@@ -631,7 +695,8 @@
           "IR"
         ],
         "start": 55,
-        "end": 58
+        "end": 58,
+        "event": 66
       },
       {
         "task": "POOL",
@@ -641,7 +706,8 @@
           "BAY"
         ],
         "start": 57,
-        "end": 59
+        "end": 59,
+        "event": 67
       },
       {
         "task": "ISLET",
@@ -650,7 +716,8 @@
           "CPU-IR"
         ],
         "start": 58,
-        "end": 60
+        "end": 60,
+        "event": 68
       },
       {
         "task": "POND",
@@ -660,7 +727,8 @@
           "BAY"
         ],
         "start": 59,
-        "end": 62
+        "end": 62,
+        "event": 69
       },
       {
         "task": "PLUME",
@@ -670,7 +738,8 @@
           "BAY"
         ],
         "start": 62,
-        "end": 65
+        "end": 65,
+        "event": 70
       },
       {
         "task": "POOL",
@@ -680,7 +749,8 @@
           "BAY"
         ],
         "start": 65,
-        "end": 67
+        "end": 67,
+        "event": 71
       },
       {
         "task": "INLET",
@@ -690,7 +760,8 @@
           "BAY"
         ],
         "start": 67,
-        "end": 70
+        "end": 70,
+        "event": 72
       },
       {
         "task": "DUNE",
@@ -700,7 +771,8 @@
           "BAY"
         ],
         "start": 70,
-        "end": 73
+        "end": 73,
+        "event": 73
       },
       {
         "task": "DUNE",
@@ -710,7 +782,8 @@
           "BAY"
         ],
         "start": 73,
-        "end": 75
+        "end": 75,
+        "event": 74
       },
       {
         "task": "ISLET",
@@ -720,7 +793,8 @@
           "BAY"
         ],
         "start": 75,
-        "end": 78
+        "end": 78,
+        "event": 75
       }
     ],
     "alerts": [

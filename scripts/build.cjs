@@ -3,6 +3,8 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 let html=read('index.html'), sources=[];
+// Keep the MIT notice with copies distributed as a single HTML file.
+html=html.replace('</head>',()=>`<!--\n${read('LICENSE').trim()}\n-->\n</head>`);
 html=html.replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,file)=>'<style>'+read(file)+'</style>')
          .replace(/<script defer src="([^"]+)"><\/script>/g,(_,file)=>{sources.push(read(file));return '';})
          .replace('</body>',()=>'<script>'+sources.join('\n;\n')+'</script>\n</body>');

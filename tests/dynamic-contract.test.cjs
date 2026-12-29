@@ -68,16 +68,37 @@ test('all 19 dynamic options round-trip and allow the amount of completed work t
   assert.deepEqual(base,demo.baseline());
 });
 
+test('a replay cannot revise an earlier commitment in the same minute, even without alternatives',()=>{
+  const base=demo.baseline(),model=dynamic.open(base);
+  const q=model.request('window',1,'same-minute'),result=demo.replay(q);
+  const first=result.plan.activities[0];
+  assert.equal(first.task,'CLIFF');
+  assert.equal(first.start,q.at);
+  assert.ok(first.event<q.event);
+  assert.ok(!base.plans[0].choices.some(c=>c.event===first.event));
+  for(const edit of [
+    r=>{r.plan.activities[0].end-=0.25;},
+    r=>{delete r.plan.activities[0].event;},
+    r=>{r.plan.activities.shift();}
+  ])assert.throws(()=>model.accept(q,change(result,edit)),/改选前/);
+  assert.throws(()=>demo.replay({...q,runId:'wetlands-v1'}));
+});
+
 test('freeze earlier work and earlier commitments starting at or after the decision',()=>{
   for(const task of ['SAND','REEF']){
     const base=demo.baseline(),p=base.plans[0];
     const commitment=plan=>plan.activities.find(a=>a.kind==='cpu'&&a.task===task&&a.resources[0]==='CPU-VIS');
     // Tag an otherwise unchanged operation as a prior reservation. One starts
     // at the decision time, the other is executed later.
-    commitment(p).event=1;
+    // Model a scheduler that reserved this processor before the first flight.
+    function reserveFirst(plan){
+      const cpu=commitment(plan);
+      [plan.activities[0].event,cpu.event]=[cpu.event,plan.activities[0].event];
+    }
+    reserveFirst(p);
     const model=dynamic.open(base),q=model.request('window',2,'prefix'),r=demo.replay(q);
     assert.ok(task==='SAND'?commitment(p).start===q.at:commitment(p).start>q.at);
-    commitment(r.plan).event=1;
+    reserveFirst(r.plan);
     r.plan.activities.find(a=>a.event===2).resources.reverse();
     model.accept(q,r);
     for(const edit of [

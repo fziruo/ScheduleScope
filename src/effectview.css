@@ -33,7 +33,8 @@
 .ss-ef-legend{gap:14px;font-size:12px;color:var(--text)}
 .ss-ef-panel i{display:inline-block}
 .ss-ef-legend i,.ss-ef-entry i{width:10px;height:9px;border-radius:2px}
-.ss-ef-chart{margin:10px 26px 12px 0;color:var(--muted);font-size:12px}
+.ss-ef-scroll{overflow-x:auto}
+.ss-ef-chart{margin:10px 0 12px;color:var(--muted);font-size:12px;box-sizing:content-box;min-width:calc(80px + 4 * var(--tick-width));padding-left:max(0px,calc(var(--tick-width) / 2 - 46px));padding-right:max(26px,calc(var(--tick-width) / 2 + 2px))}
 .ss-ef-axis{margin-left:48px;justify-content:space-between}
 .ss-ef-axis span{width:0;display:flex;justify-content:center}
 .ss-ef-time{text-align:right;color:var(--ss-orange);font-size:11px;margin-top:3px}
@@ -53,8 +54,8 @@
 :root[data-theme=dark] .ss-ef-panel{--ss-orange:#ffad72}
 .ss-ef-panel .ss-ef-row{white-space:normal;overflow-wrap:anywhere}
 .ss-ef-panel .ss-ef-lists>div:only-child{grid-column:1/-1}
-.ss-ef-legend span,.ss-ef-entry,.ss-ef-diff,.ss-ef-stats{overflow-wrap:anywhere}
+.ss-ef-legend span,.ss-ef-entry,.ss-ef-diff,.ss-ef-stats,.ss-ef-sub span{overflow-wrap:anywhere}
 .ss-ef-panel .ss-ef-axis{flex-wrap:nowrap}
 .ss-ef-axis span{white-space:nowrap}
 .ss-ef-entry i,.ss-ef-legend i{flex-shrink:0}
-@media(max-width:540px){.ss-ef-axis span:nth-child(even){visibility:hidden}.ss-ef-caption span:nth-child(2){font-size:10px}}
+@media(max-width:540px){.ss-ef-chart{min-width:calc(64px + 2 * var(--tick-width))}.ss-ef-axis span:nth-child(even){visibility:hidden}.ss-ef-caption span:nth-child(2){font-size:10px}}

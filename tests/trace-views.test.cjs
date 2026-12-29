@@ -83,6 +83,44 @@ test('effect ranks task deltas, keeps IDs intact and identifies the first occupi
   assert.equal(JSON.stringify(ctx),before);
 });
 
+function localTicks(html){
+  const axis=html.match(/class="ss-ef-axis">(.+?)<\/div>/)[1];
+  return [...axis.matchAll(/<span>([^<]+)<\/span>/g)].map(m=>Number(m[1]));
+}
+
+test('EGRET replay uses whole-minute ticks aligned with the actual observation and delivery',()=>{
+  const scene=require('../examples/dynamic/baseline.json');
+  const {request,plan:trial}=require('../examples/dynamic/result.json');
+  const base=scene.plans.find(p=>p.id===request.planId);
+  const html=effectView({scene,base,trial,decision:request,focus:'EGRET'});
+  assert.deepEqual(localTicks(html),[0,3,6,9,12]);
+  assert.match(html,/left:0%;top:7px;width:50%" title="单机采集 · 0–6 min/);
+  assert.match(html,/left:0%" title="改选时刻 0 min"/);
+  assert.match(html,/交付 11 min/);
+});
+
+test('local ticks stay within the horizon and preserve fractional times at large offsets',()=>{
+  const {scene,base,focus}=example();
+  const activity=base.activities[1];
+  base.activities=[activity];
+  scene.horizon=11.25;
+  Object.assign(activity,{start:0,end:scene.horizon});
+  assert.deepEqual(localTicks(effectView({scene,base,focus})),[0,2.8125,5.625,8.4375,11.25]);
+
+  scene.horizon=1000000.001;
+  Object.assign(activity,{start:1000000.0002,end:scene.horizon});
+  Object.assign(base.alerts[0],{first:1000000.0007,last:scene.horizon});
+  const html=effectView({scene,base,focus,decision:{at:1000000.00058}});
+  const ticks=localTicks(html);
+  assert.ok(ticks[0]<=activity.start);
+  assert.equal(ticks[4],scene.horizon);
+  assert.ok(ticks.every((t,i)=>i===0||t>ticks[i-1]));
+  assert.match(html,/1000000\.0002–1000000\.001/);
+  assert.match(html,/首次交付 1000000\.0007 · 末次交付 1000000\.001 ms/);
+  const marker=html.match(/left:([\d.]+)%" title="改选时刻 1000000\.00058 ms"/);
+  assert.ok(Math.abs(Number(marker[1])-50)<.001);
+});
+
 test('baseline-only view, empty inputs and equal plans do not manufacture differences',()=>{
   const ctx=example();
   const single=effectView({...ctx,trial:null});

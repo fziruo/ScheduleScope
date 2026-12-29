@@ -4,6 +4,7 @@
   const colors=['#3577dc','#7959c9','#09868f','#16996f','#ac5581','#a17a23','#527398'];
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=n=>Number.isFinite(n)?String(+n.toPrecision(7)):'—';
+  const time=n=>Number.isFinite(n)?String(n):'—';
   const signed=n=>!n?'0':(n>0?'+':'−')+fmt(Math.abs(n));
   const key=a=>JSON.stringify([a.kind,a.start,a.end,[...a.resources].sort()]);
   const blank={score:0,onTime:0,products:0,visits:0,first:null,last:null};
@@ -60,10 +61,24 @@
         const [left,right]=state.get(id);
         if(left.size===right.size&&[...left].every(([k,n])=>right.get(k)===n))continue;
         const summary=m=>[...m].map(([k,n])=>stage(k)+(n>1?' × '+n:'')).join(' + ')||'无该任务活动';
-        return `<b>${fmt(t)} ${unit}</b> · ${resource(id)}　${summary(left)} → ${summary(right)}`;
+        return `<b>${time(t)} ${unit}</b> · ${resource(id)}　${summary(left)} → ${summary(right)}`;
       }
     }
     return '两次排程中的可见资源占用相同';
+  }
+
+  // The grid has four equal intervals. Round the domain itself so the
+  // labels, activity bars and decision marker share exactly the same scale.
+  function localAxis(start,end,horizon){
+    const pad=(end-start)*.05;
+    const left=Math.max(0,start-pad),right=Math.min(horizon,end+pad);
+    const step=Math.ceil((right-left)/4);
+    const origin=Math.min(Math.floor(left),Math.floor(horizon-4*step));
+    if(end-start>=4&&origin>=0&&origin+4*step>=end){
+      return [0,1,2,3,4].map(i=>origin+i*step);
+    }
+    // Preserve fractional horizons and small spans, even at large offsets.
+    return [left,...[1,2,3].map(i=>left+(right-left)*i/4),right];
   }
 
   function timeline(lanes,{horizon,unit,at,tip,color}){
@@ -74,11 +89,19 @@
       start=Math.min(start,a.start);
       end=Math.max(end,a.end);
     }
-    const pad=(end-start)*.05;
-    const low=Math.max(0,start-pad),high=Math.min(horizon,end+pad);
+    const axis=localAxis(start,end,horizon);
+    const low=axis[0],high=axis[4];
     const span=high-low||1;
     const pos=t=>+(100*(t-low)/span).toFixed(5);
-    const ticks=[0,1,2,3,4].map(i=>`<span>${fmt(low+i*span/4)}</span>`).join('');
+    const labels=axis.map(t=>{
+      for(let digits=7;digits<=15;digits++){
+        const rounded=+t.toPrecision(digits);
+        if(Math.abs(rounded-t)<=span*1e-6&&rounded<=horizon)return String(rounded);
+      }
+      return time(t);
+    });
+    const chars=Math.max(...labels.map(s=>s.length));
+    const ticks=labels.map(s=>`<span>${s}</span>`).join('');
     const inView=Number.isFinite(at)&&at>=low&&at<=high;
     const tracks=lanes.map((list,i)=>{
       const ends=[];
@@ -90,10 +113,10 @@
       }).join('');
       return `<div class="ss-ef-track"><span>${i?'改选':'基准'}</span>
         <div style="height:${12+13*Math.max(1,ends.length)}px">${bars||'未执行'}
-        ${inView?`<em style="left:${pos(at)}%" title="改选时刻 ${fmt(at)} ${unit}"></em>`:''}</div></div>`;
+        ${inView?`<em style="left:${pos(at)}%" title="改选时刻 ${at} ${unit}"></em>`:''}</div></div>`;
     }).join('');
-    return `<div class="ss-ef-chart"><div class="ss-ef-axis">${ticks}</div>${tracks}
-      ${inView?`<div class="ss-ef-time">虚线为改选时刻 · ${fmt(at)} ${unit}</div>`:''}</div>`;
+    return `<div class="ss-ef-scroll"><div class="ss-ef-chart" style="--tick-width:${chars}ch"><div class="ss-ef-axis">${ticks}</div>${tracks}
+      ${inView?`<div class="ss-ef-time">虚线为改选时刻 · ${at} ${unit}</div>`:''}</div></div>`;
   }
 
   function detail(row,{scene,decision}){
@@ -106,7 +129,7 @@
     const resource=r=>esc(names.get(r)||r);
     const resources=a=>a.resources.map(resource).join(' · ');
     const unit=esc(scene.unit);
-    const times=a=>fmt(a.start)+'–'+fmt(a.end);
+    const times=a=>time(a.start)+'–'+time(a.end);
     const tip=a=>`${stage(a.kind)} · ${times(a)} ${unit} · ${resources(a)}`;
     const view={unit,stage,resource,color,tip,horizon:scene.horizon,at:decision?.at};
     const icon=k=>`<i style="background:${color(k)}"></i>`;
@@ -115,10 +138,10 @@
       `<span>${name}<b>${plans.map(p=>fmt(p[k])).join(' → ')}</b></span>`).join('');
     const lists=lanes.map((list,i)=>{
       const p=plans[i];
-      const time=p.first==null?'':p.first===p.last?fmt(p.first):`首次 ${fmt(p.first)} · 末次 ${fmt(p.last)}`;
+      const delivery=p.first==null?'':p.first===p.last?`交付 ${time(p.first)} ${unit}`:`首次交付 ${time(p.first)} · 末次交付 ${time(p.last)} ${unit}`;
       const entries=list.map((a,j)=>`<div class="ss-ef-entry"><span>${icon(a.kind)}${stage(a.kind)}</span>
         <b>${times(a)}</b>${mismatch[i][j]?`<em>${i?'仅改选':'仅基准'}</em>`:''}<small>${resources(a)}</small></div>`).join('');
-      return `<div><div class="ss-ef-sub"><strong>${i?'改选':'基准'}</strong><span>${time}</span></div>
+      return `<div><div class="ss-ef-sub"><strong>${i?'改选':'基准'}</strong><span>${delivery}</span></div>
         ${entries||'<p class="ss-ef-note">未执行</p>'}</div>`;
     }).join('');
     const role=decision?.alternative===id?'改选任务':decision?.original===id?'原选任务':'';
